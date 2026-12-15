@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Gerador de Litofania 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f3ede3;
+        --panel: #fffaf1;
+        --panel-2: #f8f1e4;
+        --ink: #2a1e11;
+        --ink-2: #6f5c44;
+        --line: #e2d5bf;
+        --accent: #c2610a;
+        --accent-strong: #a34e05;
+        --accent-soft: #fbe3c2;
+        --stage: #241a10;
+        --stage-2: #17100a;
+        --ok: #2e7d46;
+        --shadow: 0 10px 30px rgba(84, 55, 18, 0.12);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16110c;
+          --panel: #211a13;
+          --panel-2: #2a2118;
+          --ink: #f3e9d8;
+          --ink-2: #bda888;
+          --line: #3b2f21;
+          --accent: #f0a13e;
+          --accent-strong: #ffb85c;
+          --accent-soft: #3d2c17;
+          --stage: #1d150d;
+          --stage-2: #100b07;
+          --ok: #6fce8f;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.45;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      /* ---------- header ---------- */
+      header.top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; margin: 6px 0 20px; }
+      header.top h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.08; margin: 0 0 8px; font-weight: 800; letter-spacing: -0.02em; max-width: 16ch; }
+      header.top h1 .glow { color: var(--accent); }
+      header.top p { margin: 0; color: var(--ink-2); max-width: 52ch; font-size: 1.02rem; }
+      .steps { display: flex; gap: 8px; flex-wrap: wrap; }
+      .steps span {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+        padding: 8px 14px 8px 8px; font-weight: 600; font-size: 0.9rem;
+      }
+      .steps b {
+        width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--accent); color: #fff8ec; font-size: 0.85rem;
+      }
+      @media (prefers-color-scheme: dark) { .steps b { color: #241a10; } }
+
+      /* ---------- layout ---------- */
+      main.grid {
+        display: grid; gap: 18px; align-items: start;
+        grid-template-columns: minmax(330px, 420px) minmax(0, 1fr);
+        grid-template-areas: "upload stage" "controls stage";
+      }
+      .area-upload { grid-area: upload; }
+      main.grid > * { min-width: 0; }
+      .area-controls { grid-area: controls; display: grid; gap: 18px; }
+      .area-stage { grid-area: stage; position: sticky; top: 16px; }
+      @media (max-width: 880px) {
+        main.grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "upload" "stage" "controls"; }
+        .area-stage { position: static; }
+      }
+      .card {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px;
+      }
+      .card h2 { font-size: 1.02rem; margin: 0 0 4px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+      .card h2 .num {
+        width: 24px; height: 24px; flex: none; border-radius: 8px; display: grid; place-items: center;
+        background: var(--accent-soft); color: var(--accent-strong); font-size: 0.82rem; font-weight: 800;
+      }
+      .card .sub { margin: 0 0 14px; color: var(--ink-2); font-size: 0.9rem; }
+
+      /* ---------- upload ---------- */
+      .drop {
+        border: 2px dashed var(--line); border-radius: 12px; padding: 18px 14px;
+        text-align: center; background: var(--panel-2); transition: border-color .15s, background .15s;
+      }
+      .drop.drag { border-color: var(--accent); background: var(--accent-soft); }
+      .drop svg { color: var(--accent); }
+      .drop p { margin: 8px 0 2px; font-weight: 600; }
+      .drop small { color: var(--ink-2); display: block; margin-bottom: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 10px; border: 1px solid var(--line); background: var(--panel);
+        color: var(--ink); font-weight: 600; padding: 10px 16px; min-height: 44px; text-decoration: none;
+      }
+      .btn:hover { border-color: var(--accent); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff8ec; }
+      .btn.primary:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .btn.primary { color: #241a10; } }
+      .btn:disabled { opacity: .55; cursor: wait; }
+      .fileline { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+      .fileline img { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: none; }
+      .fileline .meta { min-width: 0; flex: 1; }
+      .fileline .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .fileline .dim { color: var(--ink-2); font-size: 0.85rem; font-family: "IBM Plex Mono", monospace; }
+      .privacy { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; color: var(--ink-2); font-size: 0.86rem; }
+      .privacy svg { flex: none; margin-top: 1px; color: var(--ok); }
+
+      /* ---------- controls ---------- */
+      .ctl { margin: 14px 0; }
+      .ctl:first-of-type { margin-top: 4px; }
+      .ctl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 2px; }
+      .ctl-head label { font-weight: 600; font-size: 0.94rem; }
+      .val { display: inline-flex; align-items: center; gap: 4px; font-family: "IBM Plex Mono", monospace; font-size: 0.88rem; color: var(--ink-2); }
+      .val input {
+        width: 64px; min-height: 34px; padding: 4px 6px; text-align: right;
+        border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink);
+        font-family: "IBM Plex Mono", monospace; font-size: 0.9rem;
+      }
+      input[type="range"] { width: 100%; accent-color: var(--accent); height: 36px; margin: 0; cursor: pointer; }
+      .hint { color: var(--ink-2); font-size: 0.83rem; margin: 2px 0 0; }
+      .seg { display: flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 3px; gap: 3px; }
+      .seg button {
+        flex: 1; border: 0; background: transparent; color: var(--ink-2); font-weight: 600;
+        border-radius: 8px; padding: 8px 6px; min-height: 42px; font-size: 0.92rem; line-height: 1.2;
+      }
+      .seg button small { display: block; font-weight: 500; font-size: 0.74rem; font-family: "IBM Plex Mono", monospace; }
+      .seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 5px rgba(0,0,0,.14); }
+      .toggles { display: grid; gap: 4px; margin-top: 8px; }
+      .switch {
+        display: flex; align-items: center; gap: 12px; padding: 9px 2px; cursor: pointer; min-height: 44px;
+      }
+      .switch input {
+        appearance: none; -webkit-appearance: none; margin: 0; cursor: pointer;
+        width: 46px; height: 27px; min-height: 27px; flex: none; border-radius: 999px;
+        background: var(--line); position: relative; transition: background .15s;
+      }
+      .switch input::after {
+        content: ""; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px;
+        border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); transition: left .15s;
+      }
+      .switch input:checked { background: var(--accent); }
+      .switch input:checked::after { left: 22px; }
+      .switch .txt { font-weight: 600; font-size: 0.94rem; }
+      .switch .txt small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.82rem; }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
+      .hidden { display: none !important; }
+
+      /* ---------- stage ---------- */
+      .stage-card { padding: 0; overflow: hidden; }
+      .stage-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 16px 0; }
+      .stage-head h2 { margin: 0; }
+      .tabs { display: flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 3px; gap: 3px; }
+      .tabs button { border: 0; background: transparent; color: var(--ink-2); font-weight: 600; border-radius: 8px; padding: 7px 13px; min-height: 40px; font-size: 0.9rem; }
+      .tabs button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 5px rgba(0,0,0,.14); }
+      .stage {
+        margin: 14px 16px 0; border-radius: 14px; min-height: 340px; height: min(58vh, 540px);
+        background: radial-gradient(ellipse 75% 70% at 50% 46%, #4a3419 0%, var(--stage) 55%, var(--stage-2) 100%);
+        display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+        padding: 22px;
+      }
+      .stage canvas, .stage img { max-width: 100%; max-height: 100%; border-radius: 4px; }
+      #backlit { box-shadow: 0 0 55px rgba(255, 176, 72, 0.45), 0 14px 34px rgba(0,0,0,.55); }
+      #gl { width: 100%; height: 100%; touch-action: none; cursor: grab; }
+      #gl:active { cursor: grabbing; }
+      #original { object-fit: contain; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+      .stage .badge {
+        position: absolute; left: 12px; bottom: 12px; background: rgba(20,13,7,.72); color: #f5e3c2;
+        font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; pointer-events: none;
+      }
+      .stage-tools { padding: 12px 16px 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .stage-tools .ctl { flex: 1; min-width: 190px; margin: 0; }
+      .legend { padding: 10px 16px 0; }
+      .legend .bar { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #fff3d6, #f7c877 45%, #8a5a24 78%, #3a2712); border: 1px solid var(--line); }
+      .legend .lbls { display: flex; justify-content: space-between; color: var(--ink-2); font-size: 0.8rem; margin-top: 4px; }
+      .stats {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
+        border-top: 1px solid var(--line); margin-top: 16px;
+      }
+      .stats div { background: var(--panel); padding: 12px 14px; min-width: 0; }
+      .stats .k { color: var(--ink-2); font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+      .stats .v { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 0.98rem; margin-top: 2px; overflow-wrap: anywhere; }
+      @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } .stage { height: min(52vh, 460px); min-height: 280px; } }
+      .download { padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      .download .btn.primary { flex: 1; min-width: 220px; font-size: 1.05rem; padding: 14px 20px; border-radius: 12px; }
+      .download .note { color: var(--ink-2); font-size: 0.86rem; flex: 1 1 200px; }
+      .status { padding: 0 16px 14px; color: var(--ok); font-weight: 600; font-size: 0.92rem; min-height: 1.2em; }
+      .status.err { color: #c0392b; }
+
+      /* ---------- tips ---------- */
+      .tips { margin-top: 26px; }
+      .tips h2 { font-size: 1.3rem; margin: 0 0 4px; }
+      .tips > p { color: var(--ink-2); margin: 0 0 16px; max-width: 70ch; }
+      .tip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      @media (max-width: 880px) { .tip-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 560px) { .tip-grid { grid-template-columns: 1fr; } }
+      .tip { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      .tip .ico {
+        width: 40px; height: 40px; border-radius: 11px; background: var(--accent-soft); color: var(--accent-strong);
+        display: grid; place-items: center; margin-bottom: 10px;
+      }
+      .tip h3 { margin: 0 0 5px; font-size: 0.98rem; }
+      .tip p { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
+      .tip p b { color: var(--ink); }
+      footer { margin-top: 30px; color: var(--ink-2); font-size: 0.86rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D</h1>
+          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece.</p>
+        </div>
+        <div class="steps" aria-hidden="true">
+          <span><b>1</b> Envie a foto</span>
+          <span><b>2</b> Ajuste</span>
+          <span><b>3</b> Baixe o STL</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <!-- upload -->
+        <section class="card area-upload" aria-labelledby="h-upload">
+          <h2 id="h-upload"><span class="num">1</span> Foto</h2>
+          <p class="sub">Retratos e paisagens com bom contraste funcionam melhor.</p>
+          <div class="drop" id="drop">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+            <p>Arraste a imagem para cá</p>
+            <small>JPG, PNG ou WebP — ou cole com Ctrl+V</small>
+            <button class="btn primary" id="pick" type="button">Escolher imagem</button>
+            <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/*" class="hidden" />
+          </div>
+          <div class="fileline">
+            <img id="thumb" alt="Miniatura da imagem atual" />
+            <div class="meta">
+              <div class="name" id="fname">Imagem de exemplo</div>
+              <div class="dim" id="fdim">—</div>
+            </div>
+            <button class="btn" id="rotate" type="button" title="Girar a imagem 90°">Girar 90°</button>
+          </div>
+          <div class="privacy">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>A foto é processada só no seu navegador — nada é enviado para servidor nenhum.</span>
+          </div>
+        </section>
+
+        <!-- stage -->
+        <section class="card stage-card area-stage" aria-labelledby="h-stage">
+          <div class="stage-head">
+            <h2 id="h-stage"><span class="num">2</span> Prévia</h2>
+            <div class="tabs" role="group" aria-label="Tipo de prévia">
+              <button type="button" data-tab="backlit" aria-pressed="true">Contra a luz</button>
+              <button type="button" data-tab="gl" aria-pressed="false">3D</button>
+              <button type="button" data-tab="original" aria-pressed="false">Original</button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <canvas id="backlit" aria-label="Simulação da litofania acesa, com luz atrás"></canvas>
+            <canvas id="gl" class="hidden" aria-label="Prévia 3D da peça. Arraste para girar."></canvas>
+            <img id="original" class="hidden" alt="Imagem original enviada" />
+            <span class="badge" id="stage-badge">Simulação com luz atrás</span>
+          </div>
+          <div class="stage-tools">
+            <div class="ctl" id="light-ctl">
+              <div class="ctl-head"><label for="light">Intensidade da luz</label><span class="val" id="light-val">90%</span></div>
+              <input type="range" id="light" min="20" max="140" step="1" value="90" />
+            </div>
+            <button class="btn hidden" id="reset-view" type="button">Recentrar vista</button>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <div class="bar"></div>
+            <div class="lbls"><span>claro na foto → fino, passa luz</span><span>escuro na foto → grosso, bloqueia</span></div>
+          </div>
+          <div class="stats">
+            <div><div class="k">Dimensões finais</div><div class="v" id="st-dim">—</div></div>
+            <div><div class="k">Malha</div><div class="v" id="st-mesh">—</div></div>
+            <div><div class="k">Triângulos</div><div class="v" id="st-tri">—</div></div>
+            <div><div class="k">Arquivo STL</div><div class="v" id="st-size">—</div></div>
+          </div>
+          <div class="download">
+            <button class="btn primary" id="download" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+              Baixar STL
+            </button>
+            <span class="note" id="dl-note">STL binário em milímetros, já em pé e pronto para o Bambu Studio.</span>
+          </div>
+          <div class="status" id="status" aria-live="polite"></div>
+        </section>
+
+        <!-- controls -->
+        <div class="area-controls">
+          <section class="card" aria-labelledby="h-size">
+            <h2 id="h-size"><span class="num">3</span> Tamanho e espessura</h2>
+            <p class="sub">A altura acompanha a proporção da foto.</p>
+            <div class="ctl">
+              <div class="ctl-head"><label for="width">Largura da imagem</label>
+                <span class="val"><input type="number" data-bind="width" min="50" max="250" step="1" value="120" aria-label="Largura em milímetros" /> mm</span></div>
+              <input type="range" id="width" data-bind="width" min="50" max="250" step="1" value="120" />
+              <p class="hint" id="height-hint">Altura da imagem: —</p>
+            </div>
+            <div class="row2">
+              <div class="ctl">
+                <div class="ctl-head"><label for="minT">Espessura mínima</label>
+                  <span class="val"><input type="number" data-bind="minT" min="0.4" max="2" step="0.1" value="0.8" aria-label="Espessura mínima em milímetros" /> mm</span></div>
+                <input type="range" id="minT" data-bind="minT" min="0.4" max="2" step="0.1" value="0.8" />
+                <p class="hint">Partes claras. 0,8 mm = 2 linhas do bico 0,4.</p>
+              </div>
+              <div class="ctl">
+                <div class="ctl-head"><label for="maxT">Espessura máxima</label>
+                  <span class="val"><input type="number" data-bind="maxT" min="1.6" max="6" step="0.1" value="3.2" aria-label="Espessura máxima em milímetros" /> mm</span></div>
+                <input type="range" id="maxT" data-bind="maxT" min="1.6" max="6" step="0.1" value="3.2" />
+                <p class="hint">Partes escuras. 3,2 mm dá bom contraste.</p>
+              </div>
+            </div>
+            <div class="ctl">
+              <div class="ctl-head"><label id="lbl-detail">Detalhe da malha</label></div>
+              <div class="seg" role="group" aria-labelledby="lbl-detail">
+                <button type="button" data-detail="baixa" aria-pressed="false">Baixa<small>passo 1,0 mm</small></button>
+                <button type="button" data-detail="media" aria-pressed="true">Média<small>passo 0,6 mm</small></button>
+                <button type="button" data-detail="alta" aria-pressed="false">Alta<small>passo 0,4 mm</small></button>
+              </div>
+              <p class="hint">Alta captura fios de cabelo e texturas, mas o arquivo fica maior e a impressão, mais lenta.</p>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-img">
+            <h2 id="h-img"><span class="num">4</span> Ajustes da imagem</h2>
+            <p class="sub">Julgue pela prévia “Contra a luz”.</p>
+            <div class="ctl">
+              <div class="ctl-head"><label for="brightness">Brilho</label>
+                <span class="val"><input type="number" data-bind="brightness" min="-40" max="40" step="1" value="0" aria-label="Brilho" /></span></div>
+              <input type="range" id="brightness" data-bind="brightness" min="-40" max="40" step="1" value="0" />
+            </div>
+            <div class="ctl">
+              <div class="ctl-head"><label for="contrast">Contraste</label>
+                <span class="val"><input type="number" data-bind="contrast" min="0.5" max="1.8" step="0.05" value="1" aria-label="Contraste" /></span></div>
+              <input type="range" id="contrast" data-bind="contrast" min="0.5" max="1.8" step="0.05" value="1" />
+            </div>
+            <div class="ctl">
+              <div class="ctl-head"><label for="gamma">Gama</label>
+                <span class="val"><input type="number" data-bind="gamma" min="0.5" max="2" step="0.05" value="1" aria-label="Gama" /></span></div>
+              <input type="range" id="gamma" data-bind="gamma" min="0.5" max="2" step="0.05" value="1" />
+              <p class="hint">Gama maior escurece os meios-tons (peça mais grossa no geral); menor clareia.</p>
+            </div>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" id="invert" />
+                <span class="txt">Inverter (negativo)<small>Escuro vira fino e claro vira grosso</small></span></label>
+              <label class="switch"><input type="checkbox" id="mirror" />
+                <span class="txt">Espelhar horizontalmente<small>Útil se for olhar pelo lado liso, ou com texto na foto</small></span></label>
+              <label class="switch"><input type="checkbox" id="smooth" checked />
+                <span class="txt">Suavizar ruído<small>Amacia grão e compressão JPEG da foto</small></span></label>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-shape">
+            <h2 id="h-shape"><span class="num">5</span> Formato e moldura</h2>
+            <p class="sub">Placa para pendurar/apoiar, ou curva para virar luminária.</p>
+            <div class="ctl">
+              <div class="seg" role="group" aria-label="Formato da peça">
+                <button type="button" data-shape="flat" aria-pressed="true">Placa plana</button>
+                <button type="button" data-shape="curved" aria-pressed="false">Curva (luminária)</button>
+              </div>
+            </div>
+            <div class="ctl hidden" id="radius-ctl">
+              <div class="ctl-head"><label for="radius">Raio da curva</label>
+                <span class="val"><input type="number" data-bind="radius" min="35" max="200" step="1" value="60" aria-label="Raio em milímetros" /> mm</span></div>
+              <input type="range" id="radius" data-bind="radius" min="35" max="200" step="1" value="60" />
+              <p class="hint" id="radius-hint">Raio menor = curva mais fechada, abraçando a lâmpada LED.</p>
+            </div>
+            <div class="ctl">
+              <div class="ctl-head"><label for="border">Largura da moldura</label>
+                <span class="val"><input type="number" data-bind="border" min="0" max="15" step="0.5" value="4" aria-label="Moldura em milímetros" /> mm</span></div>
+              <input type="range" id="border" data-bind="border" min="0" max="15" step="0.5" value="4" />
+              <p class="hint">Borda na espessura máxima, em volta da imagem. Dá rigidez e acabamento.</p>
+            </div>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" id="hole" />
+                <span class="txt">Furo para pendurar<small>5 mm no topo da moldura (exige moldura de 8 mm ou mais)</small></span></label>
+            </div>
+            <div class="ctl" style="margin-top:16px">
+              <button class="btn" id="reset" type="button">Restaurar ajustes padrão</button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <section class="tips" aria-labelledby="h-tips">
+        <h2 id="h-tips">Dicas de impressão</h2>
+        <p>A litofania vive de detalhe e de luz atravessando o plástico. Estes ajustes no Bambu Studio fazem a diferença entre uma placa cinza e uma foto acesa:</p>
+        <div class="tip-grid">
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m7 8 5-5 5 5"/><path d="M4 21h16"/></svg></div>
+            <h3>Imprima em pé</h3>
+            <p>O STL já sai na vertical, que é onde o detalhe aparece. Use <b>brim/aba de 5–8 mm</b> para não tombar e dispense suportes.</p>
+          </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></div>
+            <h3>Filamento branco ou natural</h3>
+            <p><b>PLA branco</b> é o clássico. Cores escuras, silk e mármore bloqueiam ou mancham a luz que deveria atravessar a peça.</p>
+          </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
+            <h3>Camada fina: 0,12–0,16 mm</h3>
+            <p>Camada de 0,2 mm achata os meios-tons. Com <b>0,12 mm</b> os degradês ficam suaves, ao custo de mais tempo de impressão.</p>
+          </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><rect x="11" y="11" width="2" height="2"/></svg></div>
+            <h3>100% sólido, sem padrão interno</h3>
+            <p>Use <b>preenchimento de 100%</b> ou paredes em excesso (ex.: 999 loops). Qualquer padrão de infill aparece contra a luz.</p>
+          </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+            <h3>Devagar nas paredes</h3>
+            <p>Parede externa a <b>30–40 mm/s</b> reduz vibração e linhas fantasmas, que na litofania viram listras na foto acesa.</p>
+          </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg></div>
+            <h3>Luz atrás, com folga</h3>
+            <p>Um <b>LED a alguns centímetros</b> atrás (ou dentro da curva, na versão luminária) espalha a luz. Encostado, marca o ponto quente.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer>Feito para imprimir em casa: foto → STL → luz atrás. Boa impressão!</footer>
+    </div>
+
+    <script>
+      "use strict";
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+      function fmt(n, d) { return n.toFixed(d == null ? 1 : d).replace(".", ","); }
+      function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+      var STEPS = { baixa: 1.0, media: 0.6, alta: 0.4 };
+      var DEFAULTS = {
+        width: 120, minT: 0.8, maxT: 3.2, detail: "media",
+        brightness: 0, contrast: 1, gamma: 1,
+        invert: false, mirror: false, smooth: true,
+        shape: "flat", radius: 60, border: 4, hole: false, light: 90
+      };
+      var state = Object.assign({}, DEFAULTS);
+      var source = null; // {canvas, w, h, name}
+      var activeTab = "backlit";
+      var glDirty = true;
+
+      /* ---------------- sample image ---------------- */
+      function makeSample() {
+        var c = document.createElement("canvas"); c.width = 960; c.height = 720;
+        var x = c.getContext("2d");
+        var sky = x.createLinearGradient(0, 0, 0, 470);
+        sky.addColorStop(0, "#f9e7bd"); sky.addColorStop(0.55, "#f4c98a"); sky.addColorStop(1, "#e8a56b");
+        x.fillStyle = sky; x.fillRect(0, 0, 960, 470);
+        // sun + halo
+        var halo = x.createRadialGradient(660, 250, 10, 660, 250, 190);
+        halo.addColorStop(0, "rgba(255,252,235,0.95)"); halo.addColorStop(0.35, "rgba(255,240,200,0.55)"); halo.addColorStop(1, "rgba(255,240,200,0)");
+        x.fillStyle = halo; x.fillRect(420, 10, 480, 480);
+        x.fillStyle = "#fffdf2"; x.beginPath(); x.arc(660, 250, 62, 0, 7); x.fill();
+        // far mountains
+        x.fillStyle = "#9a7a63"; x.beginPath(); x.moveTo(0, 470);
+        [[0,380],[150,270],[300,370],[430,240],[580,380],[720,290],[960,400],[960,470]].forEach(function(p){ x.lineTo(p[0],p[1]); });
+        x.closePath(); x.fill();
+        // snow caps
+        x.fillStyle = "#f3e3c8";
+        [[430,240],[150,270],[720,290]].forEach(function(p){
+          x.beginPath(); x.moveTo(p[0]-42, p[1]+38); x.lineTo(p[0], p[1]); x.lineTo(p[0]+42, p[1]+38);
+          x.lineTo(p[0]+16, p[1]+26); x.lineTo(p[0], p[1]+40); x.lineTo(p[0]-18, p[1]+24); x.closePath(); x.fill();
+        });
+        // near ridge
+        x.fillStyle = "#4c3a2c"; x.beginPath(); x.moveTo(0, 470);
+        [[0,430],[190,345],[360,445],[540,360],[760,450],[960,380],[960,470]].forEach(function(p){ x.lineTo(p[0],p[1]); });
+        x.closePath(); x.fill();
+        // lake
+        var lake = x.createLinearGradient(0, 470, 0, 720);
+        lake.addColorStop(0, "#e9b57e"); lake.addColorStop(1, "#7d5c40");
+        x.fillStyle = lake; x.fillRect(0, 470, 960, 250);
+        // sun reflection
+        x.fillStyle = "rgba(255,246,214,0.85)";
+        for (var i = 0; i < 26; i++) {
+          var y = 482 + i * 9, w = 26 + i * 4.5, off = Math.sin(i * 2.4) * 14;
+          x.fillRect(660 - w / 2 + off, y, w, 3.2);
+        }
+        // shore + pines
+        x.fillStyle = "#2b2016"; x.beginPath(); x.moveTo(0, 720); x.lineTo(0, 620);
+        x.quadraticCurveTo(260, 575, 470, 640); x.quadraticCurveTo(700, 700, 960, 655); x.lineTo(960, 720); x.closePath(); x.fill();
+        function pine(px, py, s) {
+          x.fillStyle = "#1d150e";
+          x.fillRect(px - 3 * s, py - 26 * s, 6 * s, 26 * s);
+          for (var k = 0; k < 4; k++) {
+            var w = (34 - k * 7) * s, yy = py - (20 + k * 24) * s;
+            x.beginPath(); x.moveTo(px - w, yy); x.lineTo(px, yy - 34 * s); x.lineTo(px + w, yy); x.closePath(); x.fill();
+          }
+        }
+        pine(70, 655, 1.25); pine(140, 640, 0.9); pine(205, 652, 1.05); pine(855, 668, 1.15); pine(915, 655, 0.85); pine(795, 678, 0.7);
+        // birds
+        x.strokeStyle = "#3a2a1c"; x.lineWidth = 3.4; x.lineCap = "round";
+        [[240,150,16],[300,120,12],[185,105,10]].forEach(function(b){
+          x.beginPath(); x.moveTo(b[0]-b[2], b[1]); x.quadraticCurveTo(b[0]-b[2]/2, b[1]-b[2]*0.7, b[0], b[1]);
+          x.quadraticCurveTo(b[0]+b[2]/2, b[1]-b[2]*0.7, b[0]+b[2], b[1]); x.stroke();
+        });
+        return c;
+      }
+
+      function setSource(canvas, name, url) {
+        source = { canvas: canvas, w: canvas.width, h: canvas.height, name: name };
+        $("#fname").textContent = name;
+        $("#fdim").textContent = canvas.width + " × " + canvas.height + " px";
+        var thumb = $("#thumb"), orig = $("#original");
+        var src = url || canvas.toDataURL("image/png");
+        thumb.src = src; orig.src = src;
+        scheduleUpdate();
+      }
+
+      /* ---------------- image -> luminance ---------------- */
+      var tmpCanvas = document.createElement("canvas");
+      function getLum(cols) {
+        var rows = Math.max(2, Math.round(cols * source.h / source.w));
+        tmpCanvas.width = cols; tmpCanvas.height = rows;
+        var ctx = tmpCanvas.getContext("2d", { willReadFrequently: true });
+        ctx.save();
+        if (state.mirror) { ctx.translate(cols, 0); ctx.scale(-1, 1); }
+        ctx.drawImage(source.canvas, 0, 0, cols, rows);
+        ctx.restore();
+        var px = ctx.getImageData(0, 0, cols, rows).data;
+        var lum = new Float32Array(cols * rows);
+        var b = state.brightness / 100, ct = state.contrast, gm = state.gamma;
+        for (var i = 0, p = 0; i < lum.length; i++, p += 4) {
+          var v = (0.2126 * px[p] + 0.7152 * px[p + 1] + 0.0722 * px[p + 2]) / 255;
+          v = (v - 0.5) * ct + 0.5 + b;
+          v = clamp(v, 0, 1);
+          if (gm !== 1) v = Math.pow(v, gm);
+          if (state.invert) v = 1 - v;
+          lum[i] = v;
+        }
+        if (state.smooth) lum = blur3(lum, cols, rows);
+        return { data: lum, cols: cols, rows: rows };
+      }
+      function blur3(src, cols, rows) {
+        var out = new Float32Array(src.length);
+        for (var j = 0; j < rows; j++) {
+          for (var i = 0; i < cols; i++) {
+            var sum = 0, n = 0;
+            for (var dj = -1; dj <= 1; dj++) {
+              var jj = j + dj; if (jj < 0 || jj >= rows) continue;
+              for (var di = -1; di <= 1; di++) {
+                var ii = i + di; if (ii < 0 || ii >= cols) continue;
+                sum += src[jj * cols + ii]; n++;
+              }
+            }
+            out[j * cols + i] = sum / n;
+          }
+        }
+        return out;
+      }
+      // thickness at image coords u (0..1 left->right), vTop (0..1 top->bottom); outside = border
+      function thicknessAt(lum, u, vTop) {
+        if (u < 0 || u > 1 || vTop < 0 || vTop > 1) return state.maxT;
+        var fx = u * (lum.cols - 1), fy = vTop * (lum.rows - 1);
+        var x0 = Math.floor(fx), y0 = Math.floor(fy);
+        var x1 = Math.min(lum.cols - 1, x0 + 1), y1 = Math.min(lum.rows - 1, y0 + 1);
+        var tx = fx - x0, ty = fy - y0, d = lum.data, c = lum.cols;
+        var v = d[y0 * c + x0] * (1 - tx) * (1 - ty) + d[y0 * c + x1] * tx * (1 - ty) +
+                d[y1 * c + x0] * (1 - tx) * ty + d[y1 * c + x1] * tx * ty;
+        return state.maxT - v * (state.maxT - state.minT);
+      }
+
+      function dims() {
+        var height = state.width * source.h / source.w;
+        return {
+          height: height,
+          totalW: state.width + 2 * state.border,
+          totalH: height + 2 * state.border
+        };
+      }
+
+      /* ---------------- backlit preview ---------------- */
+      function renderBacklit() {
+        var d = dims();
+        var cw = 480, ch = Math.round(cw * d.totalH / d.totalW);
+        if (ch > 620) { ch = 620; cw = Math.round(ch * d.totalW / d.totalH); }
+        var cv = $("#backlit");
+        cv.width = cw; cv.height = ch;
+        cv.style.aspectRatio = cw + " / " + ch;
+        var lum = getLum(Math.max(60, Math.round(440 * state.width / d.totalW)));
+        var ctx = cv.getContext("2d");
+        var img = ctx.createImageData(cw, ch);
+        var data = img.data;
+        var range = state.maxT - state.minT;
+        var light = state.light / 100;
+        var holeCx = d.totalW / 2, holeCy = d.totalH - state.border / 2;
+        for (var py = 0; py < ch; py++) {
+          var ymm = (1 - (py + 0.5) / ch) * d.totalH; // from bottom
+          var vTop = 1 - (ymm - state.border) / d.height;
+          for (var pxI = 0; pxI < cw; pxI++) {
+            var xmm = (pxI + 0.5) / cw * d.totalW;
+            var u = (xmm - state.border) / state.width;
+            var idx = (py * cw + pxI) * 4;
+            if (state.hole) {
+              var dx = xmm - holeCx, dy = ymm - holeCy;
+              if (dx * dx + dy * dy < 6.25) { // r=2.5mm: light pours through
+                data[idx] = 255; data[idx + 1] = 244; data[idx + 2] = 214; data[idx + 3] = 255;
+                continue;
+              }
+            }
+            var t = thicknessAt(lum, u, vTop);
+            var n = range > 0 ? (t - state.minT) / range : 0;
+            var trans = Math.pow(0.09, n) * light; // Beer-Lambert-ish
+            data[idx]     = clamp(16 + 255 * trans, 0, 255);
+            data[idx + 1] = clamp(11 + 216 * trans, 0, 255);
+            data[idx + 2] = clamp(7 + 158 * trans, 0, 255);
+            data[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+
+      /* ---------------- grid / stats ---------------- */
+      var MAX_CELLS = 160000;
+      function computeGrid() {
+        var d = dims();
+        var step = STEPS[state.detail];
+        var cols = Math.round(d.totalW / step) + 1;
+        var rows = Math.round(d.totalH / step) + 1;
+        var cells = (cols - 1) * (rows - 1);
+        if (cells > MAX_CELLS) {
+          var f = Math.sqrt(cells / MAX_CELLS);
+          cols = Math.max(8, Math.round(cols / f));
+          rows = Math.max(8, Math.round(rows / f));
+        }
+        return { cols: cols, rows: rows, stepX: d.totalW / (cols - 1), stepY: d.totalH / (rows - 1), d: d };
+      }
+      function cellIncluded(g, i, j) {
+        if (!state.hole) return true;
+        var cx = (i + 0.5) * g.stepX, cy = (j + 0.5) * g.stepY;
+        var dx = cx - g.d.totalW / 2, dy = cy - (g.d.totalH - state.border / 2);
+        return dx * dx + dy * dy >= 6.25;
+      }
+      function countTriangles(g) {
+        var cc = g.cols - 1, rr = g.rows - 1, included = 0, walls = 0;
+        var inc = new Uint8Array(cc * rr);
+        for (var j = 0; j < rr; j++) for (var i = 0; i < cc; i++) {
+          if (cellIncluded(g, i, j)) { inc[j * cc + i] = 1; included++; }
+        }
+        for (var j2 = 0; j2 < rr; j2++) for (var i2 = 0; i2 < cc; i2++) {
+          if (!inc[j2 * cc + i2]) continue;
+          if (i2 === 0 || !inc[j2 * cc + i2 - 1]) walls++;
+          if (i2 === cc - 1 || !inc[j2 * cc + i2 + 1]) walls++;
+          if (j2 === 0 || !inc[(j2 - 1) * cc + i2]) walls++;
+          if (j2 === rr - 1 || !inc[(j2 + 1) * cc + i2]) walls++;
+        }
+        return { tris: included * 4 + walls * 2, inc: inc };
+      }
+      function updateStats() {
+        var g = computeGrid(), d = g.d;
+        var ct = countTriangles(g);
+        var depth, widthLbl;
+        if (state.shape === "curved") {
+          var half = d.totalW / (2 * state.radius);
+          depth = state.maxT + state.radius * (1 - Math.cos(half));
+          widthLbl = fmt(2 * (state.radius + state.maxT) * Math.sin(half), 0);
+        } else { depth = state.maxT; widthLbl = fmt(d.totalW, 0); }
+        $("#st-dim").textContent = widthLbl + " × " + fmt(d.totalH, 0) + " × " + fmt(depth, 1) + " mm";
+        $("#st-mesh").textContent = g.cols + " × " + g.rows + " · " + fmt(g.stepX, 2) + " mm";
+        $("#st-tri").textContent = ct.tris.toLocaleString("pt-BR");
+        var mb = (84 + 50 * ct.tris) / 1e6;
+        $("#st-size").textContent = (mb < 1 ? fmt(mb * 1000, 0) + " KB" : fmt(mb, 1) + " MB");
+        $("#height-hint").textContent = "Altura da imagem: " + fmt(d.height, 0) + " mm (peça total: " +
+          fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) + " mm com a moldura)";
+        if (state.shape === "curved") {
+          var deg = Math.round(d.totalW / state.radius * 180 / Math.PI);
+          $("#radius-hint").textContent = "Arco de ~" + deg + "°. Raio menor = curva mais fechada, abraçando a lâmpada LED.";
+        }
+        return g;
+      }
+
+      /* ---------------- STL export ---------------- */
+      function vertexPos(g, tArr, i, j, front) {
+        var x = i * g.stepX, y = j * g.stepY, t = tArr[j * g.cols + i];
+        if (state.shape === "curved") {
+          var theta = (x - g.d.totalW / 2) / state.radius;
+          var rad = state.radius + (front ? t : 0);
+          return [rad * Math.sin(theta), rad * Math.cos(theta) - state.radius, y];
+        }
+        return [x - g.d.totalW / 2, front ? t : 0, y];
+      }
+      function buildThicknessGrid(g) {
+        var imgCols = Math.max(8, Math.round(g.cols * state.width / g.d.totalW));
+        var lum = getLum(imgCols);
+        var tArr = new Float32Array(g.cols * g.rows);
+        for (var j = 0; j < g.rows; j++) {
+          var ymm = j * g.stepY;
+          var vTop = 1 - (ymm - state.border) / g.d.height;
+          for (var i = 0; i < g.cols; i++) {
+            var u = (i * g.stepX - state.border) / state.width;
+            tArr[j * g.cols + i] = thicknessAt(lum, u, vTop);
+          }
+        }
+        return tArr;
+      }
+      function generateSTL() {
+        var g = computeGrid();
+        var counted = countTriangles(g);
+        var tris = counted.tris, inc = counted.inc;
+        var tArr = buildThicknessGrid(g);
+        var buf = new ArrayBuffer(84 + 50 * tris);
+        var dv = new DataView(buf);
+        var header = "Litofania " + Math.round(g.d.totalW) + "x" + Math.round(g.d.totalH) + "mm - gerador de litofania 3D";
+        for (var h = 0; h < Math.min(80, header.length); h++) dv.setUint8(h, header.charCodeAt(h));
+        dv.setUint32(80, tris, true);
+        var off = 84;
+        function tri(a, b, c) {
+          var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+          var vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+          var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+          var len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+          dv.setFloat32(off, nx / len, true); dv.setFloat32(off + 4, ny / len, true); dv.setFloat32(off + 8, nz / len, true);
+          var pts = [a, b, c];
+          for (var k = 0; k < 3; k++) {
+            dv.setFloat32(off + 12 + k * 12, pts[k][0], true);
+            dv.setFloat32(off + 16 + k * 12, pts[k][1], true);
+            dv.setFloat32(off + 20 + k * 12, pts[k][2], true);
+          }
+          dv.setUint16(off + 48, 0, true);
+          off += 50;
+        }
+        var cc = g.cols - 1, rr = g.rows - 1;
+        for (var j = 0; j < rr; j++) {
+          for (var i = 0; i < cc; i++) {
+            if (!inc[j * cc + i]) continue;
+            var A = vertexPos(g, tArr, i, j, true), B = vertexPos(g, tArr, i + 1, j, true);
+            var C = vertexPos(g, tArr, i + 1, j + 1, true), D = vertexPos(g, tArr, i, j + 1, true);
+            var A2 = vertexPos(g, tArr, i, j, false), B2 = vertexPos(g, tArr, i + 1, j, false);
+            var C2 = vertexPos(g, tArr, i + 1, j + 1, false), D2 = vertexPos(g, tArr, i, j + 1, false);
+            tri(A, D, C); tri(A, C, B);       // frente (relevo)
+            tri(A2, B2, C2); tri(A2, C2, D2); // verso (liso)
+            var edges = [
+              [A, B, A2, B2, j === 0 || !inc[(j - 1) * cc + i]],
+              [B, C, B2, C2, i === cc - 1 || !inc[j * cc + i + 1]],
+              [C, D, C2, D2, j === rr - 1 || !inc[(j + 1) * cc + i]],
+              [D, A, D2, A2, i === 0 || !inc[j * cc + i - 1]]
+            ];
+            for (var e = 0; e < 4; e++) {
+              if (!edges[e][4]) continue;
+              tri(edges[e][0], edges[e][1], edges[e][3]);
+              tri(edges[e][0], edges[e][3], edges[e][2]);
+            }
+          }
+        }
+        return { blob: new Blob([buf], { type: "model/stl" }), tris: tris, g: g };
+      }
+
+      /* ---------------- WebGL preview ---------------- */
+      var gl = null, glProg = null, glBuffers = null, glCount = 0;
+      var rot = { az: 0.5, el: 0.28 };
+      function initGL() {
+        var cv = $("#gl");
+        gl = cv.getContext("webgl2") || cv.getContext("webgl");
+        if (!gl) return false;
+        if (!gl.getExtension("OES_element_index_uint") && !window.WebGL2RenderingContext) return false;
+        var vs = "attribute vec3 aPos; attribute vec3 aNorm; attribute float aGlow;" +
+          "uniform mat4 uMVP; uniform mat4 uModel; varying vec3 vN; varying float vG;" +
+          "void main(){ vN = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz) * aNorm; vG = aGlow;" +
+          " gl_Position = uMVP * vec4(aPos, 1.0); }";
+        var fs = "precision mediump float; varying vec3 vN; varying float vG; uniform float uLight;" +
+          "void main(){ vec3 n = normalize(vN);" +
+          " vec3 L = normalize(vec3(-0.45, 0.65, 0.85));" +
+          " float diff = max(dot(n, L), 0.0);" +
+          " vec3 base = vec3(0.94, 0.88, 0.78);" +
+          " vec3 col = base * (0.34 + 0.78 * diff);" +
+          " col += vec3(1.0, 0.72, 0.38) * vG * 0.5 * uLight * max(n.z, 0.0);" +
+          " gl_FragColor = vec4(col, 1.0); }";
+        function sh(type, src) {
+          var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s;
+        }
+        glProg = gl.createProgram();
+        gl.attachShader(glProg, sh(gl.VERTEX_SHADER, vs));
+        gl.attachShader(glProg, sh(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(glProg);
+        gl.enable(gl.DEPTH_TEST);
+        return true;
+      }
+      function buildGLMesh() {
+        if (!gl && !initGL()) { setStatus("Seu navegador não suporta WebGL — use a prévia “Contra a luz”.", true); return; }
+        var d = dims();
+        var cols = d.totalW >= d.totalH ? 180 : Math.max(70, Math.round(180 * d.totalW / d.totalH));
+        var rows = Math.max(40, Math.round(cols * d.totalH / d.totalW));
+        if (rows > 200) { cols = Math.round(cols * 200 / rows); rows = 200; }
+        var g = { cols: cols, rows: rows, stepX: d.totalW / (cols - 1), stepY: d.totalH / (rows - 1), d: d };
+        var tArr = buildThicknessGrid(g);
+        var nv = cols * rows * 2;
+        var pos = new Float32Array(nv * 3), glow = new Float32Array(nv);
+        var range = state.maxT - state.minT;
+        var minB = [1e9, 1e9, 1e9], maxB = [-1e9, -1e9, -1e9];
+        for (var layer = 0; layer < 2; layer++) {
+          for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+            var idx = layer * cols * rows + j * cols + i;
+            var p = vertexPos(g, tArr, i, j, layer === 0);
+            // model -> GL coords: x = X, y = altura (Z), z = profundidade (Y)
+            var q = [p[0], p[2] - d.totalH / 2, p[1] - state.maxT / 2];
+            pos[idx * 3] = q[0]; pos[idx * 3 + 1] = q[1]; pos[idx * 3 + 2] = q[2];
+            for (var k = 0; k < 3; k++) { minB[k] = Math.min(minB[k], q[k]); maxB[k] = Math.max(maxB[k], q[k]); }
+            glow[idx] = layer === 0 && range > 0 ? 1 - (tArr[j * cols + i] - state.minT) / range : 0;
+          }
+        }
+        // center + normalize
+        var center = [(minB[0] + maxB[0]) / 2, (minB[1] + maxB[1]) / 2, (minB[2] + maxB[2]) / 2];
+        var maxDim = Math.max(maxB[0] - minB[0], maxB[1] - minB[1], maxB[2] - minB[2]) || 1;
+        var sc = 1.72 / maxDim;
+        for (var v = 0; v < nv; v++) for (var k2 = 0; k2 < 3; k2++) pos[v * 3 + k2] = (pos[v * 3 + k2] - center[k2]) * sc;
+        var cc = cols - 1, rr = rows - 1, back = cols * rows;
+        var idxArr = [];
+        // GL coords (x, altura, profundidade) espelham o STL (x, profundidade, altura): inverte o enrolamento
+        function quad(a, b, c, dd) { idxArr.push(a, dd, c, a, c, b); }
+        for (var j2 = 0; j2 < rr; j2++) for (var i2 = 0; i2 < cc; i2++) {
+          if (!cellIncluded(g, i2, j2)) continue;
+          var A = j2 * cols + i2, B = A + 1, Dd = A + cols, C = Dd + 1;
+          quad(A, Dd, C, B);                                   // frente
+          quad(A + back, B + back, C + back, Dd + back);       // verso
+          if (j2 === 0 || !cellIncluded(g, i2, j2 - 1)) quad(A, B, B + back, A + back);
+          if (i2 === cc - 1 || !cellIncluded(g, i2 + 1, j2)) quad(B, C, C + back, B + back);
+          if (j2 === rr - 1 || !cellIncluded(g, i2, j2 + 1)) quad(C, Dd, Dd + back, C + back);
+          if (i2 === 0 || !cellIncluded(g, i2 - 1, j2)) quad(Dd, A, A + back, Dd + back);
+        }
+        var indices = new Uint32Array(idxArr);
+        // smooth normals
+        var norm = new Float32Array(nv * 3);
+        for (var t = 0; t < indices.length; t += 3) {
+          var ia = indices[t] * 3, ib = indices[t + 1] * 3, ic = indices[t + 2] * 3;
+          var ux = pos[ib] - pos[ia], uy = pos[ib + 1] - pos[ia + 1], uz = pos[ib + 2] - pos[ia + 2];
+          var vx = pos[ic] - pos[ia], vy = pos[ic + 1] - pos[ia + 1], vz = pos[ic + 2] - pos[ia + 2];
+          var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+          [ia, ib, ic].forEach(function (ii) { norm[ii] += nx; norm[ii + 1] += ny; norm[ii + 2] += nz; });
+        }
+        for (var n = 0; n < nv; n++) {
+          var len = Math.sqrt(norm[n*3]**2 + norm[n*3+1]**2 + norm[n*3+2]**2) || 1;
+          norm[n*3] /= len; norm[n*3+1] /= len; norm[n*3+2] /= len;
+        }
+        if (glBuffers) { gl.deleteBuffer(glBuffers.pos); gl.deleteBuffer(glBuffers.norm); gl.deleteBuffer(glBuffers.glow); gl.deleteBuffer(glBuffers.idx); }
+        function mkBuf(target, arr) { var b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, arr, gl.STATIC_DRAW); return b; }
+        glBuffers = {
+          pos: mkBuf(gl.ARRAY_BUFFER, pos), norm: mkBuf(gl.ARRAY_BUFFER, norm),
+          glow: mkBuf(gl.ARRAY_BUFFER, glow), idx: mkBuf(gl.ELEMENT_ARRAY_BUFFER, indices)
+        };
+        glCount = indices.length;
+        glDirty = false;
+        drawGL();
+      }
+      function matMul(a, b) {
+        var o = new Float32Array(16);
+        for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) {
+          var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+          o[c * 4 + r] = s;
+        }
+        return o;
+      }
+      function drawGL() {
+        if (!gl || !glBuffers) return;
+        var cv = $("#gl");
+        var rect = cv.getBoundingClientRect();
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var w = Math.max(50, Math.round(rect.width * dpr)), h = Math.max(50, Math.round(rect.height * dpr));
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.useProgram(glProg);
+        var aspect = w / h, f = 1 / Math.tan(16 * Math.PI / 180), near = 0.1, far = 20;
+        var proj = new Float32Array([f / aspect,0,0,0, 0,f,0,0, 0,0,(far+near)/(near-far),-1, 0,0,2*far*near/(near-far),0]);
+        var ca = Math.cos(rot.az), sa = Math.sin(rot.az), ce = Math.cos(rot.el), se = Math.sin(rot.el);
+        var rotY = new Float32Array([ca,0,-sa,0, 0,1,0,0, sa,0,ca,0, 0,0,0,1]);
+        var rotX = new Float32Array([1,0,0,0, 0,ce,se,0, 0,-se,ce,0, 0,0,0,1]);
+        var model = matMul(rotX, rotY);
+        var view = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,-3.6,1]);
+        var mvp = matMul(proj, matMul(view, model));
+        gl.uniformMatrix4fv(gl.getUniformLocation(glProg, "uMVP"), false, mvp);
+        gl.uniformMatrix4fv(gl.getUniformLocation(glProg, "uModel"), false, model);
+        gl.uniform1f(gl.getUniformLocation(glProg, "uLight"), state.light / 100);
+        function bind(name, buf, size) {
+          var loc = gl.getAttribLocation(glProg, name);
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.enableVertexAttribArray(loc);
+          gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+        }
+        bind("aPos", glBuffers.pos, 3); bind("aNorm", glBuffers.norm, 3); bind("aGlow", glBuffers.glow, 1);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, glBuffers.idx);
+        gl.drawElements(gl.TRIANGLES, glCount, gl.UNSIGNED_INT, 0);
+      }
+
+      /* ---------------- UI wiring ---------------- */
+      var statusTimer = null;
+      function setStatus(msg, isErr) {
+        var el = $("#status");
+        el.textContent = msg || "";
+        el.classList.toggle("err", !!isErr);
+        clearTimeout(statusTimer);
+        if (msg && !isErr) statusTimer = setTimeout(function () { el.textContent = ""; }, 6000);
+      }
+      var updateTimer = null;
+      function scheduleUpdate() {
+        clearTimeout(updateTimer);
+        updateTimer = setTimeout(update, 50);
+      }
+      function update() {
+        if (!source) return;
+        // constraints
+        if (state.maxT < state.minT + 0.4) state.maxT = Math.round((state.minT + 0.4) * 10) / 10;
+        if (state.hole && state.border < 8) state.border = 8;
+        if (state.shape === "curved") {
+          var minR = Math.ceil(dims().totalW * 0.18);
+          if (state.radius < minR) state.radius = minR;
+          var rEl = $("#radius"); rEl.min = Math.max(35, minR);
+        }
+        syncInputs();
+        renderBacklit();
+        updateStats();
+        glDirty = true;
+        if (activeTab === "gl") buildGLMesh();
+      }
+      function syncInputs() {
+        $$("[data-bind]").forEach(function (el) {
+          var key = el.getAttribute("data-bind");
+          if (document.activeElement !== el) el.value = state[key];
+        });
+        $$("[data-detail]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-detail") === state.detail)); });
+        $$("[data-shape]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-shape") === state.shape)); });
+        $("#radius-ctl").classList.toggle("hidden", state.shape !== "curved");
+        $("#invert").checked = state.invert;
+        $("#mirror").checked = state.mirror;
+        $("#smooth").checked = state.smooth;
+        $("#hole").checked = state.hole;
+        $("#light").value = state.light;
+        $("#light-val").textContent = state.light + "%";
+        $("#dl-note").textContent = state.shape === "curved"
+          ? "STL binário em milímetros, já em pé com a curva da luminária — pronto para o Bambu Studio."
+          : "STL binário em milímetros, já em pé e pronto para o Bambu Studio.";
+      }
+
+      $$("[data-bind]").forEach(function (el) {
+        el.addEventListener("input", function () {
+          var key = el.getAttribute("data-bind");
+          var v = parseFloat(el.value);
+          if (isNaN(v)) return;
+          state[key] = v;
+          // keep the paired control in sync immediately
+          $$('[data-bind="' + key + '"]').forEach(function (o) { if (o !== el) o.value = v; });
+          scheduleUpdate();
+        });
+        el.addEventListener("change", function () {
+          var key = el.getAttribute("data-bind");
+          var v = parseFloat(el.value);
+          if (isNaN(v)) v = DEFAULTS[key];
+          state[key] = clamp(v, parseFloat(el.min), parseFloat(el.max));
+          scheduleUpdate();
+        });
+      });
+      $$("[data-detail]").forEach(function (b) {
+        b.addEventListener("click", function () { state.detail = b.getAttribute("data-detail"); scheduleUpdate(); });
+      });
+      $$("[data-shape]").forEach(function (b) {
+        b.addEventListener("click", function () { state.shape = b.getAttribute("data-shape"); scheduleUpdate(); });
+      });
+      ["invert", "mirror", "smooth"].forEach(function (id) {
+        $("#" + id).addEventListener("change", function (e) { state[id] = e.target.checked; scheduleUpdate(); });
+      });
+      $("#hole").addEventListener("change", function (e) {
+        state.hole = e.target.checked;
+        if (state.hole && state.border < 8) setStatus("Moldura ajustada para 8 mm para o furo caber com folga.");
+        scheduleUpdate();
+      });
+      $("#light").addEventListener("input", function (e) {
+        state.light = parseInt(e.target.value, 10);
+        $("#light-val").textContent = state.light + "%";
+        scheduleUpdate();
+      });
+      $("#reset").addEventListener("click", function () {
+        state = Object.assign({}, DEFAULTS);
+        rot = { az: 0.5, el: 0.28 };
+        scheduleUpdate();
+        setStatus("Ajustes restaurados para o padrão.");
+      });
+
+      // tabs
+      var BADGES = { backlit: "Simulação com luz atrás", gl: "Arraste para girar a peça", original: "Foto original" };
+      $$("[data-tab]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          activeTab = b.getAttribute("data-tab");
+          $$("[data-tab]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+          $("#backlit").classList.toggle("hidden", activeTab !== "backlit");
+          $("#gl").classList.toggle("hidden", activeTab !== "gl");
+          $("#original").classList.toggle("hidden", activeTab !== "original");
+          $("#reset-view").classList.toggle("hidden", activeTab !== "gl");
+          $("#stage-badge").textContent = BADGES[activeTab];
+          if (activeTab === "gl") { if (glDirty || !glBuffers) buildGLMesh(); else drawGL(); }
+        });
+      });
+      $("#reset-view").addEventListener("click", function () { rot = { az: 0.5, el: 0.28 }; drawGL(); });
+
+      // drag to rotate
+      (function () {
+        var cv = $("#gl"), dragging = false, lx = 0, ly = 0;
+        cv.addEventListener("pointerdown", function (e) { dragging = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+        cv.addEventListener("pointermove", function (e) {
+          if (!dragging) return;
+          rot.az += (e.clientX - lx) * 0.01;
+          rot.el = clamp(rot.el + (e.clientY - ly) * 0.01, -1.2, 1.2);
+          lx = e.clientX; ly = e.clientY;
+          drawGL();
+        });
+        ["pointerup", "pointercancel"].forEach(function (ev) { cv.addEventListener(ev, function () { dragging = false; }); });
+      })();
+      window.addEventListener("resize", function () { if (activeTab === "gl") drawGL(); });
+
+      /* ---------------- upload ---------------- */
+      function loadFile(file) {
+        if (!file) return;
+        if (!/^image\//.test(file.type)) { setStatus("Esse arquivo não é uma imagem. Envie JPG, PNG ou WebP.", true); return; }
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          var scale = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+          var c = document.createElement("canvas");
+          c.width = Math.round(img.naturalWidth * scale);
+          c.height = Math.round(img.naturalHeight * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          setSource(c, file.name, url);
+          setStatus("Foto carregada! Ajuste e confira a prévia contra a luz.");
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(url);
+          setStatus("Não consegui abrir essa imagem (HEIC do iPhone costuma falhar). Converta para JPG e tente de novo.", true);
+        };
+        img.src = url;
+      }
+      $("#pick").addEventListener("click", function () { $("#file").click(); });
+      $("#file").addEventListener("change", function (e) { loadFile(e.target.files[0]); e.target.value = ""; });
+      var drop = $("#drop");
+      ["dragenter", "dragover"].forEach(function (ev) {
+        document.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("drag"); });
+      });
+      ["dragleave", "drop"].forEach(function (ev) {
+        document.addEventListener(ev, function (e) { e.preventDefault(); if (ev === "drop" || e.target === document.documentElement) drop.classList.remove("drag"); });
+      });
+      document.addEventListener("drop", function (e) {
+        if (e.dataTransfer && e.dataTransfer.files.length) loadFile(e.dataTransfer.files[0]);
+      });
+      document.addEventListener("paste", function (e) {
+        var items = (e.clipboardData || {}).items || [];
+        for (var i = 0; i < items.length; i++) {
+          if (/^image\//.test(items[i].type)) { loadFile(items[i].getAsFile()); break; }
+        }
+      });
+      $("#rotate").addEventListener("click", function () {
+        if (!source) return;
+        var c = document.createElement("canvas");
+        c.width = source.h; c.height = source.w;
+        var ctx = c.getContext("2d");
+        ctx.translate(c.width / 2, c.height / 2);
+        ctx.rotate(Math.PI / 2);
+        ctx.drawImage(source.canvas, -source.w / 2, -source.h / 2);
+        setSource(c, source.name, null);
+      });
+
+      /* ---------------- download ---------------- */
+      $("#download").addEventListener("click", function () {
+        var btn = $("#download");
+        btn.disabled = true;
+        var label = btn.innerHTML;
+        btn.textContent = "Gerando a malha…";
+        setTimeout(function () {
+          try {
+            var out = generateSTL();
+            var name = "litofania-" + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.totalH) + "mm" +
+              (state.shape === "curved" ? "-curva" : "") + ".stl";
+            var url = URL.createObjectURL(out.blob);
+            var a = document.createElement("a");
+            a.href = url; a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            setStatus("STL gerado: " + name + " (" + out.tris.toLocaleString("pt-BR") + " triângulos). Boa impressão!");
+          } catch (err) {
+            setStatus("Algo falhou ao gerar o STL. Tente o detalhe médio ou uma largura menor.", true);
+          }
+          btn.disabled = false;
+          btn.innerHTML = label;
+        }, 30);
+      });
+
+      /* ---------------- boot ---------------- */
+      setSource(makeSample(), "Imagem de exemplo", null);
+      setStatus("Mostrando uma imagem de exemplo — envie sua foto para gerar a sua litofania.");
+      update();
+    </script>
+  </body>
+</html>
