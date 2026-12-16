@@ -169,6 +169,7 @@
       @media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
       .hidden { display: none !important; }
       .seg.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+      .seg.grid2 .span2 { grid-column: span 2; }
       .type-panel { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 8px; }
       .type-panel .panel-title { font-weight: 700; font-size: 0.94rem; margin: 8px 0 2px; }
 
@@ -236,7 +237,7 @@
       <header class="top">
         <div>
           <h1>Sua foto virando <span class="glow">luz</span> em 3D</h1>
-          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. Faça uma placa, uma luminária curva, um ímã de geladeira ou um chaveiro.</p>
+          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur ou um enfeite pendurável.</p>
         </div>
         <div class="steps" aria-hidden="true">
           <span><b>1</b> Envie a foto</span>
@@ -318,9 +319,9 @@
         <div class="area-controls">
           <section class="card" aria-labelledby="h-size">
             <h2 id="h-size"><span class="num">3</span> Tamanho e espessura</h2>
-            <p class="sub">A altura acompanha a proporção da foto.</p>
-            <div class="ctl">
-              <div class="ctl-head"><label for="width">Largura da imagem</label>
+            <p class="sub" id="size-sub">A altura acompanha a proporção da foto.</p>
+            <div class="ctl" id="width-ctl">
+              <div class="ctl-head"><label for="width" id="width-label">Largura da imagem</label>
                 <span class="val"><input type="number" data-bind="width" min="30" max="250" step="1" value="120" aria-label="Largura em milímetros" /> mm</span></div>
               <input type="range" id="width" data-bind="width" min="30" max="250" step="1" value="120" />
               <p class="hint" id="height-hint">Altura da imagem: —</p>
@@ -388,6 +389,9 @@
                 <button type="button" data-type="curva" aria-pressed="false">Curva<small>luminária</small></button>
                 <button type="button" data-type="ima" aria-pressed="false">Ímã de geladeira<small>bolsos p/ neodímio</small></button>
                 <button type="button" data-type="chaveiro" aria-pressed="false">Chaveiro<small>aba p/ argola</small></button>
+                <button type="button" data-type="quadro" aria-pressed="false">Quadro<small>moldura + pé de apoio</small></button>
+                <button type="button" data-type="abajur" aria-pressed="false">Abajur<small>cúpula cilíndrica</small></button>
+                <button type="button" data-type="enfeite" aria-pressed="false" class="span2">Enfeite pendurável<small>redondo, coração ou retangular</small></button>
               </div>
             </div>
             <div class="ctl hidden" id="radius-ctl">
@@ -432,11 +436,60 @@
                 <input type="range" id="cornerR" data-bind="cornerR" min="2" max="12" step="0.5" value="6" />
               </div>
             </div>
-            <div class="ctl">
-              <div class="ctl-head"><label for="border">Largura da moldura</label>
-                <span class="val"><input type="number" data-bind="border" min="0" max="15" step="0.5" value="4" aria-label="Moldura em milímetros" /> mm</span></div>
-              <input type="range" id="border" data-bind="border" min="0" max="15" step="0.5" value="4" />
-              <p class="hint">Borda na espessura máxima, em volta da imagem. Dá rigidez e acabamento.</p>
+            <div class="type-panel hidden" id="quadro-ctl">
+              <p class="panel-title">Quadro (quadrinho)</p>
+              <p class="hint">Moldura larga e <b>elevada</b> em volta da foto, com chanfro e sulco decorativo — ajuste a largura dela no controle “Largura da moldura do quadro”, logo abaixo.</p>
+              <div class="toggles">
+                <label class="switch"><input type="checkbox" id="frameFoot" checked />
+                  <span class="txt">Pé de apoio atrás (cavalete)<small>Dois pés inclinados atrás, gerados junto, para deixar o quadrinho em pé na mesa ou estante</small></span></label>
+              </div>
+              <p class="hint" id="quadro-info"></p>
+              <p class="hint">Para pendurar na parede, ligue o <b>furo para pendurar</b> abaixo (dá para usar os dois, mas na parede o pé fica sobrando atrás).</p>
+            </div>
+            <div class="type-panel hidden" id="shade-ctl">
+              <p class="panel-title">Cúpula do abajur</p>
+              <p class="hint">A foto envolve a cúpula cilíndrica e se repete ao redor para não deformar. No cilindro completo, a emenda fica atrás, com um filete discreto de reforço.</p>
+              <div class="row2">
+                <div class="ctl">
+                  <div class="ctl-head"><label for="shadeDia">Diâmetro da cúpula</label>
+                    <span class="val"><input type="number" data-bind="shadeDia" min="70" max="200" step="1" value="120" aria-label="Diâmetro da cúpula em milímetros" /> mm</span></div>
+                  <input type="range" id="shadeDia" data-bind="shadeDia" min="70" max="200" step="1" value="120" />
+                </div>
+                <div class="ctl">
+                  <div class="ctl-head"><label for="shadeH">Altura da cúpula</label>
+                    <span class="val"><input type="number" data-bind="shadeH" min="60" max="180" step="1" value="100" aria-label="Altura da cúpula em milímetros" /> mm</span></div>
+                  <input type="range" id="shadeH" data-bind="shadeH" min="60" max="180" step="1" value="100" />
+                </div>
+              </div>
+              <div class="ctl">
+                <div class="ctl-head"><label for="shadeAngle">Ângulo de cobertura</label>
+                  <span class="val"><input type="number" data-bind="shadeAngle" min="180" max="360" step="5" value="360" aria-label="Ângulo de cobertura em graus" /> °</span></div>
+                <input type="range" id="shadeAngle" data-bind="shadeAngle" min="180" max="360" step="5" value="360" />
+                <p class="hint">360° = cilindro completo em volta da lâmpada; 180° = meia-cúpula, para encostar na parede ou numa base.</p>
+              </div>
+              <div class="toggles">
+                <label class="switch"><input type="checkbox" id="shadeRings" checked />
+                  <span class="txt">Anéis de reforço no topo e na base<small>Faixas elevadas nas bordas: a cúpula fica redonda e firme</small></span></label>
+              </div>
+              <p class="hint" id="shade-info"></p>
+            </div>
+            <div class="type-panel hidden" id="ornament-ctl">
+              <p class="panel-title">Formato do enfeite</p>
+              <p class="hint">A foto é recortada dentro do formato, com <b>borda reforçada</b> seguindo o contorno e uma aba com <b>furo de 5 mm</b> no topo para passar fio de nylon ou fita. Ajuste o tamanho no cartão 3 e a borda no controle abaixo.</p>
+              <div class="ctl">
+                <div class="seg" role="group" aria-label="Formato do enfeite">
+                  <button type="button" data-ornament="redondo" aria-pressed="true">Redondo</button>
+                  <button type="button" data-ornament="coracao" aria-pressed="false">Coração</button>
+                  <button type="button" data-ornament="retangular" aria-pressed="false">Retangular</button>
+                </div>
+                <p class="hint">Retangular tem cantos arredondados e acompanha a proporção da foto; redondo e coração recortam o centro dela.</p>
+              </div>
+            </div>
+            <div class="ctl" id="border-ctl">
+              <div class="ctl-head"><label for="border" id="border-label">Largura da moldura</label>
+                <span class="val"><input type="number" data-bind="border" min="0" max="24" step="0.5" value="4" aria-label="Moldura em milímetros" /> mm</span></div>
+              <input type="range" id="border" data-bind="border" min="0" max="24" step="0.5" value="4" />
+              <p class="hint" id="border-hint">Borda na espessura máxima, em volta da imagem. Dá rigidez e acabamento.</p>
             </div>
             <div class="toggles">
               <label class="switch" id="hole-row"><input type="checkbox" id="hole" />
@@ -493,6 +546,21 @@
             <h3>Chaveiro: deitado resiste mais</h3>
             <p>Girar o chaveiro para <b>imprimir deitado</b> no fatiador deixa as camadas atravessando a aba, e o furo aguenta muito mais tranco. Use <b>argola metálica</b>, que não força o plástico como a de rosca.</p>
           </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg></div>
+            <h3>Quadro: em pé, com brim</h3>
+            <p>Imprima o quadrinho <b>em pé com brim</b> (a moldura elevada sai lisinha assim). Os <b>pés de apoio</b> já nascem junto, atrás; se preferir pendurar, desligue o pé e ligue o furo. Uma velinha LED atrás, na estante, acende a foto.</p>
+          </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 9H5L8 3Z"/><path d="M12 12v6"/><path d="M8 21h8"/></svg></div>
+            <h3>Abajur: LED fria, com folga</h3>
+            <p>A cúpula imprime <b>em pé, sem suportes</b>. Use só <b>lâmpada LED fria</b> (incandescente esquenta e deforma o PLA) e deixe <b>folga entre a lâmpada e a cúpula</b> — nada de encostar. Os anéis de reforço mantêm o cilindro redondo.</p>
+          </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 7V3"/><circle cx="12" cy="5" r="1.6"/></svg></div>
+            <h3>Enfeite: fio de nylon ou fita</h3>
+            <p>O enfeite imprime <b>deitado ou em pé</b> — deitado é mais rápido e o furo fica mais resistente. Passe <b>fio de nylon ou fita</b> pelo furo da aba e pendure na árvore, na janela ou no retrovisor, onde a luz atravesse a foto.</p>
+          </article>
         </div>
       </section>
 
@@ -505,6 +573,7 @@
       var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
       function fmt(n, d) { return n.toFixed(d == null ? 1 : d).replace(".", ","); }
       function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+      function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
       var STEPS = { baixa: 1.0, media: 0.6, alta: 0.4 };
       var DEFAULTS = {
@@ -512,17 +581,26 @@
         brightness: 0, contrast: 1, gamma: 1,
         invert: false, mirror: false, smooth: true,
         type: "plana", shape: "flat", radius: 60, border: 4, hole: false, light: 90,
-        magnetDia: 10, magnetDepth: 2, magnetQty: "auto", cornerR: 6
+        magnetDia: 10, magnetDepth: 2, magnetQty: "auto", cornerR: 6,
+        frameFoot: true,
+        shadeDia: 120, shadeH: 100, shadeAngle: 360, shadeRings: true,
+        ornamentShape: "redondo"
       };
       // valores padrao de cada tipo de peca (aplicados ao trocar no seletor)
       var PRESETS = {
         plana:    { width: 120, minT: 0.8, maxT: 3.2, border: 4, detail: "media" },
         curva:    { width: 120, minT: 0.8, maxT: 3.2, border: 4, detail: "media", radius: 60 },
         ima:      { width: 80, minT: 2.8, maxT: 4.6, border: 5, detail: "media", hole: false, magnetDia: 10, magnetDepth: 2, magnetQty: "auto" },
-        chaveiro: { width: 50, minT: 1.2, maxT: 3.0, border: 4, detail: "alta", hole: false, cornerR: 6 }
+        chaveiro: { width: 50, minT: 1.2, maxT: 3.0, border: 4, detail: "alta", hole: false, cornerR: 6 },
+        quadro:   { width: 120, minT: 0.8, maxT: 3.2, border: 12, detail: "media", hole: false },
+        abajur:   { minT: 0.8, maxT: 3.0, detail: "media", hole: false, shadeDia: 120, shadeH: 100, shadeAngle: 360 },
+        enfeite:  { width: 70, minT: 1.0, maxT: 3.0, border: 4, detail: "alta", hole: false }
       };
-      var TYPE_NAMES = { plana: "plana", curva: "curva", ima: "ima-de-geladeira", chaveiro: "chaveiro" };
+      var TYPE_NAMES = { plana: "plana", curva: "curva", ima: "ima-de-geladeira", chaveiro: "chaveiro", quadro: "quadro", abajur: "abajur", enfeite: "enfeite" };
       var TAB_R = 7, TAB_LIFT = 3.5, HOLE_R = 2.5; // aba do chaveiro: raio externo, centro acima do topo, furo de 5 mm
+      var FRAME_RAISE = 2.4; // moldura do quadro: quanto ela sobe acima da espessura maxima
+      var RING_H = 6, RING_RAISE = 1.1; // aneis de reforco do abajur
+      var RIM_RAISE = 0.9; // borda reforcada do enfeite
       var state = Object.assign({}, DEFAULTS);
       var source = null; // {canvas, w, h, name}
       var activeTab = "backlit";
@@ -648,7 +726,38 @@
         return state.maxT - v * (state.maxT - state.minT);
       }
 
+      // Geometria de cada tipo no "dominio" retangular da malha (x: 0..domainW,
+      // y: 0..domainH a partir da base). imgX0/imgY0/imgW/imgH = retangulo da foto.
       function dims() {
+        var aspect = source.w / source.h;
+        if (state.type === "abajur") {
+          var arc = Math.PI * state.shadeDia * state.shadeAngle / 360;
+          var ringH = state.shadeRings ? RING_H : 0;
+          var imgH = Math.max(10, state.shadeH - 2 * ringH);
+          // a foto se repete ao redor para nao deformar (numero inteiro de voltas)
+          var repeats = Math.max(1, Math.round(arc / (imgH * aspect)));
+          return {
+            height: imgH, totalW: arc, totalH: state.shadeH,
+            domainW: arc, domainH: state.shadeH,
+            imgX0: 0, imgY0: ringH, imgW: arc, imgH: imgH,
+            repeats: repeats, phase: 0.5 - 0.5 * repeats, ringH: ringH
+          };
+        }
+        if (state.type === "enfeite") {
+          var W = state.width;
+          var shapeH = state.ornamentShape === "redondo" ? W
+            : state.ornamentShape === "coracao" ? W * 0.982
+            : clamp(W / aspect, W * 0.55, W * 1.25);
+          var lugR = clamp(W * 0.095, 5.5, 8), lugLift = lugR * 0.55;
+          return {
+            height: shapeH, totalW: W, totalH: shapeH,
+            domainW: W, domainH: shapeH + lugLift + lugR,
+            imgX0: 0, imgY0: 0, imgW: W, imgH: shapeH,
+            shapeH: shapeH, lugR: lugR, lugLift: lugLift,
+            // foto em "cover": cobre o formato e recorta o excesso
+            coverW: Math.max(W, shapeH * aspect), coverH: Math.max(shapeH, W / aspect)
+          };
+        }
         var height = state.width * source.h / source.w;
         var totalW = state.width + 2 * state.border;
         var totalH = height + 2 * state.border;
@@ -656,8 +765,22 @@
           height: height, totalW: totalW, totalH: totalH,
           // dominio da malha: o chaveiro ganha a aba acima do topo da placa
           domainW: totalW,
-          domainH: totalH + (state.type === "chaveiro" ? TAB_LIFT + TAB_R : 0)
+          domainH: totalH + (state.type === "chaveiro" ? TAB_LIFT + TAB_R : 0),
+          imgX0: state.border, imgY0: state.border, imgW: state.width, imgH: height,
+          // pes de apoio do quadro (cavalete atras)
+          footH: clamp(totalH * 0.42, 36, 72), footDepth: clamp(totalH * 0.30, 28, 50)
         };
+      }
+      // coordenadas da foto (u: 0..1 esq->dir, vTop: 0..1 topo->base) num ponto do dominio
+      function uvFor(xmm, ymm, d) {
+        if (state.type === "abajur") {
+          var u = (xmm / d.domainW) * d.repeats + d.phase;
+          return [u - Math.floor(u), 1 - (ymm - d.imgY0) / d.imgH];
+        }
+        if (state.type === "enfeite") {
+          return [0.5 + (xmm - d.totalW / 2) / d.coverW, 0.5 - (ymm - d.shapeH / 2) / d.coverH];
+        }
+        return [(xmm - d.imgX0) / d.imgW, 1 - (ymm - d.imgY0) / d.imgH];
       }
       function resolveMagnetQty(d) {
         if (state.magnetQty !== "auto") return parseInt(state.magnetQty, 10);
@@ -694,57 +817,171 @@
         var dx = x - d.totalW / 2, dy = y - (d.totalH + TAB_LIFT);
         return dx * dx + dy * dy <= TAB_R * TAB_R;
       }
+      // enfeite: formato escolhido + aba redonda no topo (onde vai o furo)
+      function insideOrnament(x, y, d) {
+        var ldx = x - d.totalW / 2, ldy = y - (d.shapeH + d.lugLift);
+        if (ldx * ldx + ldy * ldy <= d.lugR * d.lugR) return true;
+        if (state.ornamentShape === "redondo") {
+          var r = d.totalW / 2, dx = x - r, dy = y - r;
+          return dx * dx + dy * dy <= r * r;
+        }
+        if (state.ornamentShape === "coracao") {
+          // coracao implicito (x^2+y^2-1)^3 - x^2 y^3 <= 0, caixa 2,27 x 2,23
+          var s = d.totalW / 2.27;
+          var nx = (x - d.totalW / 2) / s, ny = (y - 0.995 * s) / s;
+          var q = nx * nx + ny * ny - 1;
+          return q * q * q - nx * nx * ny * ny * ny <= 0;
+        }
+        return insideRoundedRect(x, y, d.totalW, d.shapeH, Math.min(10, d.totalW * 0.14));
+      }
+      var RIM_DIRS = [[1,0],[-1,0],[0,1],[0,-1],[0.707,0.707],[0.707,-0.707],[-0.707,0.707],[-0.707,-0.707]];
+      // 0 = longe da borda; 1 = na borda reforçada (degraus suaves p/ dentro)
+      function rimFactor(x, y, d) {
+        var rimW = state.border;
+        function nearEdge(r) {
+          for (var k = 0; k < 8; k++) {
+            if (!insideOrnament(x + RIM_DIRS[k][0] * r, y + RIM_DIRS[k][1] * r, d)) return true;
+          }
+          return false;
+        }
+        if (!nearEdge(rimW)) return 0;
+        if (nearEdge(Math.max(0.6, rimW - 2))) return 1;
+        if (nearEdge(Math.max(0.6, rimW - 1))) return 0.7;
+        return 0.35;
+      }
+      // centro do furo de 5 mm, ou null se a peca nao tem furo
+      function holeCenter(d) {
+        if (state.type === "chaveiro") return [d.totalW / 2, d.totalH + TAB_LIFT];
+        if (state.type === "enfeite") return [d.totalW / 2, d.shapeH + d.lugLift];
+        if (state.hole && state.type !== "abajur") return [d.totalW / 2, d.totalH - state.border / 2];
+        return null;
+      }
+      // espessura da frente (relevo) num ponto do dominio
+      function frontThickness(lum, xmm, ymm, d) {
+        var uv = uvFor(xmm, ymm, d);
+        var t = thicknessAt(lum, uv[0], uv[1]);
+        if (state.type === "chaveiro") { // aba na espessura maxima, bem reforcada
+          var tdx = xmm - d.totalW / 2, tdy = ymm - (d.totalH + TAB_LIFT);
+          if (tdx * tdx + tdy * tdy <= TAB_R * TAB_R) t = state.maxT;
+        } else if (state.type === "quadro") {
+          var inFrame = xmm < d.imgX0 || xmm > d.imgX0 + d.imgW || ymm < d.imgY0 || ymm > d.imgY0 + d.imgH;
+          if (inFrame) {
+            // moldura elevada: chanfro externo, sulco decorativo e chanfro interno
+            var dOut = Math.max(0, Math.min(xmm, d.totalW - xmm, ymm, d.totalH - ymm));
+            var outer = smoothstep(0, 1.7, dOut);
+            var inner = smoothstep(state.border, state.border - 2.8, dOut);
+            var g = (dOut - state.border * 0.40) / 0.75;
+            var groove = 0.55 * Math.exp(-g * g);
+            var step = 0.35 * smoothstep(state.border * 0.55, state.border * 0.64, dOut);
+            t = state.maxT + (FRAME_RAISE * outer - groove * outer + step) * inner;
+          }
+        } else if (state.type === "abajur") {
+          if (d.ringH > 0 && (ymm < d.ringH || ymm > d.totalH - d.ringH)) {
+            var sIn = ymm < d.ringH ? d.ringH - ymm : ymm - (d.totalH - d.ringH);
+            t = Math.max(t, state.maxT + RING_RAISE * smoothstep(0, 1.8, sIn));
+          }
+          if (state.shadeAngle >= 359) { // emenda discreta atras (filete no encontro)
+            var ds = Math.min(xmm, d.domainW - xmm);
+            if (ds < 2.2) t = Math.max(t, state.maxT + 0.7 * (1 - ds / 2.2));
+          }
+        } else if (state.type === "enfeite" && insideOrnament(xmm, ymm, d)) {
+          var ldx = xmm - d.totalW / 2, ldy = ymm - (d.shapeH + d.lugLift);
+          if (ldx * ldx + ldy * ldy <= d.lugR * d.lugR) t = Math.max(t, state.maxT + RIM_RAISE);
+          else {
+            var rf = rimFactor(xmm, ymm, d);
+            if (rf > 0) t = Math.max(t, state.maxT + RIM_RAISE * rf);
+          }
+        }
+        return t;
+      }
+      // deslocamento do verso: bolsos do ima escavados (+) e pes do quadro p/ tras (-)
+      function backOffset(xmm, ymm, d, pockets) {
+        var b = 0;
+        if (state.type === "ima") {
+          pockets = pockets || magnetPockets(d);
+          var pocketR = (state.magnetDia + 0.4) / 2; // folga de 0,4 mm p/ cola
+          for (var k = 0; k < pockets.length; k++) {
+            var pdx = xmm - pockets[k][0], pdy = ymm - pockets[k][1];
+            var pr = Math.sqrt(pdx * pdx + pdy * pdy);
+            if (pr <= pocketR) b = Math.max(b, state.magnetDepth);
+            else if (pr < pocketR + 0.8) b = Math.max(b, state.magnetDepth * (1 - (pr - pocketR) / 0.8));
+          }
+        } else if (state.type === "quadro" && state.frameFoot && ymm < d.footH) {
+          // dois pes triangulares atras, dentro da faixa lateral da moldura
+          var x0 = 1.2, x1 = Math.min(state.border - 0.6, 10.5);
+          if (x1 - x0 >= 3) {
+            var depth = d.footDepth * clamp(1 - ymm / d.footH, 0, 1);
+            var fL = smoothstep(x0, x0 + 1.4, xmm) * smoothstep(x1, x1 - 1.4, xmm);
+            var xr = d.totalW - xmm;
+            var fR = smoothstep(x0, x0 + 1.4, xr) * smoothstep(x1, x1 - 1.4, xr);
+            b = -depth * Math.max(fL, fR);
+          }
+        }
+        return b;
+      }
 
       /* ---------------- backlit preview ---------------- */
       function renderBacklit() {
         var d = dims();
-        var cw = 480, ch = Math.round(cw * d.domainH / d.domainW);
-        if (ch > 620) { ch = 620; cw = Math.round(ch * d.domainW / d.domainH); }
+        var isShade = state.type === "abajur";
+        // abajur: vista de frente da cupula acesa (diametro x altura)
+        var viewW = isShade ? state.shadeDia : d.domainW;
+        var cw = 480, ch = Math.round(cw * d.domainH / viewW);
+        if (ch > 620) { ch = 620; cw = Math.round(ch * viewW / d.domainH); }
         var cv = $("#backlit");
         cv.width = cw; cv.height = ch;
         cv.style.aspectRatio = cw + " / " + ch;
-        cv.style.boxShadow = state.type === "chaveiro" ? "none" : "";
-        var lum = getLum(Math.max(60, Math.round(440 * state.width / d.totalW)));
+        cv.style.boxShadow = (state.type === "chaveiro" || state.type === "enfeite") ? "none" : "";
+        var lumCols = isShade ? Math.max(90, Math.round(440 / d.repeats))
+          : Math.max(60, Math.round(440 * d.imgW / d.domainW));
+        var lum = getLum(lumCols);
         var ctx = cv.getContext("2d");
         var img = ctx.createImageData(cw, ch);
         var data = img.data;
         var range = state.maxT - state.minT;
         var light = state.light / 100;
-        var hasHole = state.type === "chaveiro" || state.hole;
-        var holeCx = d.totalW / 2;
-        var holeCy = state.type === "chaveiro" ? d.totalH + TAB_LIFT : d.totalH - state.border / 2;
+        var hole = holeCenter(d);
         var pockets = state.type === "ima" ? magnetPockets(d) : [];
         var pocketR = state.magnetDia / 2;
+        var angleRad = state.shadeAngle * Math.PI / 180;
         for (var py = 0; py < ch; py++) {
           var ymm = (1 - (py + 0.5) / ch) * d.domainH; // a partir da base
-          var vTop = 1 - (ymm - state.border) / d.height;
           for (var pxI = 0; pxI < cw; pxI++) {
-            var xmm = (pxI + 0.5) / cw * d.domainW;
-            var u = (xmm - state.border) / state.width;
             var idx = (py * cw + pxI) * 4;
-            if (state.type === "chaveiro" && !insideKeychain(xmm, ymm, d)) {
-              data[idx + 3] = 0; // fora da peca: transparente (cantos arredondados e aba)
-              continue;
+            var xmm, shadeFactor = 1;
+            if (isShade) {
+              var xoff = ((pxI + 0.5) / cw * 2 - 1) * (state.shadeDia / 2);
+              var theta = Math.asin(clamp(xoff / (state.shadeDia / 2), -1, 1));
+              if (Math.abs(theta) > angleRad / 2) { data[idx + 3] = 0; continue; }
+              xmm = (theta / angleRad + 0.5) * d.domainW;
+              shadeFactor = 0.42 + 0.58 * Math.cos(theta); // bordas da cupula escurecem
+            } else {
+              xmm = (pxI + 0.5) / cw * d.domainW;
+              var outside = (state.type === "chaveiro" && !insideKeychain(xmm, ymm, d)) ||
+                            (state.type === "enfeite" && !insideOrnament(xmm, ymm, d));
+              if (outside) { data[idx + 3] = 0; continue; } // fora da peca: transparente
             }
-            if (hasHole) {
-              var dx = xmm - holeCx, dy = ymm - holeCy;
+            if (hole) {
+              var dx = xmm - hole[0], dy = ymm - hole[1];
               if (dx * dx + dy * dy < HOLE_R * HOLE_R) { // luz vazando pelo furo
                 data[idx] = 255; data[idx + 1] = 244; data[idx + 2] = 214; data[idx + 3] = 255;
                 continue;
               }
             }
-            var t = thicknessAt(lum, u, vTop);
+            var t = frontThickness(lum, xmm, ymm, d);
             var n = range > 0 ? (t - state.minT) / range : 0;
-            var trans = Math.pow(0.09, n) * light; // Beer-Lambert-ish
+            var trans = Math.pow(0.09, clamp(n, 0, 1.7)) * light * shadeFactor; // Beer-Lambert-ish
             for (var k = 0; k < pockets.length; k++) { // o ima atras bloqueia a luz
               var pdx = xmm - pockets[k][0], pdy = ymm - pockets[k][1];
               var pd2 = pdx * pdx + pdy * pdy;
               if (pd2 < pocketR * pocketR) trans *= 0.1;
               else if (pd2 < (pocketR + 0.8) * (pocketR + 0.8)) trans *= 0.55;
             }
-            data[idx]     = clamp(16 + 255 * trans, 0, 255);
-            data[idx + 1] = clamp(11 + 216 * trans, 0, 255);
-            data[idx + 2] = clamp(7 + 158 * trans, 0, 255);
+            // partes elevadas (moldura, aneis, borda) pegam um pouco de luz ambiente
+            var raised = clamp((t - state.maxT) / FRAME_RAISE, 0, 1) * shadeFactor;
+            data[idx]     = clamp(16 + 255 * trans + 34 * raised, 0, 255);
+            data[idx + 1] = clamp(11 + 216 * trans + 23 * raised, 0, 255);
+            data[idx + 2] = clamp(7 + 158 * trans + 11 * raised, 0, 255);
             data[idx + 3] = 255;
           }
         }
@@ -768,13 +1005,11 @@
       }
       function cellIncluded(g, i, j) {
         var cx = (i + 0.5) * g.stepX, cy = (j + 0.5) * g.stepY;
-        if (state.type === "chaveiro") {
-          if (!insideKeychain(cx, cy, g.d)) return false;
-          var dx = cx - g.d.totalW / 2, dy = cy - (g.d.totalH + TAB_LIFT);
-          return dx * dx + dy * dy >= HOLE_R * HOLE_R;
-        }
-        if (!state.hole) return true;
-        var hx = cx - g.d.totalW / 2, hy = cy - (g.d.totalH - state.border / 2);
+        if (state.type === "chaveiro" && !insideKeychain(cx, cy, g.d)) return false;
+        if (state.type === "enfeite" && !insideOrnament(cx, cy, g.d)) return false;
+        var hole = holeCenter(g.d);
+        if (!hole) return true;
+        var hx = cx - hole[0], hy = cy - hole[1];
         return hx * hx + hy * hy >= HOLE_R * HOLE_R;
       }
       function countTriangles(g) {
@@ -783,10 +1018,11 @@
         for (var j = 0; j < rr; j++) for (var i = 0; i < cc; i++) {
           if (cellIncluded(g, i, j)) { inc[j * cc + i] = 1; included++; }
         }
+        var wrapX = state.type === "abajur" && state.shadeAngle >= 359; // cilindro fecha na emenda
         for (var j2 = 0; j2 < rr; j2++) for (var i2 = 0; i2 < cc; i2++) {
           if (!inc[j2 * cc + i2]) continue;
-          if (i2 === 0 || !inc[j2 * cc + i2 - 1]) walls++;
-          if (i2 === cc - 1 || !inc[j2 * cc + i2 + 1]) walls++;
+          if ((i2 === 0 && !wrapX) || (i2 > 0 && !inc[j2 * cc + i2 - 1])) walls++;
+          if ((i2 === cc - 1 && !wrapX) || (i2 < cc - 1 && !inc[j2 * cc + i2 + 1])) walls++;
           if (j2 === 0 || !inc[(j2 - 1) * cc + i2]) walls++;
           if (j2 === rr - 1 || !inc[(j2 + 1) * cc + i2]) walls++;
         }
@@ -796,20 +1032,47 @@
         var g = computeGrid(), d = g.d;
         var ct = countTriangles(g);
         var depth, widthLbl;
-        if (state.shape === "curved") {
+        if (state.type === "curva") {
           var half = d.totalW / (2 * state.radius);
           depth = state.maxT + state.radius * (1 - Math.cos(half));
           widthLbl = fmt(2 * (state.radius + state.maxT) * Math.sin(half), 0);
+        } else if (state.type === "quadro") {
+          depth = state.maxT + FRAME_RAISE + 0.35 + (state.frameFoot ? d.footDepth : 0);
+          widthLbl = fmt(d.totalW, 0);
+        } else if (state.type === "enfeite") {
+          depth = state.maxT + RIM_RAISE;
+          widthLbl = fmt(d.totalW, 0);
         } else { depth = state.maxT; widthLbl = fmt(d.totalW, 0); }
-        $("#st-dim").textContent = widthLbl + " × " + fmt(d.domainH, 0) + " × " + fmt(depth, 1) + " mm";
+        $("#st-dim").textContent = state.type === "abajur"
+          ? "Ø " + fmt(state.shadeDia, 0) + " × " + fmt(state.shadeH, 0) + " mm · " + fmt(state.shadeAngle, 0) + "°"
+          : widthLbl + " × " + fmt(d.domainH, 0) + " × " + fmt(depth, 1) + " mm";
         $("#st-mesh").textContent = g.cols + " × " + g.rows + " · " + fmt(g.stepX, 2) + " mm";
         $("#st-tri").textContent = ct.tris.toLocaleString("pt-BR");
         var mb = (84 + 50 * ct.tris) / 1e6;
         $("#st-size").textContent = (mb < 1 ? fmt(mb * 1000, 0) + " KB" : fmt(mb, 1) + " MB");
-        $("#height-hint").textContent = "Altura da imagem: " + fmt(d.height, 0) + " mm (peça total: " +
-          fmt(d.totalW, 0) + " × " + fmt(d.domainH, 0) + " mm" +
-          (state.type === "chaveiro" ? " com a moldura e a aba)" : " com a moldura)");
-        if (state.shape === "curved") {
+        if (state.type === "abajur") {
+          $("#height-hint").textContent = "Cúpula de Ø " + fmt(state.shadeDia, 0) + " × " + fmt(state.shadeH, 0) +
+            " mm, arco de " + fmt(state.shadeAngle, 0) + "° (a foto se repete " + d.repeats + (d.repeats === 1 ? " vez" : " vezes") + " ao redor).";
+          $("#shade-info").textContent = "A foto se repete " + d.repeats + (d.repeats === 1 ? " vez" : " vezes") +
+            " ao redor da cúpula" + (state.shadeAngle >= 359 ? ", com a emenda atrás" : "") +
+            ". Use lâmpada LED fria e deixe folga entre ela e a cúpula.";
+        } else if (state.type === "enfeite") {
+          var shapeName = { redondo: "redondo", coracao: "coração", retangular: "retangular" }[state.ornamentShape];
+          $("#height-hint").textContent = "Enfeite " + shapeName + " de " + fmt(d.totalW, 0) + " × " +
+            fmt(d.domainH, 0) + " mm já contando a aba do furo.";
+        } else if (state.type === "quadro") {
+          $("#height-hint").textContent = "Imagem de " + fmt(state.width, 0) + " × " + fmt(d.height, 0) +
+            " mm; quadrinho total de " + fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) + " mm com a moldura.";
+          $("#quadro-info").textContent = state.frameFoot
+            ? "Os pés atrás têm " + fmt(d.footDepth, 0) + " mm de profundidade e " + fmt(d.footH, 0) +
+              " mm de altura: o quadrinho fica em pé sozinho, com espaço para a luz atrás."
+            : "Sem o pé, o quadrinho precisa do furo para pendurar ou de um apoio.";
+        } else {
+          $("#height-hint").textContent = "Altura da imagem: " + fmt(d.height, 0) + " mm (peça total: " +
+            fmt(d.totalW, 0) + " × " + fmt(d.domainH, 0) + " mm" +
+            (state.type === "chaveiro" ? " com a moldura e a aba)" : " com a moldura)");
+        }
+        if (state.type === "curva") {
           var deg = Math.round(d.totalW / state.radius * 180 / Math.PI);
           $("#radius-hint").textContent = "Arco de ~" + deg + "°. Raio menor = curva mais fechada, abraçando a lâmpada LED.";
         }
@@ -820,39 +1083,35 @@
       function vertexPos(g, frontArr, backArr, i, j, front) {
         var x = i * g.stepX, y = j * g.stepY;
         var t = frontArr[j * g.cols + i], b = backArr[j * g.cols + i];
-        if (state.shape === "curved") {
+        if (state.type === "abajur") {
+          // cilindro centrado na origem: frente (centro da foto) em +Y, emenda atras
+          var th = (x / g.d.domainW - 0.5) * state.shadeAngle * Math.PI / 180;
+          if (state.shadeAngle >= 359 && (i === 0 || i === g.cols - 1)) th = Math.PI; // emenda exata
+          var rad = state.shadeDia / 2 + (front ? t : b);
+          return [rad * Math.sin(th), rad * Math.cos(th), y];
+        }
+        if (state.type === "curva") {
           var theta = (x - g.d.totalW / 2) / state.radius;
-          var rad = state.radius + (front ? t : b);
-          return [rad * Math.sin(theta), rad * Math.cos(theta) - state.radius, y];
+          var rad2 = state.radius + (front ? t : b);
+          return [rad2 * Math.sin(theta), rad2 * Math.cos(theta) - state.radius, y];
         }
         return [x - g.d.totalW / 2, front ? t : b, y];
       }
-      // frente = relevo da foto; verso = plano, com os bolsos do ima escavados
+      // frente = relevo da foto (+ moldura/aneis/borda); verso = bolsos do ima ou pes do quadro
       function buildThicknessGrid(g) {
-        var imgCols = Math.max(8, Math.round(g.cols * state.width / g.d.totalW));
+        var imgCols = state.type === "abajur"
+          ? Math.max(8, Math.round(g.cols / g.d.repeats))
+          : Math.max(8, Math.round(g.cols * g.d.imgW / g.d.domainW));
         var lum = getLum(imgCols);
         var front = new Float32Array(g.cols * g.rows);
         var back = new Float32Array(g.cols * g.rows);
-        var pockets = state.type === "ima" ? magnetPockets(g.d) : [];
-        var pocketR = (state.magnetDia + 0.4) / 2; // folga de 0,4 mm p/ cola
+        var pockets = state.type === "ima" ? magnetPockets(g.d) : null;
         for (var j = 0; j < g.rows; j++) {
           var ymm = j * g.stepY;
-          var vTop = 1 - (ymm - state.border) / g.d.height;
           for (var i = 0; i < g.cols; i++) {
             var xmm = i * g.stepX;
-            var u = (xmm - state.border) / state.width;
-            var t = thicknessAt(lum, u, vTop);
-            if (state.type === "chaveiro") { // aba na espessura maxima, bem reforcada
-              var tdx = xmm - g.d.totalW / 2, tdy = ymm - (g.d.totalH + TAB_LIFT);
-              if (tdx * tdx + tdy * tdy <= TAB_R * TAB_R) t = state.maxT;
-            }
-            var b = 0;
-            for (var k = 0; k < pockets.length; k++) {
-              var pdx = xmm - pockets[k][0], pdy = ymm - pockets[k][1];
-              var pr = Math.sqrt(pdx * pdx + pdy * pdy);
-              if (pr <= pocketR) b = Math.max(b, state.magnetDepth);
-              else if (pr < pocketR + 0.8) b = Math.max(b, state.magnetDepth * (1 - (pr - pocketR) / 0.8));
-            }
+            var t = frontThickness(lum, xmm, ymm, g.d);
+            var b = backOffset(xmm, ymm, g.d, pockets);
             if (t < b + 0.8) t = b + 0.8; // nunca atravessa: restam >= 0,8 mm
             front[j * g.cols + i] = t;
             back[j * g.cols + i] = b;
@@ -897,11 +1156,12 @@
             var C2 = vertexPos(g, tArr, bArr, i + 1, j + 1, false), D2 = vertexPos(g, tArr, bArr, i, j + 1, false);
             tri(A, D, C); tri(A, C, B);       // frente (relevo)
             tri(A2, B2, C2); tri(A2, C2, D2); // verso (liso)
+            var wrapX = state.type === "abajur" && state.shadeAngle >= 359;
             var edges = [
               [A, B, A2, B2, j === 0 || !inc[(j - 1) * cc + i]],
-              [B, C, B2, C2, i === cc - 1 || !inc[j * cc + i + 1]],
+              [B, C, B2, C2, (i === cc - 1 && !wrapX) || (i < cc - 1 && !inc[j * cc + i + 1])],
               [C, D, C2, D2, j === rr - 1 || !inc[(j + 1) * cc + i]],
-              [D, A, D2, A2, i === 0 || !inc[j * cc + i - 1]]
+              [D, A, D2, A2, (i === 0 && !wrapX) || (i > 0 && !inc[j * cc + i - 1])]
             ];
             for (var e = 0; e < 4; e++) {
               if (!edges[e][4]) continue;
@@ -946,9 +1206,10 @@
       function buildGLMesh() {
         if (!gl && !initGL()) { setStatus("Seu navegador não suporta WebGL — use a prévia “Contra a luz”.", true); return; }
         var d = dims();
-        var cols = d.domainW >= d.domainH ? 180 : Math.max(70, Math.round(180 * d.domainW / d.domainH));
+        var maxCols = state.type === "abajur" ? 340 : 180; // cilindro pede mais voltas
+        var cols = d.domainW >= d.domainH ? maxCols : Math.max(70, Math.round(maxCols * d.domainW / d.domainH));
         var rows = Math.max(40, Math.round(cols * d.domainH / d.domainW));
-        if (rows > 200) { cols = Math.round(cols * 200 / rows); rows = 200; }
+        if (rows > 220) { cols = Math.round(cols * 220 / rows); rows = 220; }
         var g = { cols: cols, rows: rows, stepX: d.domainW / (cols - 1), stepY: d.domainH / (rows - 1), d: d };
         var tg = buildThicknessGrid(g);
         var tArr = tg.front, bArr = tg.back;
@@ -964,13 +1225,14 @@
             var q = [p[0], p[2] - d.domainH / 2, p[1] - state.maxT / 2];
             pos[idx * 3] = q[0]; pos[idx * 3 + 1] = q[1]; pos[idx * 3 + 2] = q[2];
             for (var k = 0; k < 3; k++) { minB[k] = Math.min(minB[k], q[k]); maxB[k] = Math.max(maxB[k], q[k]); }
-            glow[idx] = layer === 0 && range > 0 ? 1 - (tArr[j * cols + i] - state.minT) / range : 0;
+            glow[idx] = layer === 0 && range > 0 ? clamp(1 - (tArr[j * cols + i] - state.minT) / range, -0.35, 1) : 0;
           }
         }
         // center + normalize
         var center = [(minB[0] + maxB[0]) / 2, (minB[1] + maxB[1]) / 2, (minB[2] + maxB[2]) / 2];
         var maxDim = Math.max(maxB[0] - minB[0], maxB[1] - minB[1], maxB[2] - minB[2]) || 1;
-        var sc = 1.72 / maxDim;
+        // o cilindro do abajur e profundo: afasta um pouco para caber inteiro no palco
+        var sc = 1.72 / maxDim * (state.type === "abajur" ? 0.76 : 1);
         for (var v = 0; v < nv; v++) for (var k2 = 0; k2 < 3; k2++) pos[v * 3 + k2] = (pos[v * 3 + k2] - center[k2]) * sc;
         var cc = cols - 1, rr = rows - 1, back = cols * rows;
         var idxArr = [];
@@ -981,10 +1243,11 @@
           var A = j2 * cols + i2, B = A + 1, Dd = A + cols, C = Dd + 1;
           quad(A, Dd, C, B);                                   // frente
           quad(A + back, B + back, C + back, Dd + back);       // verso
+          var wrapX = state.type === "abajur" && state.shadeAngle >= 359;
           if (j2 === 0 || !cellIncluded(g, i2, j2 - 1)) quad(A, B, B + back, A + back);
-          if (i2 === cc - 1 || !cellIncluded(g, i2 + 1, j2)) quad(B, C, C + back, B + back);
+          if ((i2 === cc - 1 && !wrapX) || (i2 < cc - 1 && !cellIncluded(g, i2 + 1, j2))) quad(B, C, C + back, B + back);
           if (j2 === rr - 1 || !cellIncluded(g, i2, j2 + 1)) quad(C, Dd, Dd + back, C + back);
-          if (i2 === 0 || !cellIncluded(g, i2 - 1, j2)) quad(Dd, A, A + back, Dd + back);
+          if ((i2 === 0 && !wrapX) || (i2 > 0 && !cellIncluded(g, i2 - 1, j2))) quad(Dd, A, A + back, Dd + back);
         }
         var indices = new Uint32Array(idxArr);
         // smooth normals
@@ -1068,7 +1331,7 @@
       function update() {
         if (!source) return;
         // constraints
-        state.shape = state.type === "curva" ? "curved" : "flat";
+        state.shape = state.type === "curva" ? "curved" : state.type === "abajur" ? "cylinder" : "flat";
         if (state.type === "ima") { // bolso + 0,8 mm de material na frente
           var need = Math.round((state.magnetDepth + 0.8) * 10) / 10;
           if (state.minT < need) state.minT = need;
@@ -1077,9 +1340,22 @@
           if (state.minT < 1.2) state.minT = 1.2;
           state.hole = false;
         }
+        if (state.type === "quadro") state.border = clamp(state.border, 7, 24); // moldura de quadro de verdade
+        if (state.type === "enfeite") { // furo e o da aba; borda reforcada sempre presente
+          if (state.minT < 0.8) state.minT = 0.8;
+          state.border = clamp(state.border, 3, 8);
+          state.width = clamp(state.width, 35, 140);
+          state.hole = false;
+        }
+        if (state.type === "abajur") {
+          state.shadeDia = clamp(state.shadeDia, 70, 200);
+          state.shadeH = clamp(state.shadeH, 60, 180);
+          state.shadeAngle = clamp(state.shadeAngle, 180, 360);
+          state.hole = false;
+        }
         if (state.maxT < state.minT + 0.4) state.maxT = Math.round((state.minT + 0.4) * 10) / 10;
         if (state.hole && state.border < 8) state.border = 8;
-        if (state.shape === "curved") {
+        if (state.type === "curva") {
           var minR = Math.ceil(dims().totalW * 0.18);
           if (state.radius < minR) state.radius = minR;
           var rEl = $("#radius"); rEl.min = Math.max(35, minR);
@@ -1098,14 +1374,49 @@
         $$("[data-detail]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-detail") === state.detail)); });
         $$("[data-type]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-type") === state.type)); });
         $$("[data-qty]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-qty") === state.magnetQty)); });
+        $$("[data-ornament]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ornament") === state.ornamentShape)); });
         $("#radius-ctl").classList.toggle("hidden", state.type !== "curva");
         $("#magnet-ctl").classList.toggle("hidden", state.type !== "ima");
         $("#keychain-ctl").classList.toggle("hidden", state.type !== "chaveiro");
-        $("#hole-row").classList.toggle("hidden", state.type === "chaveiro");
+        $("#quadro-ctl").classList.toggle("hidden", state.type !== "quadro");
+        $("#shade-ctl").classList.toggle("hidden", state.type !== "abajur");
+        $("#ornament-ctl").classList.toggle("hidden", state.type !== "enfeite");
+        $("#border-ctl").classList.toggle("hidden", state.type === "abajur");
+        $("#width-ctl").classList.toggle("hidden", state.type === "abajur");
+        $("#hole-row").classList.toggle("hidden",
+          state.type === "chaveiro" || state.type === "abajur" || state.type === "enfeite");
         $("#invert").checked = state.invert;
         $("#mirror").checked = state.mirror;
         $("#smooth").checked = state.smooth;
         $("#hole").checked = state.hole;
+        $("#frameFoot").checked = state.frameFoot;
+        $("#shadeRings").checked = state.shadeRings;
+        // rotulos que mudam com o tipo de peca
+        $("#width-label").textContent = state.type === "enfeite" ? "Tamanho do enfeite" : "Largura da imagem";
+        $("#size-sub").textContent = state.type === "abajur"
+          ? "Diâmetro, altura e ângulo da cúpula ficam no painel do abajur, no cartão 5."
+          : state.type === "enfeite"
+            ? "A foto é recortada dentro do formato escolhido."
+            : "A altura acompanha a proporção da foto.";
+        $("#border-label").textContent = state.type === "quadro" ? "Largura da moldura do quadro"
+          : state.type === "enfeite" ? "Largura da borda reforçada" : "Largura da moldura";
+        $("#border-hint").textContent = state.type === "quadro"
+          ? "Moldura larga e elevada, com chanfro e sulco decorativo. 12 mm é o clássico de quadrinho."
+          : state.type === "enfeite"
+            ? "Borda elevada seguindo o formato, em volta da foto recortada."
+            : "Borda na espessura máxima, em volta da imagem. Dá rigidez e acabamento.";
+        $$('[data-bind="width"]').forEach(function (el) {
+          el.min = state.type === "enfeite" ? 35 : 30;
+          el.max = state.type === "enfeite" ? 140 : 250;
+        });
+        $$('[data-bind="border"]').forEach(function (el) {
+          el.min = state.type === "quadro" ? 7 : state.type === "enfeite" ? 3 : 0;
+          el.max = state.type === "quadro" ? 24 : state.type === "enfeite" ? 8 : 15;
+        });
+        if (activeTab === "backlit") {
+          $("#stage-badge").textContent = state.type === "abajur"
+            ? "Cúpula acesa, vista de frente" : "Simulação com luz atrás";
+        }
         $("#light").value = state.light;
         $("#light-val").textContent = state.light + "%";
         $("#minT-hint").textContent = state.type === "ima"
@@ -1123,7 +1434,10 @@
           plana: "STL binário em milímetros, já em pé e pronto para o Bambu Studio.",
           curva: "STL binário em milímetros, já em pé com a curva da luminária — pronto para o Bambu Studio.",
           ima: "STL binário em milímetros, já em pé, com os bolsos atrás — cole os ímãs depois de imprimir.",
-          chaveiro: "STL binário em milímetros, já em pé, com a aba e o furo de 5 mm para a argola."
+          chaveiro: "STL binário em milímetros, já em pé, com a aba e o furo de 5 mm para a argola.",
+          quadro: "STL binário em milímetros, já em pé com a moldura elevada — imprima com brim.",
+          abajur: "STL binário em milímetros, cúpula já em pé e sem suportes — use lâmpada LED fria, com folga.",
+          enfeite: "STL binário em milímetros, já em pé com a aba e o furo — pode deitar no fatiador, se preferir."
         }[state.type];
       }
 
@@ -1161,14 +1475,25 @@
             plana: "Placa plana: 120 mm de largura, pronta para pendurar ou apoiar.",
             curva: "Curva (luminária): a peça abraça a lâmpada LED por dentro.",
             ima: "Ímã de geladeira: 80 mm de largura e bolsos atrás para os ímãs de neodímio.",
-            chaveiro: "Chaveiro: 50 mm, aba reforçada com furo de 5 mm e cantos arredondados."
+            chaveiro: "Chaveiro: 50 mm, aba reforçada com furo de 5 mm e cantos arredondados.",
+            quadro: "Quadro: imagem de 120 mm com moldura elevada de 12 mm e pé de apoio atrás.",
+            abajur: "Abajur: cúpula de Ø 120 × 100 mm envolvendo a foto ao redor da lâmpada LED.",
+            enfeite: "Enfeite pendurável: 70 mm, borda reforçada e furo no topo para o fio ou a fita."
           }[type]);
         });
       });
       $$("[data-qty]").forEach(function (b) {
         b.addEventListener("click", function () { state.magnetQty = b.getAttribute("data-qty"); scheduleUpdate(); });
       });
-      ["invert", "mirror", "smooth"].forEach(function (id) {
+      $$("[data-ornament]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.ornamentShape = b.getAttribute("data-ornament");
+          scheduleUpdate();
+          setStatus("Enfeite " + { redondo: "redondo", coracao: "em coração", retangular: "retangular de cantos arredondados" }[state.ornamentShape] +
+            ": a foto já aparece recortada na prévia contra a luz.");
+        });
+      });
+      ["invert", "mirror", "smooth", "frameFoot", "shadeRings"].forEach(function (id) {
         $("#" + id).addEventListener("change", function (e) { state[id] = e.target.checked; scheduleUpdate(); });
       });
       $("#hole").addEventListener("change", function (e) {
@@ -1278,8 +1603,10 @@
         setTimeout(function () {
           try {
             var out = generateSTL();
-            var name = "litofania-" + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.domainH) + "mm" +
-              (state.type === "plana" ? "" : "-" + TYPE_NAMES[state.type]) + ".stl";
+            var name = state.type === "abajur"
+              ? "litofania-abajur-d" + Math.round(state.shadeDia) + "x" + Math.round(state.shadeH) + "mm.stl"
+              : "litofania-" + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.domainH) + "mm" +
+                (state.type === "plana" ? "" : "-" + TYPE_NAMES[state.type]) + ".stl";
             var url = URL.createObjectURL(out.blob);
             var a = document.createElement("a");
             a.href = url; a.download = name;
