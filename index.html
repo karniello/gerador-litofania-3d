@@ -168,6 +168,9 @@
       .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       @media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
       .hidden { display: none !important; }
+      .seg.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+      .type-panel { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 8px; }
+      .type-panel .panel-title { font-weight: 700; font-size: 0.94rem; margin: 8px 0 2px; }
 
       /* ---------- stage ---------- */
       .stage-card { padding: 0; overflow: hidden; }
@@ -233,7 +236,7 @@
       <header class="top">
         <div>
           <h1>Sua foto virando <span class="glow">luz</span> em 3D</h1>
-          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece.</p>
+          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. Faça uma placa, uma luminária curva, um ímã de geladeira ou um chaveiro.</p>
         </div>
         <div class="steps" aria-hidden="true">
           <span><b>1</b> Envie a foto</span>
@@ -318,16 +321,16 @@
             <p class="sub">A altura acompanha a proporção da foto.</p>
             <div class="ctl">
               <div class="ctl-head"><label for="width">Largura da imagem</label>
-                <span class="val"><input type="number" data-bind="width" min="50" max="250" step="1" value="120" aria-label="Largura em milímetros" /> mm</span></div>
-              <input type="range" id="width" data-bind="width" min="50" max="250" step="1" value="120" />
+                <span class="val"><input type="number" data-bind="width" min="30" max="250" step="1" value="120" aria-label="Largura em milímetros" /> mm</span></div>
+              <input type="range" id="width" data-bind="width" min="30" max="250" step="1" value="120" />
               <p class="hint" id="height-hint">Altura da imagem: —</p>
             </div>
             <div class="row2">
               <div class="ctl">
                 <div class="ctl-head"><label for="minT">Espessura mínima</label>
-                  <span class="val"><input type="number" data-bind="minT" min="0.4" max="2" step="0.1" value="0.8" aria-label="Espessura mínima em milímetros" /> mm</span></div>
-                <input type="range" id="minT" data-bind="minT" min="0.4" max="2" step="0.1" value="0.8" />
-                <p class="hint">Partes claras. 0,8 mm = 2 linhas do bico 0,4.</p>
+                  <span class="val"><input type="number" data-bind="minT" min="0.4" max="4" step="0.1" value="0.8" aria-label="Espessura mínima em milímetros" /> mm</span></div>
+                <input type="range" id="minT" data-bind="minT" min="0.4" max="4" step="0.1" value="0.8" />
+                <p class="hint" id="minT-hint">Partes claras. 0,8 mm = 2 linhas do bico 0,4.</p>
               </div>
               <div class="ctl">
                 <div class="ctl-head"><label for="maxT">Espessura máxima</label>
@@ -377,12 +380,14 @@
           </section>
 
           <section class="card" aria-labelledby="h-shape">
-            <h2 id="h-shape"><span class="num">5</span> Formato e moldura</h2>
-            <p class="sub">Placa para pendurar/apoiar, ou curva para virar luminária.</p>
+            <h2 id="h-shape"><span class="num">5</span> Tipo de peça e moldura</h2>
+            <p class="sub">Escolha o tipo — tamanho e espessuras se ajustam sozinhos, e você pode refinar depois.</p>
             <div class="ctl">
-              <div class="seg" role="group" aria-label="Formato da peça">
-                <button type="button" data-shape="flat" aria-pressed="true">Placa plana</button>
-                <button type="button" data-shape="curved" aria-pressed="false">Curva (luminária)</button>
+              <div class="seg grid2" role="group" aria-label="Tipo de peça">
+                <button type="button" data-type="plana" aria-pressed="true">Plana<small>placa p/ pendurar</small></button>
+                <button type="button" data-type="curva" aria-pressed="false">Curva<small>luminária</small></button>
+                <button type="button" data-type="ima" aria-pressed="false">Ímã de geladeira<small>bolsos p/ neodímio</small></button>
+                <button type="button" data-type="chaveiro" aria-pressed="false">Chaveiro<small>aba p/ argola</small></button>
               </div>
             </div>
             <div class="ctl hidden" id="radius-ctl">
@@ -391,6 +396,42 @@
               <input type="range" id="radius" data-bind="radius" min="35" max="200" step="1" value="60" />
               <p class="hint" id="radius-hint">Raio menor = curva mais fechada, abraçando a lâmpada LED.</p>
             </div>
+            <div class="type-panel hidden" id="magnet-ctl">
+              <p class="panel-title">Bolsos para os ímãs (atrás da peça)</p>
+              <p class="hint">Recessos redondos no verso para ímãs de neodímio de disco, já com 0,4 mm de folga para a cola.</p>
+              <div class="row2">
+                <div class="ctl">
+                  <div class="ctl-head"><label for="magnetDia">Diâmetro do ímã</label>
+                    <span class="val"><input type="number" data-bind="magnetDia" min="6" max="20" step="0.5" value="10" aria-label="Diâmetro do ímã em milímetros" /> mm</span></div>
+                  <input type="range" id="magnetDia" data-bind="magnetDia" min="6" max="20" step="0.5" value="10" />
+                </div>
+                <div class="ctl">
+                  <div class="ctl-head"><label for="magnetDepth">Profundidade do bolso</label>
+                    <span class="val"><input type="number" data-bind="magnetDepth" min="1" max="3" step="0.1" value="2" aria-label="Profundidade do bolso em milímetros" /> mm</span></div>
+                  <input type="range" id="magnetDepth" data-bind="magnetDepth" min="1" max="3" step="0.1" value="2" />
+                </div>
+              </div>
+              <div class="ctl">
+                <div class="ctl-head"><label id="lbl-qty">Quantidade de ímãs</label></div>
+                <div class="seg" role="group" aria-labelledby="lbl-qty">
+                  <button type="button" data-qty="auto" aria-pressed="true">Auto</button>
+                  <button type="button" data-qty="1" aria-pressed="false">1</button>
+                  <button type="button" data-qty="2" aria-pressed="false">2</button>
+                  <button type="button" data-qty="4" aria-pressed="false">4</button>
+                </div>
+                <p class="hint" id="magnet-info"></p>
+                <p class="hint">Cole os ímãs depois de imprimir: teste a polaridade na geladeira antes da cola, para todos puxarem do mesmo lado.</p>
+              </div>
+            </div>
+            <div class="type-panel hidden" id="keychain-ctl">
+              <p class="panel-title">Aba do chaveiro</p>
+              <p class="hint">Aba reforçada no topo com <b>furo de 5 mm</b> para a argola, cantos arredondados e espessura mínima de 1,2 mm para aguentar o uso diário.</p>
+              <div class="ctl">
+                <div class="ctl-head"><label for="cornerR">Raio dos cantos</label>
+                  <span class="val"><input type="number" data-bind="cornerR" min="2" max="12" step="0.5" value="6" aria-label="Raio dos cantos em milímetros" /> mm</span></div>
+                <input type="range" id="cornerR" data-bind="cornerR" min="2" max="12" step="0.5" value="6" />
+              </div>
+            </div>
             <div class="ctl">
               <div class="ctl-head"><label for="border">Largura da moldura</label>
                 <span class="val"><input type="number" data-bind="border" min="0" max="15" step="0.5" value="4" aria-label="Moldura em milímetros" /> mm</span></div>
@@ -398,7 +439,7 @@
               <p class="hint">Borda na espessura máxima, em volta da imagem. Dá rigidez e acabamento.</p>
             </div>
             <div class="toggles">
-              <label class="switch"><input type="checkbox" id="hole" />
+              <label class="switch" id="hole-row"><input type="checkbox" id="hole" />
                 <span class="txt">Furo para pendurar<small>5 mm no topo da moldura (exige moldura de 8 mm ou mais)</small></span></label>
             </div>
             <div class="ctl" style="margin-top:16px">
@@ -442,6 +483,16 @@
             <h3>Luz atrás, com folga</h3>
             <p>Um <b>LED a alguns centímetros</b> atrás (ou dentro da curva, na versão luminária) espalha a luz. Encostado, marca o ponto quente.</p>
           </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v9a6 6 0 0 0 12 0V3"/><path d="M6 3h4v6H6z"/><path d="M14 3h4v6h-4z"/></svg></div>
+            <h3>Ímã de geladeira: cole depois</h3>
+            <p>Imprima a peça, <b>teste a polaridade</b> de cada ímã na geladeira e só então cole nos bolsos com supercola em gel. Ímã colado ao contrário empurra em vez de grudar — e não sai mais.</p>
+          </article>
+          <article class="tip">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.2-8.2"/><path d="M16.5 6.5l3 3"/><path d="M14 9l2.5 2.5"/></svg></div>
+            <h3>Chaveiro: deitado resiste mais</h3>
+            <p>Girar o chaveiro para <b>imprimir deitado</b> no fatiador deixa as camadas atravessando a aba, e o furo aguenta muito mais tranco. Use <b>argola metálica</b>, que não força o plástico como a de rosca.</p>
+          </article>
         </div>
       </section>
 
@@ -460,8 +511,18 @@
         width: 120, minT: 0.8, maxT: 3.2, detail: "media",
         brightness: 0, contrast: 1, gamma: 1,
         invert: false, mirror: false, smooth: true,
-        shape: "flat", radius: 60, border: 4, hole: false, light: 90
+        type: "plana", shape: "flat", radius: 60, border: 4, hole: false, light: 90,
+        magnetDia: 10, magnetDepth: 2, magnetQty: "auto", cornerR: 6
       };
+      // valores padrao de cada tipo de peca (aplicados ao trocar no seletor)
+      var PRESETS = {
+        plana:    { width: 120, minT: 0.8, maxT: 3.2, border: 4, detail: "media" },
+        curva:    { width: 120, minT: 0.8, maxT: 3.2, border: 4, detail: "media", radius: 60 },
+        ima:      { width: 80, minT: 2.8, maxT: 4.6, border: 5, detail: "media", hole: false, magnetDia: 10, magnetDepth: 2, magnetQty: "auto" },
+        chaveiro: { width: 50, minT: 1.2, maxT: 3.0, border: 4, detail: "alta", hole: false, cornerR: 6 }
+      };
+      var TYPE_NAMES = { plana: "plana", curva: "curva", ima: "ima-de-geladeira", chaveiro: "chaveiro" };
+      var TAB_R = 7, TAB_LIFT = 3.5, HOLE_R = 2.5; // aba do chaveiro: raio externo, centro acima do topo, furo de 5 mm
       var state = Object.assign({}, DEFAULTS);
       var source = null; // {canvas, w, h, name}
       var activeTab = "backlit";
@@ -589,38 +650,85 @@
 
       function dims() {
         var height = state.width * source.h / source.w;
+        var totalW = state.width + 2 * state.border;
+        var totalH = height + 2 * state.border;
         return {
-          height: height,
-          totalW: state.width + 2 * state.border,
-          totalH: height + 2 * state.border
+          height: height, totalW: totalW, totalH: totalH,
+          // dominio da malha: o chaveiro ganha a aba acima do topo da placa
+          domainW: totalW,
+          domainH: totalH + (state.type === "chaveiro" ? TAB_LIFT + TAB_R : 0)
         };
+      }
+      function resolveMagnetQty(d) {
+        if (state.magnetQty !== "auto") return parseInt(state.magnetQty, 10);
+        var area = d.totalW * d.totalH;
+        return area >= 11000 ? 4 : (area >= 5200 ? 2 : 1);
+      }
+      // centros dos bolsos (x, y a partir da base), sempre dentro da placa
+      function magnetPockets(d) {
+        var n = resolveMagnetQty(d), cx = d.totalW / 2, cy = d.totalH / 2;
+        var R = (state.magnetDia + 0.4) / 2, pts = [];
+        if (n === 1) {
+          pts.push([cx, cy]);
+        } else if (n === 2) {
+          var horiz = d.totalW >= d.totalH, dim = horiz ? d.totalW : d.totalH;
+          var off = Math.max(0, Math.min(30, dim * 0.26, dim / 2 - (R + 3)));
+          pts.push(horiz ? [cx - off, cy] : [cx, cy - off]);
+          pts.push(horiz ? [cx + off, cy] : [cx, cy + off]);
+        } else {
+          var ix = Math.min(Math.max(R + 4, Math.min(20, d.totalW * 0.2)), cx);
+          var iy = Math.min(Math.max(R + 4, Math.min(20, d.totalH * 0.2)), cy);
+          pts.push([ix, iy], [d.totalW - ix, iy], [ix, d.totalH - iy], [d.totalW - ix, d.totalH - iy]);
+        }
+        return pts;
+      }
+      function insideRoundedRect(x, y, w, h, r) {
+        if (x < 0 || x > w || y < 0 || y > h) return false;
+        r = Math.min(r, w / 2, h / 2);
+        var dx = Math.max(Math.abs(x - w / 2) - (w / 2 - r), 0);
+        var dy = Math.max(Math.abs(y - h / 2) - (h / 2 - r), 0);
+        return dx * dx + dy * dy <= r * r;
+      }
+      function insideKeychain(x, y, d) {
+        if (insideRoundedRect(x, y, d.totalW, d.totalH, state.cornerR)) return true;
+        var dx = x - d.totalW / 2, dy = y - (d.totalH + TAB_LIFT);
+        return dx * dx + dy * dy <= TAB_R * TAB_R;
       }
 
       /* ---------------- backlit preview ---------------- */
       function renderBacklit() {
         var d = dims();
-        var cw = 480, ch = Math.round(cw * d.totalH / d.totalW);
-        if (ch > 620) { ch = 620; cw = Math.round(ch * d.totalW / d.totalH); }
+        var cw = 480, ch = Math.round(cw * d.domainH / d.domainW);
+        if (ch > 620) { ch = 620; cw = Math.round(ch * d.domainW / d.domainH); }
         var cv = $("#backlit");
         cv.width = cw; cv.height = ch;
         cv.style.aspectRatio = cw + " / " + ch;
+        cv.style.boxShadow = state.type === "chaveiro" ? "none" : "";
         var lum = getLum(Math.max(60, Math.round(440 * state.width / d.totalW)));
         var ctx = cv.getContext("2d");
         var img = ctx.createImageData(cw, ch);
         var data = img.data;
         var range = state.maxT - state.minT;
         var light = state.light / 100;
-        var holeCx = d.totalW / 2, holeCy = d.totalH - state.border / 2;
+        var hasHole = state.type === "chaveiro" || state.hole;
+        var holeCx = d.totalW / 2;
+        var holeCy = state.type === "chaveiro" ? d.totalH + TAB_LIFT : d.totalH - state.border / 2;
+        var pockets = state.type === "ima" ? magnetPockets(d) : [];
+        var pocketR = state.magnetDia / 2;
         for (var py = 0; py < ch; py++) {
-          var ymm = (1 - (py + 0.5) / ch) * d.totalH; // from bottom
+          var ymm = (1 - (py + 0.5) / ch) * d.domainH; // a partir da base
           var vTop = 1 - (ymm - state.border) / d.height;
           for (var pxI = 0; pxI < cw; pxI++) {
-            var xmm = (pxI + 0.5) / cw * d.totalW;
+            var xmm = (pxI + 0.5) / cw * d.domainW;
             var u = (xmm - state.border) / state.width;
             var idx = (py * cw + pxI) * 4;
-            if (state.hole) {
+            if (state.type === "chaveiro" && !insideKeychain(xmm, ymm, d)) {
+              data[idx + 3] = 0; // fora da peca: transparente (cantos arredondados e aba)
+              continue;
+            }
+            if (hasHole) {
               var dx = xmm - holeCx, dy = ymm - holeCy;
-              if (dx * dx + dy * dy < 6.25) { // r=2.5mm: light pours through
+              if (dx * dx + dy * dy < HOLE_R * HOLE_R) { // luz vazando pelo furo
                 data[idx] = 255; data[idx + 1] = 244; data[idx + 2] = 214; data[idx + 3] = 255;
                 continue;
               }
@@ -628,6 +736,12 @@
             var t = thicknessAt(lum, u, vTop);
             var n = range > 0 ? (t - state.minT) / range : 0;
             var trans = Math.pow(0.09, n) * light; // Beer-Lambert-ish
+            for (var k = 0; k < pockets.length; k++) { // o ima atras bloqueia a luz
+              var pdx = xmm - pockets[k][0], pdy = ymm - pockets[k][1];
+              var pd2 = pdx * pdx + pdy * pdy;
+              if (pd2 < pocketR * pocketR) trans *= 0.1;
+              else if (pd2 < (pocketR + 0.8) * (pocketR + 0.8)) trans *= 0.55;
+            }
             data[idx]     = clamp(16 + 255 * trans, 0, 255);
             data[idx + 1] = clamp(11 + 216 * trans, 0, 255);
             data[idx + 2] = clamp(7 + 158 * trans, 0, 255);
@@ -642,21 +756,26 @@
       function computeGrid() {
         var d = dims();
         var step = STEPS[state.detail];
-        var cols = Math.round(d.totalW / step) + 1;
-        var rows = Math.round(d.totalH / step) + 1;
+        var cols = Math.round(d.domainW / step) + 1;
+        var rows = Math.round(d.domainH / step) + 1;
         var cells = (cols - 1) * (rows - 1);
         if (cells > MAX_CELLS) {
           var f = Math.sqrt(cells / MAX_CELLS);
           cols = Math.max(8, Math.round(cols / f));
           rows = Math.max(8, Math.round(rows / f));
         }
-        return { cols: cols, rows: rows, stepX: d.totalW / (cols - 1), stepY: d.totalH / (rows - 1), d: d };
+        return { cols: cols, rows: rows, stepX: d.domainW / (cols - 1), stepY: d.domainH / (rows - 1), d: d };
       }
       function cellIncluded(g, i, j) {
-        if (!state.hole) return true;
         var cx = (i + 0.5) * g.stepX, cy = (j + 0.5) * g.stepY;
-        var dx = cx - g.d.totalW / 2, dy = cy - (g.d.totalH - state.border / 2);
-        return dx * dx + dy * dy >= 6.25;
+        if (state.type === "chaveiro") {
+          if (!insideKeychain(cx, cy, g.d)) return false;
+          var dx = cx - g.d.totalW / 2, dy = cy - (g.d.totalH + TAB_LIFT);
+          return dx * dx + dy * dy >= HOLE_R * HOLE_R;
+        }
+        if (!state.hole) return true;
+        var hx = cx - g.d.totalW / 2, hy = cy - (g.d.totalH - state.border / 2);
+        return hx * hx + hy * hy >= HOLE_R * HOLE_R;
       }
       function countTriangles(g) {
         var cc = g.cols - 1, rr = g.rows - 1, included = 0, walls = 0;
@@ -682,13 +801,14 @@
           depth = state.maxT + state.radius * (1 - Math.cos(half));
           widthLbl = fmt(2 * (state.radius + state.maxT) * Math.sin(half), 0);
         } else { depth = state.maxT; widthLbl = fmt(d.totalW, 0); }
-        $("#st-dim").textContent = widthLbl + " × " + fmt(d.totalH, 0) + " × " + fmt(depth, 1) + " mm";
+        $("#st-dim").textContent = widthLbl + " × " + fmt(d.domainH, 0) + " × " + fmt(depth, 1) + " mm";
         $("#st-mesh").textContent = g.cols + " × " + g.rows + " · " + fmt(g.stepX, 2) + " mm";
         $("#st-tri").textContent = ct.tris.toLocaleString("pt-BR");
         var mb = (84 + 50 * ct.tris) / 1e6;
         $("#st-size").textContent = (mb < 1 ? fmt(mb * 1000, 0) + " KB" : fmt(mb, 1) + " MB");
         $("#height-hint").textContent = "Altura da imagem: " + fmt(d.height, 0) + " mm (peça total: " +
-          fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) + " mm com a moldura)";
+          fmt(d.totalW, 0) + " × " + fmt(d.domainH, 0) + " mm" +
+          (state.type === "chaveiro" ? " com a moldura e a aba)" : " com a moldura)");
         if (state.shape === "curved") {
           var deg = Math.round(d.totalW / state.radius * 180 / Math.PI);
           $("#radius-hint").textContent = "Arco de ~" + deg + "°. Raio menor = curva mais fechada, abraçando a lâmpada LED.";
@@ -697,37 +817,58 @@
       }
 
       /* ---------------- STL export ---------------- */
-      function vertexPos(g, tArr, i, j, front) {
-        var x = i * g.stepX, y = j * g.stepY, t = tArr[j * g.cols + i];
+      function vertexPos(g, frontArr, backArr, i, j, front) {
+        var x = i * g.stepX, y = j * g.stepY;
+        var t = frontArr[j * g.cols + i], b = backArr[j * g.cols + i];
         if (state.shape === "curved") {
           var theta = (x - g.d.totalW / 2) / state.radius;
-          var rad = state.radius + (front ? t : 0);
+          var rad = state.radius + (front ? t : b);
           return [rad * Math.sin(theta), rad * Math.cos(theta) - state.radius, y];
         }
-        return [x - g.d.totalW / 2, front ? t : 0, y];
+        return [x - g.d.totalW / 2, front ? t : b, y];
       }
+      // frente = relevo da foto; verso = plano, com os bolsos do ima escavados
       function buildThicknessGrid(g) {
         var imgCols = Math.max(8, Math.round(g.cols * state.width / g.d.totalW));
         var lum = getLum(imgCols);
-        var tArr = new Float32Array(g.cols * g.rows);
+        var front = new Float32Array(g.cols * g.rows);
+        var back = new Float32Array(g.cols * g.rows);
+        var pockets = state.type === "ima" ? magnetPockets(g.d) : [];
+        var pocketR = (state.magnetDia + 0.4) / 2; // folga de 0,4 mm p/ cola
         for (var j = 0; j < g.rows; j++) {
           var ymm = j * g.stepY;
           var vTop = 1 - (ymm - state.border) / g.d.height;
           for (var i = 0; i < g.cols; i++) {
-            var u = (i * g.stepX - state.border) / state.width;
-            tArr[j * g.cols + i] = thicknessAt(lum, u, vTop);
+            var xmm = i * g.stepX;
+            var u = (xmm - state.border) / state.width;
+            var t = thicknessAt(lum, u, vTop);
+            if (state.type === "chaveiro") { // aba na espessura maxima, bem reforcada
+              var tdx = xmm - g.d.totalW / 2, tdy = ymm - (g.d.totalH + TAB_LIFT);
+              if (tdx * tdx + tdy * tdy <= TAB_R * TAB_R) t = state.maxT;
+            }
+            var b = 0;
+            for (var k = 0; k < pockets.length; k++) {
+              var pdx = xmm - pockets[k][0], pdy = ymm - pockets[k][1];
+              var pr = Math.sqrt(pdx * pdx + pdy * pdy);
+              if (pr <= pocketR) b = Math.max(b, state.magnetDepth);
+              else if (pr < pocketR + 0.8) b = Math.max(b, state.magnetDepth * (1 - (pr - pocketR) / 0.8));
+            }
+            if (t < b + 0.8) t = b + 0.8; // nunca atravessa: restam >= 0,8 mm
+            front[j * g.cols + i] = t;
+            back[j * g.cols + i] = b;
           }
         }
-        return tArr;
+        return { front: front, back: back };
       }
       function generateSTL() {
         var g = computeGrid();
         var counted = countTriangles(g);
         var tris = counted.tris, inc = counted.inc;
-        var tArr = buildThicknessGrid(g);
+        var tg = buildThicknessGrid(g);
+        var tArr = tg.front, bArr = tg.back;
         var buf = new ArrayBuffer(84 + 50 * tris);
         var dv = new DataView(buf);
-        var header = "Litofania " + Math.round(g.d.totalW) + "x" + Math.round(g.d.totalH) + "mm - gerador de litofania 3D";
+        var header = "Litofania " + TYPE_NAMES[state.type] + " " + Math.round(g.d.totalW) + "x" + Math.round(g.d.domainH) + "mm - gerador de litofania 3D";
         for (var h = 0; h < Math.min(80, header.length); h++) dv.setUint8(h, header.charCodeAt(h));
         dv.setUint32(80, tris, true);
         var off = 84;
@@ -750,10 +891,10 @@
         for (var j = 0; j < rr; j++) {
           for (var i = 0; i < cc; i++) {
             if (!inc[j * cc + i]) continue;
-            var A = vertexPos(g, tArr, i, j, true), B = vertexPos(g, tArr, i + 1, j, true);
-            var C = vertexPos(g, tArr, i + 1, j + 1, true), D = vertexPos(g, tArr, i, j + 1, true);
-            var A2 = vertexPos(g, tArr, i, j, false), B2 = vertexPos(g, tArr, i + 1, j, false);
-            var C2 = vertexPos(g, tArr, i + 1, j + 1, false), D2 = vertexPos(g, tArr, i, j + 1, false);
+            var A = vertexPos(g, tArr, bArr, i, j, true), B = vertexPos(g, tArr, bArr, i + 1, j, true);
+            var C = vertexPos(g, tArr, bArr, i + 1, j + 1, true), D = vertexPos(g, tArr, bArr, i, j + 1, true);
+            var A2 = vertexPos(g, tArr, bArr, i, j, false), B2 = vertexPos(g, tArr, bArr, i + 1, j, false);
+            var C2 = vertexPos(g, tArr, bArr, i + 1, j + 1, false), D2 = vertexPos(g, tArr, bArr, i, j + 1, false);
             tri(A, D, C); tri(A, C, B);       // frente (relevo)
             tri(A2, B2, C2); tri(A2, C2, D2); // verso (liso)
             var edges = [
@@ -805,11 +946,12 @@
       function buildGLMesh() {
         if (!gl && !initGL()) { setStatus("Seu navegador não suporta WebGL — use a prévia “Contra a luz”.", true); return; }
         var d = dims();
-        var cols = d.totalW >= d.totalH ? 180 : Math.max(70, Math.round(180 * d.totalW / d.totalH));
-        var rows = Math.max(40, Math.round(cols * d.totalH / d.totalW));
+        var cols = d.domainW >= d.domainH ? 180 : Math.max(70, Math.round(180 * d.domainW / d.domainH));
+        var rows = Math.max(40, Math.round(cols * d.domainH / d.domainW));
         if (rows > 200) { cols = Math.round(cols * 200 / rows); rows = 200; }
-        var g = { cols: cols, rows: rows, stepX: d.totalW / (cols - 1), stepY: d.totalH / (rows - 1), d: d };
-        var tArr = buildThicknessGrid(g);
+        var g = { cols: cols, rows: rows, stepX: d.domainW / (cols - 1), stepY: d.domainH / (rows - 1), d: d };
+        var tg = buildThicknessGrid(g);
+        var tArr = tg.front, bArr = tg.back;
         var nv = cols * rows * 2;
         var pos = new Float32Array(nv * 3), glow = new Float32Array(nv);
         var range = state.maxT - state.minT;
@@ -817,9 +959,9 @@
         for (var layer = 0; layer < 2; layer++) {
           for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
             var idx = layer * cols * rows + j * cols + i;
-            var p = vertexPos(g, tArr, i, j, layer === 0);
+            var p = vertexPos(g, tArr, bArr, i, j, layer === 0);
             // model -> GL coords: x = X, y = altura (Z), z = profundidade (Y)
-            var q = [p[0], p[2] - d.totalH / 2, p[1] - state.maxT / 2];
+            var q = [p[0], p[2] - d.domainH / 2, p[1] - state.maxT / 2];
             pos[idx * 3] = q[0]; pos[idx * 3 + 1] = q[1]; pos[idx * 3 + 2] = q[2];
             for (var k = 0; k < 3; k++) { minB[k] = Math.min(minB[k], q[k]); maxB[k] = Math.max(maxB[k], q[k]); }
             glow[idx] = layer === 0 && range > 0 ? 1 - (tArr[j * cols + i] - state.minT) / range : 0;
@@ -926,6 +1068,15 @@
       function update() {
         if (!source) return;
         // constraints
+        state.shape = state.type === "curva" ? "curved" : "flat";
+        if (state.type === "ima") { // bolso + 0,8 mm de material na frente
+          var need = Math.round((state.magnetDepth + 0.8) * 10) / 10;
+          if (state.minT < need) state.minT = need;
+        }
+        if (state.type === "chaveiro") { // resistencia p/ uso diario; furo e o da aba
+          if (state.minT < 1.2) state.minT = 1.2;
+          state.hole = false;
+        }
         if (state.maxT < state.minT + 0.4) state.maxT = Math.round((state.minT + 0.4) * 10) / 10;
         if (state.hole && state.border < 8) state.border = 8;
         if (state.shape === "curved") {
@@ -945,17 +1096,35 @@
           if (document.activeElement !== el) el.value = state[key];
         });
         $$("[data-detail]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-detail") === state.detail)); });
-        $$("[data-shape]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-shape") === state.shape)); });
-        $("#radius-ctl").classList.toggle("hidden", state.shape !== "curved");
+        $$("[data-type]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-type") === state.type)); });
+        $$("[data-qty]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-qty") === state.magnetQty)); });
+        $("#radius-ctl").classList.toggle("hidden", state.type !== "curva");
+        $("#magnet-ctl").classList.toggle("hidden", state.type !== "ima");
+        $("#keychain-ctl").classList.toggle("hidden", state.type !== "chaveiro");
+        $("#hole-row").classList.toggle("hidden", state.type === "chaveiro");
         $("#invert").checked = state.invert;
         $("#mirror").checked = state.mirror;
         $("#smooth").checked = state.smooth;
         $("#hole").checked = state.hole;
         $("#light").value = state.light;
         $("#light-val").textContent = state.light + "%";
-        $("#dl-note").textContent = state.shape === "curved"
-          ? "STL binário em milímetros, já em pé com a curva da luminária — pronto para o Bambu Studio."
-          : "STL binário em milímetros, já em pé e pronto para o Bambu Studio.";
+        $("#minT-hint").textContent = state.type === "ima"
+          ? "Ajustada para caber o bolso do ímã + 0,8 mm de material na frente."
+          : state.type === "chaveiro"
+            ? "Mínimo de 1,2 mm para o chaveiro aguentar o uso diário."
+            : "Partes claras. 0,8 mm = 2 linhas do bico 0,4.";
+        if (state.type === "ima" && source) {
+          var md = dims(), n = resolveMagnetQty(md);
+          $("#magnet-info").textContent = n + (n === 1 ? " bolso" : " bolsos") + " de Ø " + fmt(state.magnetDia + 0.4, 1) +
+            " mm × " + fmt(state.magnetDepth, 1) + " mm atrás, para ímãs de Ø " + fmt(state.magnetDia, 1) + " mm" +
+            (state.magnetQty === "auto" ? " (quantidade automática pelo tamanho da peça)" : "") + ".";
+        }
+        $("#dl-note").textContent = {
+          plana: "STL binário em milímetros, já em pé e pronto para o Bambu Studio.",
+          curva: "STL binário em milímetros, já em pé com a curva da luminária — pronto para o Bambu Studio.",
+          ima: "STL binário em milímetros, já em pé, com os bolsos atrás — cole os ímãs depois de imprimir.",
+          chaveiro: "STL binário em milímetros, já em pé, com a aba e o furo de 5 mm para a argola."
+        }[state.type];
       }
 
       $$("[data-bind]").forEach(function (el) {
@@ -979,8 +1148,25 @@
       $$("[data-detail]").forEach(function (b) {
         b.addEventListener("click", function () { state.detail = b.getAttribute("data-detail"); scheduleUpdate(); });
       });
-      $$("[data-shape]").forEach(function (b) {
-        b.addEventListener("click", function () { state.shape = b.getAttribute("data-shape"); scheduleUpdate(); });
+      $$("[data-type]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var type = b.getAttribute("data-type");
+          if (type === state.type) return;
+          Object.assign(state, PRESETS[type]);
+          state.type = type;
+          // no ima, a previa 3D ja abre mostrando o verso com os bolsos
+          rot = type === "ima" ? { az: Math.PI - 0.55, el: 0.3 } : { az: 0.5, el: 0.28 };
+          scheduleUpdate();
+          setStatus({
+            plana: "Placa plana: 120 mm de largura, pronta para pendurar ou apoiar.",
+            curva: "Curva (luminária): a peça abraça a lâmpada LED por dentro.",
+            ima: "Ímã de geladeira: 80 mm de largura e bolsos atrás para os ímãs de neodímio.",
+            chaveiro: "Chaveiro: 50 mm, aba reforçada com furo de 5 mm e cantos arredondados."
+          }[type]);
+        });
+      });
+      $$("[data-qty]").forEach(function (b) {
+        b.addEventListener("click", function () { state.magnetQty = b.getAttribute("data-qty"); scheduleUpdate(); });
       });
       ["invert", "mirror", "smooth"].forEach(function (id) {
         $("#" + id).addEventListener("change", function (e) { state[id] = e.target.checked; scheduleUpdate(); });
@@ -1016,7 +1202,7 @@
           if (activeTab === "gl") { if (glDirty || !glBuffers) buildGLMesh(); else drawGL(); }
         });
       });
-      $("#reset-view").addEventListener("click", function () { rot = { az: 0.5, el: 0.28 }; drawGL(); });
+      $("#reset-view").addEventListener("click", function () { rot = state.type === "ima" ? { az: Math.PI - 0.55, el: 0.3 } : { az: 0.5, el: 0.28 }; drawGL(); });
 
       // drag to rotate
       (function () {
@@ -1092,8 +1278,8 @@
         setTimeout(function () {
           try {
             var out = generateSTL();
-            var name = "litofania-" + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.totalH) + "mm" +
-              (state.shape === "curved" ? "-curva" : "") + ".stl";
+            var name = "litofania-" + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.domainH) + "mm" +
+              (state.type === "plana" ? "" : "-" + TYPE_NAMES[state.type]) + ".stl";
             var url = URL.createObjectURL(out.blob);
             var a = document.createElement("a");
             a.href = url; a.download = name;
