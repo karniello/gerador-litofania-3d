@@ -1,6 +1,11 @@
 # Gerador de Litofania 3D
 
+**Versão atual: v1.1.0** — veja o [CHANGELOG](CHANGELOG.md).
+
 App web para gerar arquivos STL de litofania para impressão 3D a partir de uma foto.
+
+## Tipos de peça
+Plana, Curva/luminária, Ímã de geladeira, Chaveiro, Quadro (moldura larga), Abajur (cúpula cilíndrica de 180° a 360°) e Enfeite.
 
 ## Como usar
 1. Abra o `index.html` no navegador (ou a página publicada).
@@ -8,6 +13,18 @@ App web para gerar arquivos STL de litofania para impressão 3D a partir de uma 
 3. Ajuste largura, espessuras mínima/máxima, detalhe da malha, brilho/contraste/gama, moldura (com furo opcional para pendurar) e formato plano ou curvo (luminária).
 4. Confira a prévia "contra a luz" e a prévia 3D.
 5. Clique em **Baixar STL** e fatie no Bambu Studio (ou outro fatiador).
+
+## Suportes e bases (v1.1.0)
+No cartão **5 — Tipo de peça**, ao escolher o tipo o app oferece os suportes compatíveis, com download de STL próprio ao lado da peça e prévia 3D da peça montada no suporte. O sulco de encaixe é dimensionado pela espessura da peça mais uma folga ajustável (padrão 0,4 mm).
+
+- **Suporte de mesa** (Plana e Quadro): base com sulco e apoio inclinado de 75°; opção de par de pés para peças grandes.
+- **Suporte de parede** (Plana e Quadro): par de apoios com furo escareado de Ø 4,5 mm para parafuso com bucha.
+- **Base curva com LED** (Curva): sulco em arco no raio da peça, canal interno de 12 mm para fita de LED, rebaixo para soquete e passagem de cabo.
+- **Base redonda com LED** (Abajur): sulco circular, canal de LED em anel, furo central de 8 mm e canaleta de cabo.
+- **Abajur quadrado** (Abajur): base quadrada com 4 canaletas + moldura superior que trava os painéis; gera os painéis (foto nos 4 lados ou frente com foto e difusores lisos) e um STL completo com todas as peças na mesa.
+- **Compartimento USB** (bases): bolso para fita de LED USB com passagem de cabo mais larga.
+
+Suportes imprimem rápido: camada de 0,2 mm e 15–20% de preenchimento. Nas bases com luz, use **só LED fria** (fita de LED ou lâmpada LED) — nunca lâmpada incandescente ou halógena, que esquenta e pode deformar o PLA.
 
 ## Dicas de impressão
 - Filamento branco ou natural (PLA branco funciona muito bem).
