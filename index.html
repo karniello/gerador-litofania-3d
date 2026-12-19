@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  Gerador de Litofania 3D — litofanias e Foto 3D (relevo) a partir de qualquer foto
+  Autor: Ápio Carniello e Silva (Marion)
+  https://github.com/karniello/gerador-litofania-3d
+-->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -252,14 +257,17 @@
       .tip p { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
       .tip p b { color: var(--ink); }
       footer { margin-top: 30px; color: var(--ink-2); font-size: 0.86rem; text-align: center; }
+      footer .autor { font-size: 0.8rem; opacity: 0.85; }
+      .seg-label { grid-column: span 2; font-weight: 700; font-size: 0.82rem; color: var(--accent-strong); padding: 8px 6px 2px; letter-spacing: 0.02em; }
+      .seg-label small { display: block; font-weight: 500; font-size: 0.74rem; color: var(--ink-2); font-family: "IBM Plex Mono", monospace; }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header class="top">
         <div>
-          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.3.0</span></h1>
-          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.4.0</span></h1>
+          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. E na família <b>Foto 3D (relevo)</b>, a foto vira uma escultura em relevo para ver com a luz do ambiente, sem luz atrás: quadro 3D, quadrinho 3D, chaveiro 3D e ímã 3D, em qualquer cor de PLA. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
         </div>
         <div class="steps" aria-hidden="true">
           <span><b>1</b> Envie a foto</span>
@@ -336,7 +344,7 @@
           <div class="stage-head">
             <h2 id="h-stage"><span class="num">2</span> Prévia</h2>
             <div class="tabs" role="group" aria-label="Tipo de prévia">
-              <button type="button" data-tab="backlit" aria-pressed="true">Contra a luz</button>
+              <button type="button" data-tab="backlit" aria-pressed="true" id="tab-backlit">Contra a luz</button>
               <button type="button" data-tab="gl" aria-pressed="false">3D</button>
               <button type="button" data-tab="original" aria-pressed="false">Original</button>
             </div>
@@ -356,7 +364,7 @@
           </div>
           <div class="legend" aria-hidden="true">
             <div class="bar"></div>
-            <div class="lbls"><span>claro na foto → fino, passa luz</span><span>escuro na foto → grosso, bloqueia</span></div>
+            <div class="lbls"><span id="legend-a">claro na foto → fino, passa luz</span><span id="legend-b">escuro na foto → grosso, bloqueia</span></div>
           </div>
           <div class="stats">
             <div><div class="k">Dimensões finais</div><div class="v" id="st-dim">—</div></div>
@@ -387,7 +395,33 @@
               <input type="range" id="width" data-bind="width" min="30" max="250" step="1" value="120" />
               <p class="hint" id="height-hint">Altura da imagem: —</p>
             </div>
-            <div class="row2">
+            <div class="hidden" id="relief-size-ctl">
+              <div class="row2">
+                <div class="ctl">
+                  <div class="ctl-head"><label for="reliefH">Altura do relevo</label>
+                    <span class="val"><input type="number" data-bind="reliefH" min="0.6" max="4" step="0.1" value="2" aria-label="Altura do relevo em milímetros" /> mm</span></div>
+                  <input type="range" id="reliefH" data-bind="reliefH" min="0.6" max="4" step="0.1" value="2" />
+                  <p class="hint">Quanto as partes claras sobem acima da base. 2 mm já mostra bem o efeito; rostos pedem 2,5–3 mm.</p>
+                </div>
+                <div class="ctl">
+                  <div class="ctl-head"><label for="baseT">Espessura da base</label>
+                    <span class="val"><input type="number" data-bind="baseT" min="1.2" max="3" step="0.1" value="2" aria-label="Espessura da base em milímetros" /> mm</span></div>
+                  <input type="range" id="baseT" data-bind="baseT" min="1.2" max="3" step="0.1" value="2" />
+                  <p class="hint">A placa sólida embaixo do relevo. No ímã 3D, a base precisa caber o bolso do ímã + 0,8 mm.</p>
+                </div>
+              </div>
+              <div class="ctl">
+                <div class="ctl-head"><label for="reliefSmooth">Suavização do relevo</label>
+                  <span class="val"><input type="number" data-bind="reliefSmooth" min="0" max="6" step="1" value="2" aria-label="Suavização do relevo" /></span></div>
+                <input type="range" id="reliefSmooth" data-bind="reliefSmooth" min="0" max="6" step="1" value="2" />
+                <p class="hint">Amacia o relevo e some com o grão da foto. 0 = relevo cru, com textura; 2–3 é o ponto doce para retratos.</p>
+              </div>
+              <div class="toggles">
+                <label class="switch"><input type="checkbox" id="reliefInvert" />
+                  <span class="txt">Inverter relevo<small>Escuro sobe e claro desce (efeito “molde” / intaglio)</small></span></label>
+              </div>
+            </div>
+            <div class="row2" id="thick-row">
               <div class="ctl">
                 <div class="ctl-head"><label for="minT">Espessura mínima</label>
                   <span class="val"><input type="number" data-bind="minT" min="0.4" max="4" step="0.1" value="0.8" aria-label="Espessura mínima em milímetros" /> mm</span></div>
@@ -414,7 +448,7 @@
 
           <section class="card" aria-labelledby="h-img">
             <h2 id="h-img"><span class="num">4</span> Ajustes da imagem</h2>
-            <p class="sub">Julgue pela prévia “Contra a luz”.</p>
+            <p class="sub" id="img-sub">Julgue pela prévia “Contra a luz”.</p>
             <div class="ctl">
               <div class="ctl-head"><label for="brightness">Brilho</label>
                 <span class="val"><input type="number" data-bind="brightness" min="-40" max="40" step="1" value="0" aria-label="Brilho" /></span></div>
@@ -469,6 +503,11 @@
                 <button type="button" data-type="globo" aria-pressed="false">Globo luminária<small>esfera grande na base</small></button>
                 <button type="button" data-type="cmyk" aria-pressed="false">Colorida CMYK<small>4 camadas coloridas</small></button>
                 <button type="button" data-type="duplo" aria-pressed="false" class="span2">Porta-retrato duplo<small>duas fotos girando na base</small></button>
+                <div class="seg-label">Foto 3D (relevo)<small>escultura em relevo — sem luz atrás, qualquer cor de PLA</small></div>
+                <button type="button" data-type="quadro3d" aria-pressed="false">Quadro 3D<small>moldura em relevo + cavalete</small></button>
+                <button type="button" data-type="quadrinho3d" aria-pressed="false">Quadrinho 3D<small>pequeno, p/ pendurar ou apoiar</small></button>
+                <button type="button" data-type="chaveiro3d" aria-pressed="false">Chaveiro 3D<small>relevo + aba p/ argola</small></button>
+                <button type="button" data-type="ima3d" aria-pressed="false">Ímã 3D<small>relevo + bolsos p/ neodímio</small></button>
               </div>
             </div>
             <div class="ctl hidden" id="radius-ctl">
@@ -596,6 +635,16 @@
               </div>
               <p class="hint" id="duplo-info">Verso: mesma foto da frente (espelhada para ler certo ao girar).</p>
             </div>
+            <div class="type-panel hidden" id="relief-ctl">
+              <p class="panel-title" id="relief-title">Foto 3D (relevo)</p>
+              <p class="hint">A foto vira uma <b>escultura em relevo</b>: as partes claras sobem e as escuras ficam baixas, sobre uma base sólida. Não precisa de luz atrás — a sombra da luz do ambiente desenha a imagem. Imprime <b>deitado, foto para cima</b>, em qualquer cor de PLA (branco e cinza mostram o relevo melhor; colorido fica lindo também). Altura do relevo, base e suavização ficam no cartão 3.</p>
+              <div class="toggles">
+                <label class="switch hidden" id="relief-foot-row"><input type="checkbox" id="reliefFoot" checked />
+                  <span class="txt">Pé de apoio (cavalete)<small>Peça separada, impressa deitada: o quadro encaixa no sulco e fica em pé na mesa ou estante</small></span></label>
+              </div>
+              <p class="hint" id="relief-info"></p>
+              <p class="hint">O relevo nasce do brilho da foto (não é um escaneamento 3D de verdade): fotos com bom contraste e rostos bem iluminados funcionam melhor. Confira o efeito na prévia “Relevo” e na prévia 3D antes de imprimir.</p>
+            </div>
             <div class="type-panel" id="support-panel">
               <p class="panel-title">Suporte / base (opcional)</p>
               <p class="hint" id="sup-desc">Um suporte impresso separado, já dimensionado para esta peça.</p>
@@ -718,9 +767,10 @@
             <p class="hint" id="p1s-est"></p>
             <div class="sup-downloads">
               <button class="btn" id="p1s-dl-lito" type="button">Preset litofania (.json)</button>
+              <button class="btn" id="p1s-dl-relevo" type="button">Preset Foto 3D relevo (.json)</button>
               <button class="btn" id="p1s-dl-sup" type="button">Preset suportes (.json)</button>
               <button class="btn" id="p1s-dl-fil" type="button">Filamento PLA branco (.json)</button>
-              <button class="btn" id="p1s-dl-zip" type="button">Os 3 presets (.zip)</button>
+              <button class="btn" id="p1s-dl-zip" type="button">Os 4 presets (.zip)</button>
             </div>
             <p class="hint">Importe no Bambu Studio em <b>Arquivo → Importar → Importar presets</b> (ou arraste os arquivos para a janela). Se a sua versão recusar algum arquivo, copie os valores da tabela acima — são os mesmos.</p>
             <div class="sup-downloads">
@@ -853,11 +903,12 @@
         </div>
       </section>
 
-      <footer>Gerador de Litofania 3D <b>v1.3.0</b> — feito para imprimir em casa: foto → STL → luz atrás. Boa impressão!</footer>
+      <footer>Gerador de Litofania 3D <b>v1.4.0</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
     </div>
 
     <script>
       "use strict";
+      /* Gerador de Litofania 3D — Autor: Ápio Carniello e Silva (Marion) */
       var $ = function (s, r) { return (r || document).querySelector(s); };
       var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
       function fmt(n, d) { return n.toFixed(d == null ? 1 : d).replace(".", ","); }
@@ -865,7 +916,7 @@
       function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
       var STEPS = { baixa: 1.0, media: 0.6, alta: 0.4 };
-      var APP_VERSION = "1.3.0";
+      var APP_VERSION = "1.4.0";
       var DEFAULTS = {
         width: 120, minT: 0.8, maxT: 3.2, detail: "media",
         brightness: 0, contrast: 1, gamma: 1,
@@ -887,7 +938,9 @@
         bgSmooth: 0, bgThresh: 100,
         cropMargin: 45, cropL: 0, cropR: 0, cropT: 0, cropB: 0,
         calibMin: 0.8, calibMax: 3.2,
-        supDimmer: false, supBateria: false, supMotor: false
+        supDimmer: false, supBateria: false, supMotor: false,
+        // Foto 3D (relevo) v1.4.0
+        reliefH: 2.0, baseT: 2.0, reliefSmooth: 2, reliefInvert: false
       };
       // valores padrao de cada tipo de peca (aplicados ao trocar no seletor)
       var PRESETS = {
@@ -901,9 +954,13 @@
         bola:     { minT: 0.8, maxT: 3.0, detail: "media", hole: false, ballDia: 80, sphOpen: 135 },
         globo:    { minT: 0.8, maxT: 3.0, detail: "media", hole: false, globeDia: 120, sphOpen: 135 },
         cmyk:     { width: 110, minT: 0.8, maxT: 3.2, border: 8, detail: "media", hole: false },
-        duplo:    { width: 100, minT: 0.8, maxT: 3.2, border: 8, detail: "media", hole: false }
+        duplo:    { width: 100, minT: 0.8, maxT: 3.2, border: 8, detail: "media", hole: false },
+        quadro3d:    { width: 150, border: 12, detail: "media", hole: false, reliefH: 2.2, baseT: 2.0, reliefSmooth: 2, reliefInvert: false, frameFoot: true },
+        quadrinho3d: { width: 80, border: 10, detail: "media", hole: false, reliefH: 2.0, baseT: 1.8, reliefSmooth: 2, reliefInvert: false },
+        chaveiro3d:  { width: 50, border: 4, detail: "alta", hole: false, reliefH: 1.6, baseT: 1.6, reliefSmooth: 2, reliefInvert: false, cornerR: 6 },
+        ima3d:       { width: 80, border: 5, detail: "media", hole: false, reliefH: 1.8, baseT: 2.2, reliefSmooth: 2, reliefInvert: false, magnetDia: 10, magnetDepth: 2, magnetQty: "auto" }
       };
-      var TYPE_NAMES = { plana: "plana", curva: "curva", ima: "ima-de-geladeira", chaveiro: "chaveiro", quadro: "quadro", abajur: "abajur", enfeite: "enfeite", bola: "bola-de-natal", globo: "globo", cmyk: "cmyk", duplo: "porta-retrato-duplo" };
+      var TYPE_NAMES = { plana: "plana", curva: "curva", ima: "ima-de-geladeira", chaveiro: "chaveiro", quadro: "quadro", abajur: "abajur", enfeite: "enfeite", bola: "bola-de-natal", globo: "globo", cmyk: "cmyk", duplo: "porta-retrato-duplo", quadro3d: "quadro-3d", quadrinho3d: "quadrinho-3d", chaveiro3d: "chaveiro-3d", ima3d: "ima-3d" };
       var TAB_R = 7, TAB_LIFT = 3.5, HOLE_R = 2.5; // aba do chaveiro: raio externo, centro acima do topo, furo de 5 mm
       var FRAME_RAISE = 2.4; // moldura do quadro: quanto ela sobe acima da espessura maxima
       var RING_H = 6, RING_RAISE = 1.1; // aneis de reforco do abajur
@@ -913,6 +970,14 @@
       var origSource = null; // foto sem recorte (para restaurar)
       var source2 = null; // segunda foto (verso do porta-retrato duplo)
       function isSphereType() { return state.type === "bola" || state.type === "globo"; }
+      // Foto 3D (relevo): altura a partir do brilho, base solida, imprime deitado
+      function isReliefType() {
+        return state.type === "quadro3d" || state.type === "quadrinho3d" ||
+               state.type === "chaveiro3d" || state.type === "ima3d";
+      }
+      function isReliefFrame() { return state.type === "quadro3d" || state.type === "quadrinho3d"; }
+      var RELIEF_FRAME_RAISE = 0.4; // moldura do relevo: um fio acima do relevo maximo
+      function reliefFrameTop() { return state.baseT + state.reliefH + RELIEF_FRAME_RAISE; }
       function isWrapType() { return (state.type === "abajur" && state.shadeAngle >= 359) || isSphereType(); }
       function sphParams() {
         return {
@@ -1022,6 +1087,55 @@
           lum = flattenBackground(lum, cols, rows, state.bgSmooth / 100, state.bgThresh / 100);
         return { data: lum, cols: cols, rows: rows };
       }
+      // luminancia p/ o relevo: mesma base da litofania + borroes extras de suavizacao
+      function getReliefLum(cols, src) {
+        var lum = getLum(cols, src);
+        var passes = Math.round(clamp(state.reliefSmooth, 0, 6));
+        for (var p = 0; p < passes; p++) lum.data = blur3(lum.data, lum.cols, lum.rows);
+        return lum;
+      }
+      // brilho 0..1 (ja ajustado) em coords da foto; fora da foto, gruda na borda
+      function reliefSample(lum, u, vTop) {
+        u = clamp(u, 0, 1); vTop = clamp(vTop, 0, 1);
+        var fx = u * (lum.cols - 1), fy = vTop * (lum.rows - 1);
+        var x0 = Math.floor(fx), y0 = Math.floor(fy);
+        var x1 = Math.min(lum.cols - 1, x0 + 1), y1 = Math.min(lum.rows - 1, y0 + 1);
+        var tx = fx - x0, ty = fy - y0, d = lum.data, c = lum.cols;
+        var v = d[y0 * c + x0] * (1 - tx) * (1 - ty) + d[y0 * c + x1] * tx * (1 - ty) +
+                d[y1 * c + x0] * (1 - tx) * ty + d[y1 * c + x1] * tx * ty;
+        return state.reliefInvert ? 1 - v : v;
+      }
+      // altura da frente do relevo: base + relevo (claro sobe), moldura/borda/aba
+      function reliefFront(lum, xmm, ymm, d) {
+        var uv = uvFor(xmm, ymm, d);
+        var h = state.baseT + state.reliefH * reliefSample(lum, uv[0], uv[1]);
+        if (state.type === "chaveiro3d") {
+          var tdx = xmm - d.totalW / 2, tdy = ymm - (d.totalH + TAB_LIFT);
+          if (tdx * tdx + tdy * tdy <= TAB_R * TAB_R) h = state.baseT + state.reliefH; // aba cheia
+        }
+        var inImg = xmm >= d.imgX0 && xmm <= d.imgX0 + d.imgW && ymm >= d.imgY0 && ymm <= d.imgY0 + d.imgH;
+        if (!inImg) {
+          var dOut = Math.max(0, Math.min(xmm, d.totalW - xmm, ymm, d.totalH - ymm));
+          if (isReliefFrame()) {
+            // moldura elevada: chanfro externo, sulco decorativo, descida suave p/ o relevo
+            var outer = smoothstep(0, 1.7, dOut);
+            var g = (dOut - state.border * 0.40) / 0.75;
+            var groove = 0.4 * Math.exp(-g * g);
+            var frameH = reliefFrameTop() - groove * outer;
+            frameH = (state.baseT + state.reliefH * 0.3) + (frameH - (state.baseT + state.reliefH * 0.3)) * outer;
+            var inner = smoothstep(state.border, state.border - 2.8, dOut);
+            h = frameH * inner + h * (1 - inner);
+          } else {
+            // borda (chaveiro/ima): aro cheio com chanfro externo
+            var rimH = state.baseT + state.reliefH;
+            h = rimH * smoothstep(0, 1.2, dOut) + h * (1 - smoothstep(0, 1.2, dOut));
+            h = Math.max(h, state.baseT + state.reliefH * 0.55 * smoothstep(state.border, state.border - 2, dOut));
+          }
+        }
+        if (state.type === "quadro3d" || state.type === "quadrinho3d" || state.type === "ima3d")
+          h = textAdjust(h, xmm, ymm, d);
+        return h;
+      }
       function getRGB(cols, src) {
         var rd = readPixels(cols, src), px = rd.px, rows = rd.rows;
         var r = new Float32Array(cols * rows), g = new Float32Array(cols * rows), b = new Float32Array(cols * rows);
@@ -1122,7 +1236,7 @@
           height: height, totalW: totalW, totalH: totalH,
           // dominio da malha: o chaveiro ganha a aba acima do topo da placa
           domainW: totalW,
-          domainH: totalH + (state.type === "chaveiro" ? TAB_LIFT + TAB_R : 0),
+          domainH: totalH + ((state.type === "chaveiro" || state.type === "chaveiro3d") ? TAB_LIFT + TAB_R : 0),
           imgX0: state.border, imgY0: state.border, imgW: state.width, imgH: height,
           // pes de apoio do quadro (cavalete atras)
           footH: clamp(totalH * 0.42, 36, 72), footDepth: clamp(totalH * 0.30, 28, 50)
@@ -1213,7 +1327,7 @@
       }
       // centro do furo de 5 mm, ou null se a peca nao tem furo
       function holeCenter(d) {
-        if (state.type === "chaveiro") return [d.totalW / 2, d.totalH + TAB_LIFT];
+        if (state.type === "chaveiro" || state.type === "chaveiro3d") return [d.totalW / 2, d.totalH + TAB_LIFT];
         if (state.type === "enfeite") return [d.totalW / 2, d.shapeH + d.lugLift];
         if (state.hole && state.type !== "abajur") return [d.totalW / 2, d.totalH - state.border / 2];
         return null;
@@ -1246,6 +1360,7 @@
         return t + 0.7 * cov;
       }
       function frontThickness(lum, xmm, ymm, d) {
+        if (isReliefType()) return reliefFront(lum, xmm, ymm, d);
         var uv = uvFor(xmm, ymm, d);
         var t = thicknessAt(lum, uv[0], uv[1]);
         if (isSphereType()) {
@@ -1295,14 +1410,18 @@
       // deslocamento do verso: bolsos do ima escavados (+) e pes do quadro p/ tras (-)
       function backOffset(xmm, ymm, d, pockets) {
         var b = 0;
-        if (state.type === "ima") {
+        if (state.type === "ima" || state.type === "ima3d") {
           pockets = pockets || magnetPockets(d);
           var pocketR = (state.magnetDia + 0.4) / 2; // folga de 0,4 mm p/ cola
+          // no relevo, o bolso nao pode furar a base: profundidade limitada
+          var depth = state.type === "ima3d"
+            ? Math.min(state.magnetDepth, Math.max(0.8, state.baseT + state.reliefH * 0.4 - 0.8))
+            : state.magnetDepth;
           for (var k = 0; k < pockets.length; k++) {
             var pdx = xmm - pockets[k][0], pdy = ymm - pockets[k][1];
             var pr = Math.sqrt(pdx * pdx + pdy * pdy);
-            if (pr <= pocketR) b = Math.max(b, state.magnetDepth);
-            else if (pr < pocketR + 0.8) b = Math.max(b, state.magnetDepth * (1 - (pr - pocketR) / 0.8));
+            if (pr <= pocketR) b = Math.max(b, depth);
+            else if (pr < pocketR + 0.8) b = Math.max(b, depth * (1 - (pr - pocketR) / 0.8));
           }
         } else if (state.type === "quadro" && state.frameFoot && ymm < d.footH) {
           // dois pes triangulares atras, dentro da faixa lateral da moldura
@@ -1390,8 +1509,62 @@
         ctx.imageSmoothingEnabled = true;
         ctx.drawImage(tmp, bx, by, cw - 2 * bx, ch - 2 * by);
       }
+      // previa do relevo: sombreamento pela luz do ambiente (hillshade da altura)
+      function renderReliefShade(cv, d) {
+        var cw = 480, ch = Math.round(cw * d.domainH / d.domainW);
+        if (ch > 620) { ch = 620; cw = Math.round(ch * d.domainW / d.domainH); }
+        cv.width = cw; cv.height = ch;
+        cv.style.aspectRatio = cw + " / " + ch;
+        cv.style.boxShadow = state.type === "chaveiro3d" ? "none" : "";
+        var lum = getReliefLum(Math.max(60, Math.round(440 * d.imgW / d.domainW)));
+        var H = new Float32Array(cw * ch);
+        var hole = holeCenter(d);
+        for (var py = 0; py < ch; py++) {
+          var ymm = (1 - (py + 0.5) / ch) * d.domainH;
+          for (var pxI = 0; pxI < cw; pxI++) {
+            var xmm = (pxI + 0.5) / cw * d.domainW;
+            H[py * cw + pxI] = reliefFront(lum, xmm, ymm, d);
+          }
+        }
+        var ctx = cv.getContext("2d");
+        var img = ctx.createImageData(cw, ch), data = img.data;
+        var mmPerPx = d.domainW / cw;
+        var Lx = -0.55, Ly = 0.65, Lz = 0.8;
+        var Ll = Math.sqrt(Lx * Lx + Ly * Ly + Lz * Lz); Lx /= Ll; Ly /= Ll; Lz /= Ll;
+        var light = state.light / 100;
+        var exag = 1.7; // exagero leve p/ o relevo ler bem na tela
+        for (var y2 = 0; y2 < ch; y2++) {
+          var ymm2 = (1 - (y2 + 0.5) / ch) * d.domainH;
+          for (var x2 = 0; x2 < cw; x2++) {
+            var idx = (y2 * cw + x2) * 4;
+            var xmm2 = (x2 + 0.5) / cw * d.domainW;
+            if (state.type === "chaveiro3d" && !insideKeychain(xmm2, ymm2, d)) { data[idx + 3] = 0; continue; }
+            if (hole) {
+              var hdx = xmm2 - hole[0], hdy = ymm2 - hole[1];
+              if (hdx * hdx + hdy * hdy < HOLE_R * HOLE_R) { // furo: sombra funda
+                data[idx] = 24; data[idx + 1] = 17; data[idx + 2] = 10; data[idx + 3] = 255;
+                continue;
+              }
+            }
+            var iL = H[y2 * cw + Math.max(0, x2 - 1)], iR = H[y2 * cw + Math.min(cw - 1, x2 + 1)];
+            var iD = H[Math.min(ch - 1, y2 + 1) * cw + x2], iU = H[Math.max(0, y2 - 1) * cw + x2];
+            var dhdx = (iR - iL) / (2 * mmPerPx) * exag;
+            var dhdy = (iU - iD) / (2 * mmPerPx) * exag; // y do dominio sobe; canvas desce
+            var nl = Math.sqrt(dhdx * dhdx + dhdy * dhdy + 1);
+            var diff = Math.max(0, (-dhdx * Lx - dhdy * Ly + Lz) / nl);
+            var ao = 0.80 + 0.20 * clamp((H[y2 * cw + x2] - state.baseT) / Math.max(0.1, state.reliefH), 0, 1);
+            var shade = (0.30 + 0.85 * diff) * ao * light;
+            data[idx]     = clamp(238 * shade, 0, 255);
+            data[idx + 1] = clamp(224 * shade, 0, 255);
+            data[idx + 2] = clamp(200 * shade, 0, 255);
+            data[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
       function renderBacklit() {
         var d = dims();
+        if (isReliefType()) { renderReliefShade($("#backlit"), d); return; }
         if (isSphereType()) { renderBacklitSphere($("#backlit"), d); return; }
         if (state.type === "cmyk") { renderBacklitCmyk($("#backlit"), d); return; }
         var isShade = state.type === "abajur";
@@ -1476,7 +1649,7 @@
       }
       function cellIncluded(g, i, j) {
         var cx = (i + 0.5) * g.stepX, cy = (j + 0.5) * g.stepY;
-        if (state.type === "chaveiro" && !insideKeychain(cx, cy, g.d)) return false;
+        if ((state.type === "chaveiro" || state.type === "chaveiro3d") && !insideKeychain(cx, cy, g.d)) return false;
         if (state.type === "enfeite" && !insideOrnament(cx, cy, g.d)) return false;
         var hole = holeCenter(g.d);
         if (!hole) return true;
@@ -1512,6 +1685,9 @@
           widthLbl = fmt(d.totalW, 0);
         } else if (state.type === "enfeite") {
           depth = state.maxT + RIM_RAISE;
+          widthLbl = fmt(d.totalW, 0);
+        } else if (isReliefType()) {
+          depth = pieceThick();
           widthLbl = fmt(d.totalW, 0);
         } else { depth = state.maxT; widthLbl = fmt(d.totalW, 0); }
         $("#st-dim").textContent = state.type === "abajur"
@@ -1552,6 +1728,17 @@
         } else if (state.type === "duplo") {
           $("#height-hint").textContent = "Painéis de " + fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) +
             " mm; conjunto com moldura e base: " + fmt(d.totalW + 16, 0) + " × " + fmt(d.totalH + 24, 0) + " mm.";
+        } else if (isReliefType()) {
+          $("#height-hint").textContent = "Imagem de " + fmt(state.width, 0) + " × " + fmt(d.height, 0) +
+            " mm; peça total de " + fmt(d.totalW, 0) + " × " + fmt(d.domainH, 0) + " × " + fmt(pieceThick(), 1) +
+            " mm (base de " + fmt(state.baseT, 1) + " + relevo de até " + fmt(state.reliefH, 1) + " mm). Imprime deitada, foto para cima.";
+          $("#relief-info").textContent = {
+            quadro3d: "Quadro 3D de " + fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) + " mm com moldura em relevo" +
+              (state.frameFoot ? " e pé cavalete separado (baixe nos botões abaixo da prévia): o quadro encaixa no sulco e fica em pé." : ". Sem o cavalete, use o furo para pendurar ou um suporte do cartão 5."),
+            quadrinho3d: "Quadrinho 3D de " + fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) + " mm: pendure pelo furo, apoie numa prateleira ou use o suporte de mesa do cartão 5.",
+            chaveiro3d: "Chaveiro 3D de " + fmt(d.totalW, 0) + " × " + fmt(d.domainH, 0) + " mm com aba reforçada e furo de 5 mm para a argola. Imprime deitado em poucos minutos — ótimo primeiro teste do relevo.",
+            ima3d: "Ímã 3D de " + fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) + " mm com bolsos atrás para os ímãs de neodímio. Cole os ímãs depois de imprimir, testando a polaridade antes."
+          }[state.type];
         } else if (state.type === "quadro") {
           $("#height-hint").textContent = "Imagem de " + fmt(state.width, 0) + " × " + fmt(d.height, 0) +
             " mm; quadrinho total de " + fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) + " mm com a moldura.";
@@ -3146,6 +3333,8 @@
       function pieceThick() {
         if (state.type === "quadro") return state.maxT + FRAME_RAISE + 0.35;
         if (state.type === "abajur") return state.maxT + (state.shadeRings ? RING_RAISE : 0);
+        if (isReliefFrame()) return reliefFrameTop() + ((state.textOn && state.textMode === "relevo") ? 0.7 : 0);
+        if (isReliefType()) return state.baseT + state.reliefH;
         return state.maxT;
       }
       var SUPPORTS = {
@@ -3182,7 +3371,20 @@
           { id: "giratoria", name: "Base giratória", desc: "Discos com rolamento 608 e sulco" }
         ],
         cmyk: [{ id: "nenhum", name: "Sem suporte", desc: "A base de empilhamento já vem nas peças" }],
-        duplo: [{ id: "nenhum", name: "Sem suporte", desc: "A base giratória já vem nas peças" }]
+        duplo: [{ id: "nenhum", name: "Sem suporte", desc: "A base giratória já vem nas peças" }],
+        quadro3d: [
+          { id: "nenhum", name: "Sem suporte", desc: "Só o quadro 3D (o cavalete vem nas peças)" },
+          { id: "mesa", name: "Suporte de mesa", desc: "Base com sulco e apoio inclinado" },
+          { id: "parede", name: "Suporte de parede", desc: "Par de apoios com furo p/ parafuso" },
+          { id: "giratoria", name: "Base giratória", desc: "Discos com rolamento 608 + suporte de mesa" }
+        ],
+        quadrinho3d: [
+          { id: "nenhum", name: "Sem suporte", desc: "Só o quadrinho 3D" },
+          { id: "mesa", name: "Suporte de mesa", desc: "Base com sulco e apoio inclinado" },
+          { id: "parede", name: "Suporte de parede", desc: "Par de apoios com furo p/ parafuso" }
+        ],
+        chaveiro3d: [{ id: "nenhum", name: "Sem suporte", desc: "Vai na argola das chaves" }],
+        ima3d: [{ id: "nenhum", name: "Sem suporte", desc: "O ímã gruda direto na geladeira" }]
       };
       function supportAvailable() {
         var list = SUPPORTS[state.type] || SUPPORTS.plana;
@@ -3437,7 +3639,7 @@
       /* ---- pecas baixaveis do suporte escolhido ---- */
       function giratoriaRout() {
         var d = dims();
-        if (state.type === "plana" || state.type === "quadro") return Math.max(58, (d.totalW + 10) / 2 + 9);
+        if (state.type === "plana" || state.type === "quadro" || state.type === "quadro3d") return Math.max(58, (d.totalW + 10) / 2 + 9);
         return baseCircularParams().Rout + 4;
       }
       function supportParts(step) {
@@ -3463,7 +3665,7 @@
           else
             parts.push({ key: "baseRedonda", label: "Baixar base redonda" + suf, file: "base-redonda-d" + Math.round(state.type === "globo" ? state.globeDia : state.shadeDia) + "mm.stl", soup: bs, factor: 0.55 });
         } else if (state.support === "giratoria") {
-          var isFlat = state.type === "plana" || state.type === "quadro";
+          var isFlat = state.type === "plana" || state.type === "quadro" || state.type === "quadro3d";
           var Pg = isFlat ? null : baseCircularParams();
           var rot = rotatingBaseSoups({
             R: giratoriaRout(),
@@ -3536,7 +3738,7 @@
           return { soup: bs, pieceFn: function (x, y, z) { return [x, y + dy, z + SUP_GROOVE_FLOOR + off]; } };
         }
         if (state.support === "giratoria") {
-          var isFlat = state.type === "plana" || state.type === "quadro";
+          var isFlat = state.type === "plana" || state.type === "quadro" || state.type === "quadro3d";
           var Pg = isFlat ? null : baseCircularParams();
           var rot = rotatingBaseSoups({
             R: giratoriaRout(), Rgroove: isFlat ? giratoriaRout() - 14 : Pg.Rg,
@@ -3572,6 +3774,8 @@
           state.shadeRings, state.ballDia, state.globeDia, state.sphOpen,
           state.textOn, state.textStr, state.textMode, state.textPos, state.textSize,
           state.bgSmooth, state.bgThresh,
+          state.reliefH, state.baseT, state.reliefSmooth, state.reliefInvert, state.frameFoot,
+          state.magnetDia, state.magnetDepth, state.magnetQty, state.cornerR, state.hole,
           state.detail, state.brightness, state.contrast, state.gamma, state.invert,
           state.mirror, state.smooth, source ? source.w + "x" + source.h : "",
           source2 ? source2.w + "x" + source2.h : ""]);
@@ -3603,10 +3807,10 @@
         var imgCols = (state.type === "abajur" || isSphereType())
           ? Math.max(8, Math.round(g.cols / g.d.repeats))
           : Math.max(8, Math.round(g.cols * g.d.imgW / g.d.domainW));
-        var lum = getLum(imgCols);
+        var lum = isReliefType() ? getReliefLum(imgCols) : getLum(imgCols);
         var front = new Float32Array(g.cols * g.rows);
         var back = new Float32Array(g.cols * g.rows);
-        var pockets = state.type === "ima" ? magnetPockets(g.d) : null;
+        var pockets = (state.type === "ima" || state.type === "ima3d") ? magnetPockets(g.d) : null;
         for (var j = 0; j < g.rows; j++) {
           var ymm = j * g.stepY;
           for (var i = 0; i < g.cols; i++) {
@@ -3698,6 +3902,13 @@
           if (bb.min[2] < 0) soup = soupTranslate(soup, 0, 0, -bb.min[2]);
           return { soup: soup, tris: soup.pos.length / 9, g: g };
         }
+        if (isReliefType()) {
+          // relevo imprime deitado, foto para cima: gira a placa (frente +Y vira +Z)
+          var flat = soupRotX(soup, Math.PI / 2);
+          var fb = soupBBox(flat);
+          flat = soupTranslate(flat, 0, -(fb.min[1] + fb.max[1]) / 2, -fb.min[2]);
+          return { soup: flat, tris: counted.tris, g: g };
+        }
         return { soup: soup, tris: counted.tris, g: g };
       }
       function extraParts(step) {
@@ -3714,12 +3925,15 @@
           parts.push({ key: "dupfrente", label: "Baixar painel da frente", file: "painel-frente-duplo.stl", soup: duploPanelSoup("frente", step), factor: 1 });
           parts.push({ key: "dupverso", label: "Baixar painel do verso", file: "painel-verso-duplo.stl", soup: duploPanelSoup("verso", step), factor: 1 });
           parts.push({ key: "dupbase", label: "Baixar base giratória do duplo", file: "base-duplo-giratorio.stl", soup: buildDuploBaseSoup({ W: d2.totalW, step: step }), factor: 0.55 });
+        } else if (state.type === "quadro3d" && state.frameFoot) {
+          var d3 = dims();
+          parts.push({ key: "q3dpe", label: "Baixar pé de apoio (cavalete)", file: "pe-cavalete-quadro-3d-" + Math.round(d3.totalW) + "mm.stl", soup: buildMesa(step).soup, factor: 0.55 });
         }
         return parts;
       }
       function generateSTL() {
         var out = buildPieceSoup();
-        var header = "Litofania " + TYPE_NAMES[state.type] + " " + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.domainH) + "mm - gerador de litofania 3D v" + APP_VERSION;
+        var header = (isReliefType() ? "Foto 3D relevo " : "Litofania ") + TYPE_NAMES[state.type] + " " + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.domainH) + "mm - gerador de litofania 3D v" + APP_VERSION;
         return { blob: soupToSTLBlob(out.soup, header), tris: out.tris, g: out.g };
       }
 
@@ -3864,7 +4078,7 @@
               var p = vertexPos(g, tArr, bArr, i, j, layer === 0);
               if (sup && sup.pieceFn) p = sup.pieceFn(p[0], p[1], p[2]);
               mpos.push(p[0], p[1], p[2]);
-              glowArr.push(layer === 0 && range > 0 ? clamp(1 - (tArr[j * cols + i] - state.minT) / range, -0.35, 1) : 0);
+              glowArr.push(!isReliefType() && layer === 0 && range > 0 ? clamp(1 - (tArr[j * cols + i] - state.minT) / range, -0.35, 1) : 0);
             }
           }
         }
@@ -4041,11 +4255,31 @@
           state.width = clamp(state.width, 50, 200);
           state.hole = false;
         }
+        if (isReliefType()) {
+          state.reliefH = clamp(state.reliefH, 0.6, 4);
+          state.baseT = clamp(state.baseT, 1.2, 3);
+          state.reliefSmooth = clamp(Math.round(state.reliefSmooth), 0, 6);
+        }
+        if (state.type === "quadro3d") {
+          state.border = clamp(state.border, 7, 24);
+          state.width = clamp(state.width, 60, 220);
+        }
+        if (state.type === "quadrinho3d") {
+          state.border = clamp(state.border, 6, 18);
+          state.width = clamp(state.width, 40, 130);
+        }
+        if (state.type === "chaveiro3d") {
+          state.width = clamp(state.width, 30, 90);
+          state.hole = false; // furo e o da aba
+        }
+        if (state.type === "ima3d") {
+          state.width = clamp(state.width, 40, 160);
+        }
         state.bgSmooth = clamp(state.bgSmooth, 0, 100);
         state.bgThresh = clamp(state.bgThresh, 50, 100);
         state.cropMargin = clamp(state.cropMargin, 0, 150);
         state.textSize = clamp(state.textSize, 3, 10);
-        if (state.textOn && (state.type === "plana" || state.type === "quadro" || state.type === "ima" || state.type === "duplo")) {
+        if (state.textOn && (state.type === "plana" || state.type === "quadro" || state.type === "ima" || state.type === "duplo" || state.type === "quadro3d" || state.type === "quadrinho3d" || state.type === "ima3d")) {
           var needB = Math.ceil(state.textSize + 2);
           if (state.border < needB) state.border = Math.min(24, needB);
         }
@@ -4119,18 +4353,23 @@
           bola: "A bola pendura pela argola: fio ou fita no topo e uma velinha LED dentro, pela abertura de baixo.",
           globo: "O globo pode apoiar no próprio aro ou ganhar uma base com LED — inclusive giratória.",
           cmyk: "As camadas empilham na base com pinos que já vem nas peças, abaixo da prévia.",
-          duplo: "A moldura gira no pivô da base que já vem nas peças, abaixo da prévia."
+          duplo: "A moldura gira no pivô da base que já vem nas peças, abaixo da prévia.",
+          quadro3d: "O quadro 3D pode ficar no pé cavalete (nas peças, abaixo da prévia), numa base de mesa ou em apoios de parede.",
+          quadrinho3d: "O quadrinho 3D pode ir na mesa (base com sulco) ou na parede (par de apoios com parafuso).",
+          chaveiro3d: "Este tipo não precisa de suporte: vai direto na argola das chaves.",
+          ima3d: "Este tipo não precisa de suporte: os ímãs seguram a peça na geladeira."
         }[state.type];
         $("#sup-note").textContent = {
           nenhum: "",
           mesa: "A peça encaixa no sulco e encosta no apoio inclinado de 75°. Imprima o suporte em camada 0,2 mm e 15–20% de preenchimento." +
-            (state.type === "quadro" && state.frameFoot ? " Atenção: desligue o “Pé de apoio atrás” do quadro para usar esta base." : ""),
+            (state.type === "quadro" && state.frameFoot ? " Atenção: desligue o “Pé de apoio atrás” do quadro para usar esta base." : "") +
+            (state.type === "quadro3d" && state.frameFoot ? " O pé cavalete do Quadro 3D é este mesmo suporte — não precisa imprimir os dois." : ""),
           parede: "Dois apoios com furo escareado de Ø 4,5 mm para parafuso com bucha. Encaixe a peça nos sulcos depois de fixar os apoios na parede, nivelados.",
           baseCurva: "A peça curva encaixa no sulco em arco. Cole a fita de LED no canal interno e passe o cabo pela canaleta lateral. Use só LED fria.",
           baseRedonda: "A cúpula encaixa no sulco circular. Cole a fita de LED no canal interno; o cabo sai pela canaleta de trás ou pelo furo central de 8 mm. Use só LED fria.",
           quadrado: "Monte assim: painéis nos sulcos da base (relevo para fora), topo por cima travando tudo. Fita de LED no canal interno quadrado; cabo pela canaleta traseira, por baixo do painel de trás. Painel lateral: imprima 2×.",
           giratoria: "Monte assim: rolamento 608 (22 × 8 × 7 mm) prensado no bolso do disco inferior; o boss do disco superior cola/prensa na face do anel interno. A peça encaixa no sulco do disco superior e gira com a mão." +
-            ((state.type === "plana" || state.type === "quadro") ? " Cole o suporte de mesa sobre o disco superior com supercola." : "")
+            ((state.type === "plana" || state.type === "quadro" || state.type === "quadro3d") ? " Cole o suporte de mesa sobre o disco superior com supercola." : "")
         }[sup] || "";
         if (state.supDimmer && sup !== "nenhum")
           $("#sup-note").textContent += " Dimmer USB-C: cole o módulo touch/dimmer sob o rebaixo redondo e a fita/módulo LED no canal; o cabo USB-C sai pelo entalhe.";
@@ -4173,7 +4412,8 @@
       var extraCache = { sig: "", parts: null };
       function updateExtraPanel() {
         var info = $("#extra-info"), dl = $("#extra-downloads");
-        if (!source || (state.type !== "cmyk" && state.type !== "duplo")) {
+        var hasExtra = state.type === "cmyk" || state.type === "duplo" || (state.type === "quadro3d" && state.frameFoot);
+        if (!source || !hasExtra) {
           info.textContent = ""; dl.innerHTML = ""; extraCache = { sig: "", parts: null };
           return;
         }
@@ -4194,6 +4434,8 @@
         parts.forEach(function (pt) { grams += soupGrams(pt.soup, pt.factor); });
         info.textContent = state.type === "cmyk"
           ? "Camadas Ciano/Magenta/Amarelo + base de empilhamento ≈ " + fmt(grams, 0) + " g (a camada Branco/K é o botão “Baixar STL” acima). Empilhe: luz → Branco → Amarelo → Magenta → Ciano."
+          : state.type === "quadro3d"
+          ? "Pé cavalete ≈ " + fmt(grams, 0) + " g (o quadro é o botão “Baixar STL” acima). Imprima o pé deitado em camada 0,2 mm e encaixe o quadro no sulco, encostado no apoio inclinado."
           : "Painéis da frente e do verso + base giratória ≈ " + fmt(grams, 0) + " g (a moldura é o botão “Baixar STL” acima; imprima a moldura de cabeça para baixo, pino para cima).";
       }
       function downloadBlob(blob, name) {
@@ -4213,9 +4455,25 @@
         $$("[data-qty]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-qty") === state.magnetQty)); });
         $$("[data-ornament]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ornament") === state.ornamentShape)); });
         $("#radius-ctl").classList.toggle("hidden", state.type !== "curva");
-        $("#magnet-ctl").classList.toggle("hidden", state.type !== "ima");
-        $("#keychain-ctl").classList.toggle("hidden", state.type !== "chaveiro");
+        $("#magnet-ctl").classList.toggle("hidden", state.type !== "ima" && state.type !== "ima3d");
+        $("#keychain-ctl").classList.toggle("hidden", state.type !== "chaveiro" && state.type !== "chaveiro3d");
         $("#quadro-ctl").classList.toggle("hidden", state.type !== "quadro");
+        $("#relief-ctl").classList.toggle("hidden", !isReliefType());
+        $("#relief-size-ctl").classList.toggle("hidden", !isReliefType());
+        $("#thick-row").classList.toggle("hidden", isReliefType());
+        $("#relief-foot-row").classList.toggle("hidden", state.type !== "quadro3d");
+        $("#relief-title").textContent = {
+          quadro3d: "Quadro 3D (relevo)", quadrinho3d: "Quadrinho 3D (relevo)",
+          chaveiro3d: "Chaveiro 3D (relevo)", ima3d: "Ímã 3D (relevo)"
+        }[state.type] || "Foto 3D (relevo)";
+        $("#reliefInvert").checked = state.reliefInvert;
+        $("#reliefFoot").checked = state.frameFoot;
+        $("#tab-backlit").textContent = isReliefType() ? "Relevo" : "Contra a luz";
+        $("#img-sub").textContent = isReliefType()
+          ? "Julgue pela prévia “Relevo” e pela prévia 3D: contraste alto = relevo mais marcado."
+          : "Julgue pela prévia “Contra a luz”.";
+        $("#legend-a").textContent = isReliefType() ? "claro na foto → relevo alto" : "claro na foto → fino, passa luz";
+        $("#legend-b").textContent = isReliefType() ? "escuro na foto → relevo baixo" : "escuro na foto → grosso, bloqueia";
         $("#shade-ctl").classList.toggle("hidden", state.type !== "abajur");
         $("#ornament-ctl").classList.toggle("hidden", state.type !== "enfeite");
         $("#sphere-ctl").classList.toggle("hidden", !isSphereType());
@@ -4224,7 +4482,7 @@
         $("#globedia-ctl").classList.toggle("hidden", state.type !== "globo");
         $("#cmyk-ctl").classList.toggle("hidden", state.type !== "cmyk");
         $("#duplo-ctl").classList.toggle("hidden", state.type !== "duplo");
-        var textType = state.type === "plana" || state.type === "quadro" || state.type === "ima" || state.type === "duplo";
+        var textType = state.type === "plana" || state.type === "quadro" || state.type === "ima" || state.type === "duplo" || state.type === "quadro3d" || state.type === "quadrinho3d" || state.type === "ima3d";
         $("#text-ctl").classList.toggle("hidden", !textType);
         $("#text-fields").classList.toggle("hidden", !state.textOn);
         $("#textOn").checked = state.textOn;
@@ -4234,7 +4492,7 @@
         $("#border-ctl").classList.toggle("hidden", state.type === "abajur" || isSphereType());
         $("#width-ctl").classList.toggle("hidden", state.type === "abajur" || isSphereType());
         $("#hole-row").classList.toggle("hidden",
-          state.type === "chaveiro" || state.type === "abajur" || state.type === "enfeite" ||
+          state.type === "chaveiro" || state.type === "chaveiro3d" || state.type === "abajur" || state.type === "enfeite" ||
           isSphereType() || state.type === "cmyk" || state.type === "duplo");
         $("#invert").checked = state.invert;
         $("#mirror").checked = state.mirror;
@@ -4255,26 +4513,36 @@
                 : state.type === "duplo"
                   ? "Largura dos painéis; a moldura e a base acompanham."
                   : "A altura acompanha a proporção da foto.";
-        $("#border-label").textContent = state.type === "quadro" ? "Largura da moldura do quadro"
+        $("#border-label").textContent = (state.type === "quadro" || isReliefFrame()) ? "Largura da moldura do quadro"
           : state.type === "enfeite" ? "Largura da borda reforçada"
           : state.type === "cmyk" ? "Moldura dos pinos de registro" : "Largura da moldura";
         $("#border-hint").textContent = state.type === "quadro"
           ? "Moldura larga e elevada, com chanfro e sulco decorativo. 12 mm é o clássico de quadrinho."
-          : state.type === "enfeite"
-            ? "Borda elevada seguindo o formato, em volta da foto recortada."
-            : state.type === "cmyk"
-              ? "Moldura onde ficam os 4 furos dos pinos de registro (mínimo 6 mm)."
-              : "Borda na espessura máxima, em volta da imagem. Dá rigidez e acabamento.";
+          : isReliefFrame()
+            ? "Moldura em relevo, um fio acima da foto, com chanfro e sulco decorativo. 12 mm é o clássico de quadrinho."
+            : state.type === "enfeite"
+              ? "Borda elevada seguindo o formato, em volta da foto recortada."
+              : state.type === "cmyk"
+                ? "Moldura onde ficam os 4 furos dos pinos de registro (mínimo 6 mm)."
+                : isReliefType()
+                  ? "Aro em relevo em volta da foto, na altura máxima. Dá rigidez e acabamento."
+                  : "Borda na espessura máxima, em volta da imagem. Dá rigidez e acabamento.";
         $$('[data-bind="width"]').forEach(function (el) {
           el.min = state.type === "enfeite" ? 35 : 30;
-          el.max = state.type === "enfeite" ? 140 : 250;
+          el.max = state.type === "enfeite" ? 140
+            : state.type === "chaveiro3d" ? 90
+            : state.type === "quadrinho3d" ? 130
+            : state.type === "ima3d" ? 160
+            : state.type === "quadro3d" ? 220 : 250;
         });
         $$('[data-bind="border"]').forEach(function (el) {
-          el.min = state.type === "quadro" ? 7 : state.type === "enfeite" ? 3 : (state.type === "cmyk" || state.type === "duplo") ? 6 : 0;
-          el.max = state.type === "quadro" ? 24 : state.type === "enfeite" ? 8 : state.type === "duplo" ? 14 : 15;
+          el.min = (state.type === "quadro" || state.type === "quadro3d") ? 7 : state.type === "quadrinho3d" ? 6 : state.type === "enfeite" ? 3 : (state.type === "cmyk" || state.type === "duplo") ? 6 : 0;
+          el.max = (state.type === "quadro" || state.type === "quadro3d") ? 24 : state.type === "quadrinho3d" ? 18 : state.type === "enfeite" ? 8 : state.type === "duplo" ? 14 : 15;
         });
         if (activeTab === "backlit") {
-          $("#stage-badge").textContent = state.type === "abajur"
+          $("#stage-badge").textContent = isReliefType()
+            ? "Prévia do relevo — sombra da luz sobre a peça"
+            : state.type === "abajur"
             ? "Cúpula acesa, vista de frente"
             : isSphereType() ? "Esfera acesa, vista de frente"
             : state.type === "cmyk" ? "Simulação da cor contra a luz"
@@ -4287,11 +4555,17 @@
           : state.type === "chaveiro"
             ? "Mínimo de 1,2 mm para o chaveiro aguentar o uso diário."
             : "Partes claras. 0,8 mm = 2 linhas do bico 0,4.";
-        if (state.type === "ima" && source) {
+        if ((state.type === "ima" || state.type === "ima3d") && source) {
           var md = dims(), n = resolveMagnetQty(md);
+          var effDepth = state.type === "ima3d"
+            ? Math.min(state.magnetDepth, Math.max(0.8, state.baseT + state.reliefH * 0.4 - 0.8))
+            : state.magnetDepth;
           $("#magnet-info").textContent = n + (n === 1 ? " bolso" : " bolsos") + " de Ø " + fmt(state.magnetDia + 0.4, 1) +
-            " mm × " + fmt(state.magnetDepth, 1) + " mm atrás, para ímãs de Ø " + fmt(state.magnetDia, 1) + " mm" +
-            (state.magnetQty === "auto" ? " (quantidade automática pelo tamanho da peça)" : "") + ".";
+            " mm × " + fmt(effDepth, 1) + " mm atrás, para ímãs de Ø " + fmt(state.magnetDia, 1) + " mm" +
+            (state.magnetQty === "auto" ? " (quantidade automática pelo tamanho da peça)" : "") +
+            (effDepth < state.magnetDepth - 0.01
+              ? ". Atenção: o bolso foi limitado a " + fmt(effDepth, 1) + " mm para não furar a base — aumente a espessura da base (cartão 3) para o ímã caber inteiro."
+              : "") + ".";
         }
         $("#dl-note").textContent = {
           plana: "STL binário em milímetros, já em pé e pronto para o Bambu Studio.",
@@ -4304,7 +4578,11 @@
           bola: "STL da bola com a tampa e a argola — em pé sobre o aro, brim de 8 mm, sem suportes.",
           globo: "STL do globo com a tampa — em pé sobre o aro, brim de 8 mm, sem suportes.",
           cmyk: "STL da camada Branco/K (deitada). As camadas Ciano/Magenta/Amarelo e a base estão nos botões abaixo.",
-          duplo: "STL da moldura (imprima de cabeça para baixo, pino para cima). Painéis e base estão nos botões abaixo."
+          duplo: "STL da moldura (imprima de cabeça para baixo, pino para cima). Painéis e base estão nos botões abaixo.",
+          quadro3d: "STL binário em milímetros, já deitado com o relevo para cima — pronto para o Bambu Studio (preset Relevo P1S 0.16).",
+          quadrinho3d: "STL binário em milímetros, já deitado com o relevo para cima — pronto para o Bambu Studio (preset Relevo P1S 0.16).",
+          chaveiro3d: "STL binário em milímetros, já deitado com o relevo para cima e o furo de 5 mm para a argola.",
+          ima3d: "STL binário em milímetros, já deitado com o relevo para cima e os bolsos dos ímãs embaixo — cole os ímãs depois de imprimir."
         }[state.type];
       }
 
@@ -4349,7 +4627,11 @@
             bola: "Bola de Natal: esfera de Ø 80 mm com argola — velinha LED dentro, pela abertura de baixo.",
             globo: "Globo luminária: esfera de Ø 120 mm para a base redonda ou giratória, com LED dentro.",
             cmyk: "Colorida CMYK: 4 camadas (branco, amarelo, magenta, ciano) empilhadas nos pinos da base.",
-            duplo: "Porta-retrato duplo: duas fotos costas com costas girando na base pelo pivô."
+            duplo: "Porta-retrato duplo: duas fotos costas com costas girando na base pelo pivô.",
+            quadro3d: "Quadro 3D: foto em relevo de 150 mm com moldura elevada e pé cavalete — sem luz atrás, qualquer cor de PLA.",
+            quadrinho3d: "Quadrinho 3D: relevo pequeno de 80 mm com moldura, para pendurar ou apoiar.",
+            chaveiro3d: "Chaveiro 3D: relevo de 50 mm com aba reforçada e furo de 5 mm — imprime deitado em minutos.",
+            ima3d: "Ímã 3D: relevo de 80 mm com bolsos atrás para os ímãs de neodímio."
           }[type]);
         });
       });
@@ -4364,9 +4646,10 @@
             ": a foto já aparece recortada na prévia contra a luz.");
         });
       });
-      ["invert", "mirror", "smooth", "frameFoot", "shadeRings", "supPair", "supLed", "supUsb", "supDimmer", "supBateria", "supMotor", "textOn"].forEach(function (id) {
+      ["invert", "mirror", "smooth", "frameFoot", "shadeRings", "supPair", "supLed", "supUsb", "supDimmer", "supBateria", "supMotor", "textOn", "reliefInvert"].forEach(function (id) {
         $("#" + id).addEventListener("change", function (e) { state[id] = e.target.checked; scheduleUpdate(); });
       });
+      $("#reliefFoot").addEventListener("change", function (e) { state.frameFoot = e.target.checked; scheduleUpdate(); });
       $("#sup-seg").addEventListener("click", function (e) {
         var b = e.target.closest ? e.target.closest("[data-support]") : null;
         if (!b) return;
@@ -4458,7 +4741,9 @@
           $("#gl").classList.toggle("hidden", activeTab !== "gl");
           $("#original").classList.toggle("hidden", activeTab !== "original");
           $("#reset-view").classList.toggle("hidden", activeTab !== "gl");
-          $("#stage-badge").textContent = activeTab === "gl" ? glBadge() : BADGES[activeTab];
+          $("#stage-badge").textContent = activeTab === "gl" ? glBadge()
+            : (activeTab === "backlit" && isReliefType()) ? "Prévia do relevo — sombra da luz sobre a peça"
+            : BADGES[activeTab];
           if (activeTab === "gl") { if (glDirty || !glBuffers) buildGLMesh(); else drawGL(); }
         });
       });
@@ -4647,6 +4932,7 @@
               : state.type === "globo" ? "litofania-globo-d" + Math.round(state.globeDia) + "mm.stl"
               : state.type === "cmyk" ? "litofania-cmyk-branco-k.stl"
               : state.type === "duplo" ? "moldura-duplo-giratorio.stl"
+              : isReliefType() ? "foto-3d-" + TYPE_NAMES[state.type] + "-" + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.domainH) + "mm.stl"
               : "litofania-" + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.domainH) + "mm" +
                 (state.type === "plana" ? "" : "-" + TYPE_NAMES[state.type]) + ".stl";
             var url = URL.createObjectURL(out.blob);
@@ -4684,6 +4970,30 @@
         sparse_infill_acceleration: "4000", travel_acceleration: "8000", default_acceleration: "6000",
         seam_position: "back",
         brim_type: "outer_only", brim_width: "6", brim_object_gap: "0.1",
+        enable_support: "0", ironing_type: "no ironing",
+        line_width: "0.42", initial_layer_line_width: "0.5", outer_wall_line_width: "0.42",
+        inner_wall_line_width: "0.42", sparse_infill_line_width: "0.42",
+        internal_solid_infill_line_width: "0.42", top_surface_line_width: "0.42",
+        support_line_width: "0.42",
+        wall_sequence: "inner wall/outer wall", print_sequence: "by layer",
+        skirt_loops: "0", reduce_crossing_wall: "1"
+      };
+      var PRESET_RELEVO = {
+        type: "process", name: "Relevo P1S 0.16", inherits: "0.20mm Standard @BBL P1P",
+        from: "User", instantiation: "true", version: "2.0.0.0",
+        compatible_printers: ["Bambu Lab P1S 0.4 nozzle", "Bambu Lab P1P 0.4 nozzle"],
+        layer_height: "0.16", initial_layer_print_height: "0.2",
+        wall_loops: "3", wall_generator: "arachne", detect_thin_wall: "1",
+        sparse_infill_density: "15%", sparse_infill_pattern: "gyroid",
+        top_shell_layers: "5", bottom_shell_layers: "3", top_surface_pattern: "monotonic",
+        outer_wall_speed: "35", inner_wall_speed: "50", sparse_infill_speed: "70",
+        internal_solid_infill_speed: "50", top_surface_speed: "30", bridge_speed: "40",
+        gap_fill_speed: "30", initial_layer_speed: "25", initial_layer_infill_speed: "40",
+        travel_speed: "200",
+        outer_wall_acceleration: "4000", inner_wall_acceleration: "5000",
+        sparse_infill_acceleration: "5000", travel_acceleration: "8000", default_acceleration: "6000",
+        seam_position: "back",
+        brim_type: "outer_only", brim_width: "3", brim_object_gap: "0.1",
         enable_support: "0", ironing_type: "no ironing",
         line_width: "0.42", initial_layer_line_width: "0.5", outer_wall_line_width: "0.42",
         inner_wall_line_width: "0.42", sparse_infill_line_width: "0.42",
@@ -4736,6 +5046,7 @@
       };
       var PRESET_FILES = [
         { key: "lito", file: "preset-processo-litofania-p1s-0.12.json", obj: PRESET_LITO },
+        { key: "relevo", file: "preset-processo-relevo-p1s-0.16.json", obj: PRESET_RELEVO },
         { key: "sup", file: "preset-processo-suportes-p1s-0.20.json", obj: PRESET_SUP },
         { key: "fil", file: "preset-filamento-pla-branco-litofania.json", obj: PRESET_FIL }
       ];
@@ -4927,6 +5238,9 @@
         if (state.type === "duplo") {
           return { w: d.totalW + 16, d: 2 * state.maxT + 6, h: d.totalH + 24, brim: 6 };
         }
+        if (isReliefType()) {
+          return { w: d.totalW, d: d.domainH, h: pieceThick(), brim: 3, flat: true };
+        }
         return { w: d.totalW, d: state.maxT, h: d.domainH, brim: 6 };
       }
       function pieceFitsP1S() {
@@ -4995,7 +5309,9 @@
           var t = tg.front[j * g.cols + i], b = tg.back[j * g.cols + i];
           vol += Math.max(0, t - b) * g.stepX * g.stepY;
         }
-        var est = { grams: vol / 1000 * 1.24, hours: vol / (0.12 * 0.42) / 36 * 1.25 / 3600 };
+        var est = isReliefType()
+          ? { grams: vol / 1000 * 1.24 * 0.62, hours: vol * 0.62 / (0.16 * 0.42) / 48 * 1.2 / 3600 }
+          : { grams: vol / 1000 * 1.24, hours: vol / (0.12 * 0.42) / 36 * 1.25 / 3600 };
         estCache.sig = sig; estCache.piece = est;
         return est;
       }
@@ -5032,7 +5348,11 @@
         bola: "em pé sobre o aro da abertura, brim de 8 mm, sem suportes",
         globo: "em pé sobre o aro da abertura, brim de 8 mm, sem suportes",
         cmyk: "camadas deitadas, foto para cima (já saem assim)",
-        duplo: "painéis em pé; moldura de cabeça para baixo (pino para cima); base como sai"
+        duplo: "painéis em pé; moldura de cabeça para baixo (pino para cima); base como sai",
+        quadro3d: "deitado, foto para cima (já sai assim); o cavalete imprime deitado, à parte",
+        quadrinho3d: "deitado, foto para cima (já sai assim)",
+        chaveiro3d: "deitado, foto para cima (já sai assim)",
+        ima3d: "deitado, foto para cima e bolsos dos ímãs para baixo (já sai assim)"
       };
       function updateP1SPanel() {
         if (!source) return;
@@ -5087,6 +5407,20 @@
         if (state.type === "duplo") {
           pieceRows.push(["Moldura e base", "preset Suportes P1S 0.20"]);
         }
+        if (isReliefType()) {
+          pieceRows = [
+            ["Preset de processo", "Relevo P1S 0.16"],
+            ["Camada", "0,16 mm (1ª camada 0,2 mm)"],
+            ["Paredes / preenchimento", "3 paredes · 15% giroide · 5 camadas de topo"],
+            ["Velocidades", "parede externa 35 · interna 50 · topo 30 mm/s"],
+            ["Brim / costura", "externo 3 mm (folga 0,1) · costura alinhada atrás"],
+            ["Suportes de impressão", "desligados · ironing desligado (apagaria o relevo)"],
+            ["Orientação", ORIENT_TXT[state.type]],
+            ["PLA (qualquer cor)", "bico 210 °C (1ª 215) · mesa 60 °C (1ª 65) · ventoinha 100%"]
+          ];
+          if (state.type === "quadro3d" && state.frameFoot)
+            pieceRows.push(["Pé cavalete", "preset Suportes P1S 0.20 (imprime deitado, à parte)"]);
+        }
         var html = '<p class="cfg-head">Peça — ' + TYPE_NAMES[state.type] + "</p>" + cfgTable(pieceRows);
         if (state.support !== "nenhum") {
           var supRows = [
@@ -5106,9 +5440,14 @@
         $("#p1s-cfg").innerHTML = html;
         var pe = pieceEstimate(), se = supportEstimate();
         $("#p1s-est").textContent = "Estimativa (o fatiador confirma): peça ≈ " + fmt(pe.grams, 0) + " g · ≈ " + fmtHours(pe.hours) +
-          (se ? " · suporte ≈ " + fmt(se.grams, 0) + " g · ≈ " + fmtHours(se.hours) : "") + " de PLA branco.";
+          (se ? " · suporte ≈ " + fmt(se.grams, 0) + " g · ≈ " + fmtHours(se.hours) : "") +
+          (isReliefType() ? " de PLA (3 paredes + 15% de preenchimento)." : " de PLA branco.");
         $("#p1s-3mf-sup").classList.toggle("hidden", state.support === "nenhum");
-        $("#p1s-3mf-note").textContent = state.type === "cmyk"
+        $("#p1s-3mf-note").textContent = isReliefType()
+          ? "O 3MF já abre com a peça deitada no centro da placa da P1S e o preset Relevo P1S 0.16 embutido" +
+            (state.type === "quadro3d" && state.frameFoot ? " — o pé cavalete vem numa segunda placa; para ele, troque o processo para “Suportes P1S 0.20”." : ".") +
+            " Se o seu Bambu Studio não aceitar o projeto, use o STL + presets — o resultado é o mesmo."
+          : state.type === "cmyk"
           ? "O 3MF da peça vem em 5 placas (Branco/K, Ciano, Magenta, Amarelo e base) com o preset da litofania — para a base, troque o processo para “Suportes P1S 0.20” e o filamento de cada placa para a cor dela. Se o Bambu Studio não aceitar o projeto, use STL + presets."
           : state.type === "duplo"
             ? "O 3MF da peça vem em 3 placas (moldura, painéis e base) com o preset da litofania — para a moldura e a base, troque o processo para “Suportes P1S 0.20”. Se o Bambu Studio não aceitar o projeto, use STL + presets."
@@ -5150,6 +5489,7 @@
         setStatus("Preset baixado: " + pf.file + " — importe no Bambu Studio (Arquivo → Importar → Importar presets).");
       }
       $("#p1s-dl-lito").addEventListener("click", function () { dlPreset("lito"); });
+      $("#p1s-dl-relevo").addEventListener("click", function () { dlPreset("relevo"); });
       $("#p1s-dl-sup").addEventListener("click", function () { dlPreset("sup"); });
       $("#p1s-dl-fil").addEventListener("click", function () { dlPreset("fil"); });
       $("#p1s-dl-zip").addEventListener("click", function () {
@@ -5204,6 +5544,14 @@
           }
           var out = buildPieceSoup();
           var soup = orientPieceSoup(out.soup);
+          if (isReliefType()) {
+            var rname = "foto-3d-" + TYPE_NAMES[state.type] + "-p1s.3mf";
+            var rplates = [{ name: "Peça", items: [{ soup: soup, name: "Foto 3D " + TYPE_NAMES[state.type] }] }];
+            if (state.type === "quadro3d" && state.frameFoot)
+              rplates.push({ name: "Pé cavalete", items: [{ soup: buildMesa(0.5).soup, name: "Pé de apoio (cavalete)" }] });
+            return make3MF(rplates, PRESET_RELEVO, "Foto 3D " + TYPE_NAMES[state.type] + " - P1S")
+              .then(function (blob) { return { blob: blob, name: rname }; });
+          }
           var name = "litofania-" + TYPE_NAMES[state.type] + "-p1s.3mf";
           return make3MF([{ name: "Peça", items: [{ soup: soup, name: "Litofania " + TYPE_NAMES[state.type] }] }], PRESET_LITO, "Litofania " + TYPE_NAMES[state.type] + " - P1S")
             .then(function (blob) { return { blob: blob, name: name }; });

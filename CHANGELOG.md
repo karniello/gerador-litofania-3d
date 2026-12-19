@@ -1,5 +1,23 @@
 # Registro de mudanças — Gerador de Litofania 3D
 
+## v1.4.0 — 19/12/2026
+
+### Novidades
+- **Família Foto 3D (relevo)** no cartão **5 — Tipo de peça**, ao lado das litofanias: a foto vira uma escultura em relevo sobre base sólida (claro sobe, escuro desce), para ver com a luz do ambiente — **sem luz atrás**. Imprime deitado, foto para cima, em qualquer cor de PLA.
+  - **Quadro 3D**: largura 60–220 mm, moldura elevada em relevo com chanfro e sulco decorativo; **pé cavalete** separado (imprime deitado, o quadro encaixa no sulco), furo opcional para pendurar, texto na moldura e suportes de mesa, parede e base giratória.
+  - **Quadrinho 3D**: largura 40–130 mm, moldura em relevo, furo opcional e suportes de mesa/parede.
+  - **Chaveiro 3D**: largura 30–90 mm, aba reforçada com furo de 5 mm para a argola e cantos arredondados.
+  - **Ímã 3D**: largura 40–160 mm, bolsos atrás para ímãs de neodímio (diâmetro/profundidade/quantidade ajustáveis; profundidade limitada para não furar a base, com aviso).
+- **Controles do relevo** no cartão **3 — Tamanho e espessura** (substituem as espessuras da litofania nesses tipos): altura do relevo (0,6–4,0 mm), espessura da base (1,2–3,0 mm), suavização do relevo (0–6) e **inverter relevo**. Brilho/contraste/gama, recorte por rostos, texto na moldura, galeria de exemplos e link de compartilhamento funcionam nos tipos novos.
+- **Prévia “Relevo”**: sombreamento da luz do ambiente sobre a altura da peça (a sombra desenha a imagem), com a aba “Contra a luz” renomeada nesses tipos; a prévia 3D mostra o relevo girando, inclusive montado no suporte.
+- **Preset Relevo P1S 0.16** no cartão 6 (camada 0,16 mm, 3 paredes, 15% giroide, brim de 3 mm, sem suportes de impressão e sem ironing), com cabimento na placa da P1S, estimativas próprias (3 paredes + 15%) e 3MF deitado e posicionado — o Quadro 3D com cavalete vem em 2 placas. O ZIP de presets agora traz os 4 presets.
+- Os sulcos dos suportes de mesa/parede/giratória usam a espessura real da peça de relevo (base + relevo + moldura, incluindo o texto em relevo).
+
+### Observações
+- O relevo nasce do brilho da foto — não é um escaneamento 3D de verdade. Fotos com bom contraste e rostos bem iluminados funcionam melhor; branco e cinza mostram o relevo melhor sob a luz.
+- Malhas de relevo validadas como fechadas (sem arestas abertas) em 10 configurações; presets/3MFs validados estruturalmente, ainda não impressos num Bambu Studio real.
+- Os 11 tipos de litofania, suportes, presets e ferramentas anteriores foram preservados.
+
 ## v1.3.0 — 19/12/2026
 
 ### Novidades

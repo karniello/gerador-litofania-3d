@@ -1,11 +1,15 @@
 # Gerador de Litofania 3D
 
-**Versão atual: v1.3.0** — veja o [CHANGELOG](CHANGELOG.md).
+**Versão atual: v1.4.0** — veja o [CHANGELOG](CHANGELOG.md).
 
-App web para gerar arquivos STL de litofania para impressão 3D a partir de uma foto.
+**Autor: Ápio Carniello e Silva — Marion**
+
+App web para gerar arquivos STL de litofania e de Foto 3D (relevo) para impressão 3D a partir de uma foto.
 
 ## Tipos de peça
-Plana, Curva/luminária, Ímã de geladeira, Chaveiro, Quadro (moldura larga), Abajur (cúpula cilíndrica de 180° a 360°), Enfeite, Bola de Natal, Globo luminária, Colorida CMYK e Porta-retrato duplo giratório.
+**Litofania (com luz atrás):** Plana, Curva/luminária, Ímã de geladeira, Chaveiro, Quadro (moldura larga), Abajur (cúpula cilíndrica de 180° a 360°), Enfeite, Bola de Natal, Globo luminária, Colorida CMYK e Porta-retrato duplo giratório.
+
+**Foto 3D — relevo (sem luz atrás):** Quadro 3D, Quadrinho 3D, Chaveiro 3D e Ímã 3D. A foto vira uma escultura em relevo sobre uma base sólida: as partes claras sobem e as escuras ficam baixas, e a sombra da luz do ambiente desenha a imagem. Imprime deitado, foto para cima, em qualquer cor de PLA — branco e cinza mostram o relevo melhor sob a luz; colorido fica lindo também. O relevo nasce do brilho da foto (não é um escaneamento 3D de verdade): fotos com bom contraste e rostos bem iluminados funcionam melhor.
 
 ## Como usar
 1. Abra o `index.html` no navegador (ou a página publicada).
@@ -27,6 +31,25 @@ No cartão **5 — Tipo de peça**, ao escolher o tipo o app oferece os suportes
 - **Compartimento USB** (bases): bolso para fita de LED USB com passagem de cabo mais larga.
 
 Suportes imprimem rápido: camada de 0,2 mm e 15–20% de preenchimento. Nas bases com luz, use **só LED fria** (fita de LED ou lâmpada LED) — nunca lâmpada incandescente ou halógena, que esquenta e pode deformar o PLA.
+
+## Novidades da v1.4.0 — Foto 3D (relevo)
+
+### Quatro tipos novos, sem luz atrás
+- **Quadro 3D**: foto em relevo (largura 60–220 mm) com moldura elevada em relevo, chanfro e sulco decorativo. O **pé cavalete** é uma peça separada, impressa deitada: o quadro encaixa no sulco e fica em pé na mesa ou estante. Também aceita furo para pendurar, texto na moldura e os suportes de mesa, parede e base giratória.
+- **Quadrinho 3D**: versão pequena (40–130 mm) com moldura em relevo, furo opcional para pendurar e suportes de mesa/parede.
+- **Chaveiro 3D**: relevo de 30–90 mm com aba reforçada e furo de 5 mm para a argola, cantos arredondados. Imprime deitado em minutos — ótimo primeiro teste do relevo.
+- **Ímã 3D**: relevo de 40–160 mm com bolsos atrás para ímãs de neodímio de disco (diâmetro, profundidade e quantidade ajustáveis; a profundidade é limitada automaticamente para não furar a base, com aviso na tela).
+
+### Controles do relevo (cartão 3)
+- **Altura do relevo** (0,6–4,0 mm): quanto as partes claras sobem acima da base.
+- **Espessura da base** (1,2–3,0 mm): a placa sólida embaixo do relevo.
+- **Suavização do relevo** (0–6): amacia o relevo e some com o grão da foto.
+- **Inverter relevo**: escuro sobe e claro desce (efeito “molde”).
+- Brilho, contraste, gama, recorte por rostos, texto na moldura e exemplos funcionam igual nos tipos de relevo; o link de compartilhamento guarda todos os ajustes novos.
+
+### Prévias e impressão
+- A prévia **Relevo** mostra o sombreamento da luz do ambiente sobre a peça (a sombra desenha a imagem), e a prévia 3D gira a peça com o relevo de verdade.
+- Novo preset **Relevo P1S 0.16** (camada 0,16 mm, 3 paredes, 15% giroide, brim de 3 mm, sem suportes de impressão e sem ironing), com cabimento na placa, estimativas e 3MF já deitado e posicionado na P1S — o Quadro 3D com cavalete vem em 2 placas.
 
 ## Novidades da v1.3.0
 
@@ -58,8 +81,7 @@ No cartão **6 — Impressora e impressão**, o app já vem configurado para a *
 - **Projeto 3MF**: baixe a peça (ou o suporte) já posicionada no centro da placa da P1S, com as configurações embutidas. Chaveiro e enfeite já vêm deitados (foto para cima), que é a orientação mais resistente. O abajur quadrado vem em 3 placas (base, painéis e topo) — para a base e o topo, troque o processo para `Suportes P1S 0.20` antes de fatiar. Se o seu Bambu Studio não aceitar o projeto, o STL + presets dão o mesmo resultado.
 
 ## Dicas de impressão
-- Filamento branco ou natural (PLA branco funciona muito bem).
-- Imprima em pé (vertical) para melhor detalhe.
-- Camada de 0,12–0,16 mm, velocidade menor, preenchimento alto.
+- Litofania: filamento branco ou natural (PLA branco funciona muito bem); imprima em pé (vertical) para melhor detalhe; camada de 0,12–0,16 mm, velocidade menor, preenchimento alto.
+- Foto 3D (relevo): imprima deitado, foto para cima; camada de 0,16 mm, 3 paredes e 15% de preenchimento bastam. Qualquer cor de PLA serve — branco/cinza mostra o relevo melhor; para o relevo aparecer, uma luz vindo de lado ajuda a sombra a desenhar a foto.
 
 Tudo é processado localmente no navegador — nenhuma imagem sai do seu computador.
