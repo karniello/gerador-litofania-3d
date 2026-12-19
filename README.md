@@ -1,6 +1,6 @@
 # Gerador de Litofania 3D
 
-**Versão atual: v1.4.0** — veja o [CHANGELOG](CHANGELOG.md).
+**Versão atual: v1.5.0** — veja o [CHANGELOG](CHANGELOG.md).
 
 **Autor: Ápio Carniello e Silva — Marion**
 
@@ -31,6 +31,14 @@ No cartão **5 — Tipo de peça**, ao escolher o tipo o app oferece os suportes
 - **Compartimento USB** (bases): bolso para fita de LED USB com passagem de cabo mais larga.
 
 Suportes imprimem rápido: camada de 0,2 mm e 15–20% de preenchimento. Nas bases com luz, use **só LED fria** (fita de LED ou lâmpada LED) — nunca lâmpada incandescente ou halógena, que esquenta e pode deformar o PLA.
+
+## Novidades da v1.5.0 — qualidade da litofania
+
+- **Curva de luz Natural** (cartão 3, padrão): compensa a queda exponencial da luz no plástico (Beer-Lambert) — os meios-tons da foto aparecem fiéis contra a luz, sem lavar. A curva Linear clássica continua disponível.
+- **Peças pequenas mais finas e fiéis**: chaveiro, ímã e enfeite em 0,7–3,4 mm, malha em detalhe Alta (passo de 0,2 mm) e **preset Litofania P1S 0.08** (camada de 0,08 mm) embutido no 3MF — os degraus de camada somem. Peças grandes vão a 3,6 mm de máxima (gama tonal completa) e podem usar o 0,08 pelo interruptor novo do cartão 6.
+- **Chaveiro e enfeite imprimem em pé**, com brim: deitados, os tons viravam degraus de camada contra a luz.
+- **Antiespícula no mapa de espessura**: o ruído fino da foto não vira mais pontinhos nem microfuros contra a luz (suavização leve da luminância + mistura com a média dos vizinhos, com piso de parede de 0,8 mm).
+- Estimativas de tempo acompanham a camada do preset escolhido; o ZIP de presets traz os 5 presets (litofania 0.12 e 0.08, relevo 0.16, suportes 0.20 e o filamento PLA branco).
 
 ## Novidades da v1.4.0 — Foto 3D (relevo)
 
@@ -77,11 +85,11 @@ No cartão **6 — Impressora e impressão**, o app já vem configurado para a *
 
 - **Cabimento na placa**: o app confere a pegada da peça (com o brim) e do suporte escolhido contra a placa da P1S e avisa quando algo passa do tamanho, sugerindo o maior tamanho que cabe — com botão para ajustar automaticamente.
 - **Configuração recomendada** para a combinação peça + suporte escolhida (camada, paredes, velocidades, brim, temperaturas, orientação), com estimativa de peso e tempo.
-- **Presets do Bambu Studio** para baixar e importar (Arquivo → Importar → Importar presets): `Litofania P1S 0.12` (camada 0,12 mm, 999 paredes, parede externa 30 mm/s, brim externo 6 mm), `Suportes P1S 0.20` (0,2 mm, 3 paredes, 20% giroide, brim 4 mm) e o filamento `PLA Branco Litofania` (bico 210 °C, mesa 60 °C, ventoinha 100%). Se a sua versão do Bambu Studio recusar algum arquivo, a tabela no cartão 6 traz os mesmos valores para copiar manualmente.
-- **Projeto 3MF**: baixe a peça (ou o suporte) já posicionada no centro da placa da P1S, com as configurações embutidas. Chaveiro e enfeite já vêm deitados (foto para cima), que é a orientação mais resistente. O abajur quadrado vem em 3 placas (base, painéis e topo) — para a base e o topo, troque o processo para `Suportes P1S 0.20` antes de fatiar. Se o seu Bambu Studio não aceitar o projeto, o STL + presets dão o mesmo resultado.
+- **Presets do Bambu Studio** para baixar e importar (Arquivo → Importar → Importar presets): `Litofania P1S 0.12` (camada 0,12 mm, 999 paredes, parede externa 30 mm/s, brim externo 6 mm), `Litofania P1S 0.08` (camada 0,08 mm para as peças pequenas — o app escolhe sozinho), `Relevo P1S 0.16`, `Suportes P1S 0.20` (0,2 mm, 3 paredes, 20% giroide, brim 4 mm) e o filamento `PLA Branco Litofania` (bico 210 °C, mesa 60 °C, ventoinha 100%). Se a sua versão do Bambu Studio recusar algum arquivo, a tabela no cartão 6 traz os mesmos valores para copiar manualmente.
+- **Projeto 3MF**: baixe a peça (ou o suporte) já posicionada no centro da placa da P1S, com as configurações embutidas. Chaveiro e enfeite já vêm em pé, com o preset de 0,08 mm embutido — deitados, os tons viram degraus de camada contra a luz. O abajur quadrado vem em 3 placas (base, painéis e topo) — para a base e o topo, troque o processo para `Suportes P1S 0.20` antes de fatiar. Se o seu Bambu Studio não aceitar o projeto, o STL + presets dão o mesmo resultado.
 
 ## Dicas de impressão
-- Litofania: filamento branco ou natural (PLA branco funciona muito bem); imprima em pé (vertical) para melhor detalhe; camada de 0,12–0,16 mm, velocidade menor, preenchimento alto.
+- Litofania: filamento branco ou natural (PLA branco funciona muito bem); imprima em pé (vertical) para melhor detalhe; camada de 0,08 mm nas peças pequenas e 0,12 mm nas grandes, velocidade menor, preenchimento alto.
 - Foto 3D (relevo): imprima deitado, foto para cima; camada de 0,16 mm, 3 paredes e 15% de preenchimento bastam. Qualquer cor de PLA serve — branco/cinza mostra o relevo melhor; para o relevo aparecer, uma luz vindo de lado ajuda a sombra a desenhar a foto.
 
 Tudo é processado localmente no navegador — nenhuma imagem sai do seu computador.

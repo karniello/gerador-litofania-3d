@@ -1,5 +1,22 @@
 # Registro de mudanças — Gerador de Litofania 3D
 
+## v1.5.0 — 19/12/2026
+
+### Qualidade da litofania
+Motivação: o primeiro chaveiro de litofania impresso saiu com camadas visíveis e a imagem estranha contra a luz do sol. Três causas atacadas:
+
+- **Curva de luz (Beer-Lambert)** no cartão **3 — Tamanho e espessura**: a luz que atravessa o PLA cai exponencialmente com a espessura, então o mapeamento linear antigo lavava os meios-tons. A nova curva **Natural** (padrão) faz a espessura proporcional a −ln(transmissão alvo) e o cinza percebido contra a luz volta a ser linear na foto. A curva **Linear** (clássica) continua disponível. Vale para todos os tipos de litofania, incluindo as camadas CMYK, e entra no link de compartilhamento.
+- **Espessuras das peças pequenas**: chaveiro, ímã e enfeite passam a 0,7–3,4 mm (antes 1,2/2,8/1,0 de mínima — grossas demais para luz forte). No ímã, a frente engrossa sozinha perto dos bolsos (bolso + 0,8 mm), sem furar a peça.
+- **Gama tonal completa**: as peças grandes (plana, curva, quadro, CMYK, duplo) sobem a espessura máxima para 3,6 mm e abajur/bola/globo para 3,4 mm — pretos mais profundos e degradês mais longos contra a luz, com o relevo da frente mais legível mesmo sem luz atrás.
+- **Preset Litofania P1S 0.08** (camada de 0,08 mm, primeira camada 0,2 mm, 999 paredes/100% sólido): vira o padrão das peças pequenas (chaveiro, ímã, enfeite e litofanias de até ~105 mm) no cartão 6, no 3MF embutido e nas estimativas de tempo — os degraus de camada somem da foto acesa. Um interruptor novo no cartão 6 (“Camada 0,08 também nas peças médias e grandes”) estende o 0,08 para qualquer peça. O ZIP de presets agora traz os 5 presets.
+- **Detalhe da malha "Alta"** refinado: passo de 0,4 mm → **0,2 mm** (chaveiro, ímã e enfeite já abrem em Alta).
+- **Sem pontinhos nem microfuros**: o ruído fino da foto (grão/JPEG) criava vértices isolados muito mais finos ou grossos que os vizinhos, que contra a luz viravam pontinhos e microfuros. A luminância ganha uma suavização leve extra no detalhe Alta e a grade de espessura passa por uma antiespícula (mistura com a média 3×3, mantendo o piso de parede de 0,8 mm) — some o ruído sem borrar os rostos.
+- **Orientação**: chaveiro e enfeite de litofania agora imprimem **em pé** (STL e 3MF), com brim — deitados, a espessura virava degraus de camada e os tons bandavam contra a luz. Dicas e textos de orientação atualizados. (Foto 3D relevo continua deitada, como deve ser.)
+
+### Observações
+- A tira de calibração (0,8–4,0 mm) continua a referência para escolher mínima/máxima do seu filamento.
+- Presets/3MFs validados estruturalmente; ainda não abertos num Bambu Studio real. A camada de 0,08 mm leva ~1,5× o tempo da de 0,12 mm nas peças pequenas.
+
 ## v1.4.0 — 19/12/2026
 
 ### Novidades
