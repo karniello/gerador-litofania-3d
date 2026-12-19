@@ -175,6 +175,14 @@
       .ver { display: inline-block; background: var(--accent-soft); color: var(--accent-strong); border: 1px solid var(--line);
         border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; font-weight: 700; vertical-align: middle; margin-left: 8px; }
       .sup-downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .examples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .examples button { border: 1px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 6px; font-weight: 600; font-size: 0.82rem; color: var(--ink); display: grid; gap: 4px; justify-items: center; }
+      .examples button:hover { border-color: var(--accent); }
+      .examples img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; background: var(--stage); }
+      .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+      details#crop-manual { margin-top: 6px; }
+      details#crop-manual summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+      input[type="text"] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--ink); font: inherit; }
       .sup-downloads .btn { flex: 1 1 auto; }
       .sup-info { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-2); margin-top: 8px; }
       .fit-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 12px; background: var(--panel-2); font-size: 0.9rem; }
@@ -250,8 +258,8 @@
     <div class="wrap">
       <header class="top">
         <div>
-          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.2.0</span></h1>
-          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur ou um enfeite pendurável — com <b>suportes e bases</b> prontos para mesa, parede e LED — e com a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.3.0</span></h1>
+          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
         </div>
         <div class="steps" aria-hidden="true">
           <span><b>1</b> Envie a foto</span>
@@ -279,6 +287,43 @@
               <div class="dim" id="fdim">—</div>
             </div>
             <button class="btn" id="rotate" type="button" title="Girar a imagem 90°">Girar 90°</button>
+          </div>
+          <div class="ctl" id="examples-ctl">
+            <div class="ctl-head"><label id="lbl-examples">Exemplos para testar</label></div>
+            <div class="examples" role="group" aria-labelledby="lbl-examples">
+              <button type="button" data-example="paisagem"><img id="ex-paisagem" alt="" />Paisagem</button>
+              <button type="button" data-example="retrato"><img id="ex-retrato" alt="" />Retrato</button>
+              <button type="button" data-example="animal"><img id="ex-animal" alt="" />Animal</button>
+              <button type="button" data-example="padrao"><img id="ex-padrao" alt="" />Padrão</button>
+            </div>
+            <p class="hint">Imagens desenhadas pelo próprio app, só para experimentar sem enviar foto.</p>
+          </div>
+          <div class="ctl" id="crop-ctl">
+            <div class="ctl-head"><label id="lbl-crop">Recorte da foto</label></div>
+            <div class="btnrow">
+              <button class="btn" id="crop-faces" type="button">Recortar nos rostos</button>
+              <button class="btn hidden" id="crop-restore" type="button">Restaurar foto original</button>
+            </div>
+            <div class="ctl">
+              <div class="ctl-head"><label for="cropMargin">Margem ao redor dos rostos</label>
+                <span class="val"><input type="number" data-bind="cropMargin" min="0" max="150" step="5" value="45" aria-label="Margem do recorte em porcentagem" /> %</span></div>
+              <input type="range" id="cropMargin" data-bind="cropMargin" min="0" max="150" step="5" value="45" />
+            </div>
+            <details id="crop-manual">
+              <summary>Recorte manual (margens em %)</summary>
+              <div class="row2">
+                <div class="ctl"><div class="ctl-head"><label for="cropL">Esquerda</label><span class="val"><input type="number" data-bind="cropL" min="0" max="90" step="1" value="0" aria-label="Margem esquerda em porcentagem" /> %</span></div>
+                  <input type="range" id="cropL" data-bind="cropL" min="0" max="90" step="1" value="0" /></div>
+                <div class="ctl"><div class="ctl-head"><label for="cropR">Direita</label><span class="val"><input type="number" data-bind="cropR" min="0" max="90" step="1" value="0" aria-label="Margem direita em porcentagem" /> %</span></div>
+                  <input type="range" id="cropR" data-bind="cropR" min="0" max="90" step="1" value="0" /></div>
+                <div class="ctl"><div class="ctl-head"><label for="cropT">Topo</label><span class="val"><input type="number" data-bind="cropT" min="0" max="90" step="1" value="0" aria-label="Margem do topo em porcentagem" /> %</span></div>
+                  <input type="range" id="cropT" data-bind="cropT" min="0" max="90" step="1" value="0" /></div>
+                <div class="ctl"><div class="ctl-head"><label for="cropB">Base</label><span class="val"><input type="number" data-bind="cropB" min="0" max="90" step="1" value="0" aria-label="Margem da base em porcentagem" /> %</span></div>
+                  <input type="range" id="cropB" data-bind="cropB" min="0" max="90" step="1" value="0" /></div>
+              </div>
+              <button class="btn" id="crop-apply" type="button">Aplicar recorte manual</button>
+            </details>
+            <p class="hint" id="crop-hint">“Recortar nos rostos” usa a detecção de rostos do navegador quando ela existe (Chrome); se não existir ou não achar rosto, use o recorte manual.</p>
           </div>
           <div class="privacy">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -326,6 +371,8 @@
             </button>
             <span class="note" id="dl-note">STL binário em milímetros, já em pé e pronto para o Bambu Studio.</span>
           </div>
+          <div class="sup-info" id="extra-info"></div>
+          <div class="sup-downloads" id="extra-downloads"></div>
           <div class="status" id="status" aria-live="polite"></div>
         </section>
 
@@ -392,6 +439,18 @@
               <label class="switch"><input type="checkbox" id="smooth" checked />
                 <span class="txt">Suavizar ruído<small>Amacia grão e compressão JPEG da foto</small></span></label>
             </div>
+            <div class="ctl">
+              <div class="ctl-head"><label for="bgSmooth">Suavizar fundo</label>
+                <span class="val"><input type="number" data-bind="bgSmooth" min="0" max="100" step="5" value="0" aria-label="Suavizar fundo" /></span></div>
+              <input type="range" id="bgSmooth" data-bind="bgSmooth" min="0" max="100" step="5" value="0" />
+              <p class="hint">Clareia áreas lisas de fundo (parede, céu) para a luz passar e o assunto se destacar. É uma aproximação por textura local, sem inteligência artificial: fundos com desenho podem clarear junto — confira na prévia.</p>
+            </div>
+            <div class="ctl">
+              <div class="ctl-head"><label for="bgThresh">Clarear claros (limiar)</label>
+                <span class="val"><input type="number" data-bind="bgThresh" min="50" max="100" step="1" value="100" aria-label="Limiar de clareamento" /></span></div>
+              <input type="range" id="bgThresh" data-bind="bgThresh" min="50" max="100" step="1" value="100" />
+              <p class="hint">Empurra os tons acima do limiar para o branco (mais finos, mais luz). 100 = desligado.</p>
+            </div>
           </section>
 
           <section class="card" aria-labelledby="h-shape">
@@ -405,7 +464,11 @@
                 <button type="button" data-type="chaveiro" aria-pressed="false">Chaveiro<small>aba p/ argola</small></button>
                 <button type="button" data-type="quadro" aria-pressed="false">Quadro<small>moldura + pé de apoio</small></button>
                 <button type="button" data-type="abajur" aria-pressed="false">Abajur<small>cúpula cilíndrica</small></button>
-                <button type="button" data-type="enfeite" aria-pressed="false" class="span2">Enfeite pendurável<small>redondo, coração ou retangular</small></button>
+                <button type="button" data-type="enfeite" aria-pressed="false">Enfeite pendurável<small>redondo, coração ou retangular</small></button>
+                <button type="button" data-type="bola" aria-pressed="false">Bola de Natal<small>esfera com foto + argola</small></button>
+                <button type="button" data-type="globo" aria-pressed="false">Globo luminária<small>esfera grande na base</small></button>
+                <button type="button" data-type="cmyk" aria-pressed="false">Colorida CMYK<small>4 camadas coloridas</small></button>
+                <button type="button" data-type="duplo" aria-pressed="false" class="span2">Porta-retrato duplo<small>duas fotos girando na base</small></button>
               </div>
             </div>
             <div class="ctl hidden" id="radius-ctl">
@@ -499,6 +562,40 @@
                 <p class="hint">Retangular tem cantos arredondados e acompanha a proporção da foto; redondo e coração recortam o centro dela.</p>
               </div>
             </div>
+            <div class="type-panel hidden" id="sphere-ctl">
+              <p class="panel-title" id="sphere-title">Bola de Natal</p>
+              <p class="hint" id="sphere-info">A foto envolve a esfera e se repete ao redor para não deformar. A abertura de baixo recebe a velinha LED.</p>
+              <div class="ctl" id="balldia-ctl">
+                <div class="ctl-head"><label for="ballDia">Diâmetro da bola</label>
+                  <span class="val"><input type="number" data-bind="ballDia" min="60" max="100" step="1" value="80" aria-label="Diâmetro da bola em milímetros" /> mm</span></div>
+                <input type="range" id="ballDia" data-bind="ballDia" min="60" max="100" step="1" value="80" />
+              </div>
+              <div class="ctl hidden" id="globedia-ctl">
+                <div class="ctl-head"><label for="globeDia">Diâmetro do globo</label>
+                  <span class="val"><input type="number" data-bind="globeDia" min="100" max="160" step="1" value="120" aria-label="Diâmetro do globo em milímetros" /> mm</span></div>
+                <input type="range" id="globeDia" data-bind="globeDia" min="100" max="160" step="1" value="120" />
+              </div>
+              <div class="ctl">
+                <div class="ctl-head"><label for="sphOpen">Abertura inferior</label>
+                  <span class="val"><input type="number" data-bind="sphOpen" min="120" max="150" step="1" value="135" aria-label="Ângulo da abertura inferior em graus" /> °</span></div>
+                <input type="range" id="sphOpen" data-bind="sphOpen" min="120" max="150" step="1" value="135" />
+                <p class="hint">Ângulo maior = boca mais aberta e parede mais inclinada para imprimir. 135° imprime em pé, sem suportes, com brim.</p>
+              </div>
+            </div>
+            <div class="type-panel hidden" id="cmyk-ctl">
+              <p class="panel-title">Litofania colorida (CMYK)</p>
+              <p class="hint">Quatro camadas empilhadas com pinos de registro: <b>Ciano, Magenta, Amarelo</b> (filamentos coloridos) e <b>Branco</b> (o “preto” vem da espessura do branco). Baixe as 4 camadas + a base de empilhamento nos botões abaixo da prévia. A cor final depende dos seus filamentos — a prévia é uma simulação.</p>
+              <p class="hint" id="cmyk-info"></p>
+            </div>
+            <div class="type-panel hidden" id="duplo-ctl">
+              <p class="panel-title">Porta-retrato duplo giratório</p>
+              <p class="hint">Dois painéis costas com costas numa moldura com pivô: gira com a mão na base. A foto principal vai na frente; envie uma segunda foto para o verso (ou a mesma é repetida).</p>
+              <div class="btnrow">
+                <button class="btn" id="pick2" type="button">Escolher 2ª foto (verso)</button>
+                <input type="file" id="file2" accept="image/jpeg,image/png,image/webp,image/*" class="hidden" />
+              </div>
+              <p class="hint" id="duplo-info">Verso: mesma foto da frente (espelhada para ler certo ao girar).</p>
+            </div>
             <div class="type-panel" id="support-panel">
               <p class="panel-title">Suporte / base (opcional)</p>
               <p class="hint" id="sup-desc">Um suporte impresso separado, já dimensionado para esta peça.</p>
@@ -543,6 +640,12 @@
                   <span class="txt">Par de pés (peças grandes)<small>Dois pés separados em vez de uma base inteira — gasta menos filamento</small></span></label>
                 <label class="switch hidden" id="sup-led-row"><input type="checkbox" id="supLed" checked />
                   <span class="txt">Canal para fita de LED<small>Canal interno de 12 mm para colar a fita e acender a peça por dentro</small></span></label>
+                <label class="switch hidden" id="sup-dimmer-row"><input type="checkbox" id="supDimmer" />
+                  <span class="txt">Dimmer USB-C<small>Rebaixo para botão touch/dimmer, canal para módulo LED USB-C e passagem do cabo</small></span></label>
+                <label class="switch hidden" id="sup-bateria-row"><input type="checkbox" id="supBateria" />
+                  <span class="txt">Compartimento de bateria<small>Base mais alta com bolso inferior para suporte 18650 (75 × 21 × 15 mm) e furo de interruptor</small></span></label>
+                <label class="switch hidden" id="sup-motor-row"><input type="checkbox" id="supMotor" />
+                  <span class="txt">Furo para eixo de motor (base giratória)<small>Furo central de Ø 5,2 mm nos discos — o motor é opcional e externo</small></span></label>
                 <label class="switch hidden" id="sup-usb-row"><input type="checkbox" id="supUsb" />
                   <span class="txt">Compartimento para cabo USB<small>Bolso interno e passagem mais larga para o cabo/conector da fita LED USB</small></span></label>
               </div>
@@ -559,6 +662,39 @@
             <div class="toggles">
               <label class="switch" id="hole-row"><input type="checkbox" id="hole" />
                 <span class="txt">Furo para pendurar<small>5 mm no topo da moldura (exige moldura de 8 mm ou mais)</small></span></label>
+            </div>
+            <div class="type-panel" id="text-ctl">
+              <p class="panel-title">Texto na moldura</p>
+              <div class="toggles">
+                <label class="switch"><input type="checkbox" id="textOn" />
+                  <span class="txt">Gravar texto na moldura<small>Nome, data ou recado na borda da peça (placa, quadro, ímã e porta-retrato)</small></span></label>
+              </div>
+              <div class="ctl hidden" id="text-fields">
+                <div class="ctl-head"><label for="textStr">Texto</label></div>
+                <input type="text" id="textStr" maxlength="24" value="Natal 2026" aria-label="Texto da moldura" />
+                <div class="row2">
+                  <div class="ctl">
+                    <div class="ctl-head"><label id="lbl-textmode">Estilo</label></div>
+                    <div class="seg" role="group" aria-labelledby="lbl-textmode">
+                      <button type="button" data-textmode="relevo" aria-pressed="true">Relevo</button>
+                      <button type="button" data-textmode="gravado" aria-pressed="false">Gravado</button>
+                    </div>
+                  </div>
+                  <div class="ctl">
+                    <div class="ctl-head"><label id="lbl-textpos">Posição</label></div>
+                    <div class="seg" role="group" aria-labelledby="lbl-textpos">
+                      <button type="button" data-textpos="inferior" aria-pressed="true">Embaixo</button>
+                      <button type="button" data-textpos="superior" aria-pressed="false">Em cima</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ctl">
+                  <div class="ctl-head"><label for="textSize">Tamanho das letras</label>
+                    <span class="val"><input type="number" data-bind="textSize" min="3" max="10" step="0.5" value="5" aria-label="Tamanho das letras em milímetros" /> mm</span></div>
+                  <input type="range" id="textSize" data-bind="textSize" min="3" max="10" step="0.5" value="5" />
+                  <p class="hint">A moldura precisa ter pelo menos o tamanho das letras + 2 mm; o app alarga a moldura se faltar espaço.</p>
+                </div>
+              </div>
             </div>
             <div class="ctl" style="margin-top:16px">
               <button class="btn" id="reset" type="button">Restaurar ajustes padrão</button>
@@ -595,6 +731,37 @@
           </section>
         </div>
       </main>
+
+          <section class="card" aria-labelledby="h-tools">
+            <h2 id="h-tools"><span class="num">7</span> Ferramentas</h2>
+            <p class="sub">Calibre o seu filamento e compartilhe seus ajustes.</p>
+            <p class="panel-title">Tira de calibração de espessura</p>
+            <p class="hint">Imprima a tira (9 degraus de 0,8 a 4,0 mm, numerados), coloque contra a luz e escolha o degrau mais claro que ainda mostra detalhe (mínima) e o mais escuro que ainda deixa passar um fio de luz (máxima). Aplique aqui — fica salvo neste navegador.</p>
+            <div class="btnrow">
+              <button class="btn" id="calib-dl" type="button">Baixar tira de calibração (STL)</button>
+            </div>
+            <div class="row2">
+              <div class="ctl">
+                <div class="ctl-head"><label for="calibMin">Degrau claro escolhido</label>
+                  <span class="val"><input type="number" data-bind="calibMin" min="0.4" max="3" step="0.2" value="0.8" aria-label="Espessura mínima calibrada" /> mm</span></div>
+                <input type="range" id="calibMin" data-bind="calibMin" min="0.4" max="3" step="0.2" value="0.8" />
+              </div>
+              <div class="ctl">
+                <div class="ctl-head"><label for="calibMax">Degrau escuro escolhido</label>
+                  <span class="val"><input type="number" data-bind="calibMax" min="1.2" max="5" step="0.2" value="3.2" aria-label="Espessura máxima calibrada" /> mm</span></div>
+                <input type="range" id="calibMax" data-bind="calibMax" min="1.2" max="5" step="0.2" value="3.2" />
+              </div>
+            </div>
+            <div class="btnrow">
+              <button class="btn" id="calib-apply" type="button">Aplicar como espessuras da peça</button>
+            </div>
+            <p class="hint" id="calib-note"></p>
+            <p class="panel-title">Compartilhar ajustes</p>
+            <p class="hint">Gera um link com todos os seus ajustes (sem a foto). Quem abrir o link vê as mesmas configurações e só precisa enviar a foto.</p>
+            <div class="btnrow">
+              <button class="btn" id="share-link" type="button">Copiar link com meus ajustes</button>
+            </div>
+          </section>
 
       <section class="tips" aria-labelledby="h-tips">
         <h2 id="h-tips">Dicas de impressão</h2>
@@ -667,10 +834,26 @@
           <h3>Enfeite: fio de nylon ou fita</h3>
             <p>O enfeite imprime <b>deitado ou em pé</b> — deitado é mais rápido e o furo fica mais resistente. Passe <b>fio de nylon ou fita</b> pelo furo da aba e pendure na árvore, na janela ou no retrovisor, onde a luz atravesse a foto.</p>
           </article>
+          <article class="tip">
+            <h3>Bola e globo: em pé, com brim generoso</h3>
+            <p>A esfera imprime <b>em pé, sem suportes</b>, apoiada no aro da abertura — use <b>brim de 8 mm</b> e camada de 0,12 mm. A boca de baixo recebe a velinha LED ou a base do globo. Só luz <b>LED fria</b>: o PLA amolece com calor.</p>
+          </article>
+          <article class="tip">
+            <h3>Colorida CMYK: quatro filamentos</h3>
+            <p>Imprima <b>Ciano, Magenta e Amarelo</b> em PLA colorido (quanto mais translúcido, melhor) e a camada <b>Branco</b> em PLA branco, todas deitadas, camada 0,12 mm e 100% sólido. Empilhe na base pelos pinos: luz → Branco → Amarelo → Magenta → Ciano → você. A cor muda com o filamento real: teste com a tira de calibração em cada cor.</p>
+          </article>
+          <article class="tip">
+            <h3>Calibre antes da peça grande</h3>
+            <p>Filamentos diferentes deixam passar quantidades diferentes de luz. A <b>tira de calibração</b> (cartão 7) leva poucos gramas e evita a peça principal sair lavada ou escura demais.</p>
+          </article>
+          <article class="tip">
+            <h3>Bases com LED, dimmer e bateria</h3>
+            <p>Use só <b>LED fria</b> e deixe folga entre a luz e a peça. Na base giratória, o rolamento é o <b>608</b> (22 × 8 × 7 mm, o de skate): encaixe com pressão leve. Bateria 18650 pede suporte com proteção — nunca solde direto na célula.</p>
+          </article>
         </div>
       </section>
 
-      <footer>Gerador de Litofania 3D <b>v1.2.0</b> — feito para imprimir em casa: foto → STL → luz atrás. Boa impressão!</footer>
+      <footer>Gerador de Litofania 3D <b>v1.3.0</b> — feito para imprimir em casa: foto → STL → luz atrás. Boa impressão!</footer>
     </div>
 
     <script>
@@ -682,7 +865,7 @@
       function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
       var STEPS = { baixa: 1.0, media: 0.6, alta: 0.4 };
-      var APP_VERSION = "1.2.0";
+      var APP_VERSION = "1.3.0";
       var DEFAULTS = {
         width: 120, minT: 0.8, maxT: 3.2, detail: "media",
         brightness: 0, contrast: 1, gamma: 1,
@@ -697,7 +880,14 @@
         supLed: true, supUsb: false,
         sqSide: 120, sqH: 100, sqPanels: "foto4",
         // impressora e impressao (v1.2.0)
-        printer: "p1s"
+        printer: "p1s",
+        // novidades v1.3.0
+        ballDia: 80, globeDia: 120, sphOpen: 135,
+        textOn: false, textStr: "Natal 2026", textMode: "relevo", textPos: "inferior", textSize: 5,
+        bgSmooth: 0, bgThresh: 100,
+        cropMargin: 45, cropL: 0, cropR: 0, cropT: 0, cropB: 0,
+        calibMin: 0.8, calibMax: 3.2,
+        supDimmer: false, supBateria: false, supMotor: false
       };
       // valores padrao de cada tipo de peca (aplicados ao trocar no seletor)
       var PRESETS = {
@@ -707,15 +897,30 @@
         chaveiro: { width: 50, minT: 1.2, maxT: 3.0, border: 4, detail: "alta", hole: false, cornerR: 6 },
         quadro:   { width: 120, minT: 0.8, maxT: 3.2, border: 12, detail: "media", hole: false },
         abajur:   { minT: 0.8, maxT: 3.0, detail: "media", hole: false, shadeDia: 120, shadeH: 100, shadeAngle: 360 },
-        enfeite:  { width: 70, minT: 1.0, maxT: 3.0, border: 4, detail: "alta", hole: false }
+        enfeite:  { width: 70, minT: 1.0, maxT: 3.0, border: 4, detail: "alta", hole: false },
+        bola:     { minT: 0.8, maxT: 3.0, detail: "media", hole: false, ballDia: 80, sphOpen: 135 },
+        globo:    { minT: 0.8, maxT: 3.0, detail: "media", hole: false, globeDia: 120, sphOpen: 135 },
+        cmyk:     { width: 110, minT: 0.8, maxT: 3.2, border: 8, detail: "media", hole: false },
+        duplo:    { width: 100, minT: 0.8, maxT: 3.2, border: 8, detail: "media", hole: false }
       };
-      var TYPE_NAMES = { plana: "plana", curva: "curva", ima: "ima-de-geladeira", chaveiro: "chaveiro", quadro: "quadro", abajur: "abajur", enfeite: "enfeite" };
+      var TYPE_NAMES = { plana: "plana", curva: "curva", ima: "ima-de-geladeira", chaveiro: "chaveiro", quadro: "quadro", abajur: "abajur", enfeite: "enfeite", bola: "bola-de-natal", globo: "globo", cmyk: "cmyk", duplo: "porta-retrato-duplo" };
       var TAB_R = 7, TAB_LIFT = 3.5, HOLE_R = 2.5; // aba do chaveiro: raio externo, centro acima do topo, furo de 5 mm
       var FRAME_RAISE = 2.4; // moldura do quadro: quanto ela sobe acima da espessura maxima
       var RING_H = 6, RING_RAISE = 1.1; // aneis de reforco do abajur
       var RIM_RAISE = 0.9; // borda reforcada do enfeite
       var state = Object.assign({}, DEFAULTS);
       var source = null; // {canvas, w, h, name}
+      var origSource = null; // foto sem recorte (para restaurar)
+      var source2 = null; // segunda foto (verso do porta-retrato duplo)
+      function isSphereType() { return state.type === "bola" || state.type === "globo"; }
+      function isWrapType() { return (state.type === "abajur" && state.shadeAngle >= 359) || isSphereType(); }
+      function sphParams() {
+        return {
+          R: (state.type === "bola" ? state.ballDia : state.globeDia) / 2,
+          thTop: SPHERE_TH_TOP,
+          thBot: state.sphOpen * Math.PI / 180
+        };
+      }
       var activeTab = "backlit";
       var glDirty = true;
 
@@ -788,27 +993,54 @@
 
       /* ---------------- image -> luminance ---------------- */
       var tmpCanvas = document.createElement("canvas");
-      function getLum(cols) {
-        var rows = Math.max(2, Math.round(cols * source.h / source.w));
+      function readPixels(cols, src) {
+        src = src || source;
+        var rows = Math.max(2, Math.round(cols * src.h / src.w));
         tmpCanvas.width = cols; tmpCanvas.height = rows;
         var ctx = tmpCanvas.getContext("2d", { willReadFrequently: true });
         ctx.save();
         if (state.mirror) { ctx.translate(cols, 0); ctx.scale(-1, 1); }
-        ctx.drawImage(source.canvas, 0, 0, cols, rows);
+        ctx.drawImage(src.canvas, 0, 0, cols, rows);
         ctx.restore();
-        var px = ctx.getImageData(0, 0, cols, rows).data;
+        return { px: ctx.getImageData(0, 0, cols, rows).data, rows: rows };
+      }
+      function adjustVal(v) {
+        v = (v - 0.5) * state.contrast + 0.5 + state.brightness / 100;
+        v = clamp(v, 0, 1);
+        if (state.gamma !== 1) v = Math.pow(v, state.gamma);
+        if (state.invert) v = 1 - v;
+        return v;
+      }
+      function getLum(cols, src) {
+        var rd = readPixels(cols, src), px = rd.px, rows = rd.rows;
         var lum = new Float32Array(cols * rows);
-        var b = state.brightness / 100, ct = state.contrast, gm = state.gamma;
         for (var i = 0, p = 0; i < lum.length; i++, p += 4) {
-          var v = (0.2126 * px[p] + 0.7152 * px[p + 1] + 0.0722 * px[p + 2]) / 255;
-          v = (v - 0.5) * ct + 0.5 + b;
-          v = clamp(v, 0, 1);
-          if (gm !== 1) v = Math.pow(v, gm);
-          if (state.invert) v = 1 - v;
-          lum[i] = v;
+          lum[i] = adjustVal((0.2126 * px[p] + 0.7152 * px[p + 1] + 0.0722 * px[p + 2]) / 255);
         }
         if (state.smooth) lum = blur3(lum, cols, rows);
+        if (state.bgSmooth > 0 || state.bgThresh < 100)
+          lum = flattenBackground(lum, cols, rows, state.bgSmooth / 100, state.bgThresh / 100);
         return { data: lum, cols: cols, rows: rows };
+      }
+      function getRGB(cols, src) {
+        var rd = readPixels(cols, src), px = rd.px, rows = rd.rows;
+        var r = new Float32Array(cols * rows), g = new Float32Array(cols * rows), b = new Float32Array(cols * rows);
+        for (var i = 0, p = 0; i < r.length; i++, p += 4) {
+          r[i] = adjustVal(px[p] / 255); g[i] = adjustVal(px[p + 1] / 255); b[i] = adjustVal(px[p + 2] / 255);
+        }
+        if (state.smooth) { r = blur3(r, cols, rows); g = blur3(g, cols, rows); b = blur3(b, cols, rows); }
+        return { r: r, g: g, b: b, cols: cols, rows: rows };
+      }
+      // planos CMYK da foto (com "rich black": um pouco de CMY sob o K p/ pretos mais fundos)
+      function cmykPlanes(cols) {
+        var cmyk = rgbToCmyk(getRGB(cols));
+        for (var i = 0; i < cmyk.k.length; i++) {
+          var k = cmyk.k[i];
+          cmyk.c[i] = Math.min(1, cmyk.c[i] + 0.35 * k);
+          cmyk.m[i] = Math.min(1, cmyk.m[i] + 0.35 * k);
+          cmyk.y[i] = Math.min(1, cmyk.y[i] + 0.35 * k);
+        }
+        return cmyk;
       }
       function blur3(src, cols, rows) {
         var out = new Float32Array(src.length);
@@ -843,6 +1075,18 @@
       // y: 0..domainH a partir da base). imgX0/imgY0/imgW/imgH = retangulo da foto.
       function dims() {
         var aspect = source.w / source.h;
+        if (isSphereType()) {
+          var SP = sphParams(), sd = sphereDomain(SP.R, SP.thTop, SP.thBot);
+          var imgH = sd.domainH;
+          var repeats = Math.max(1, Math.round(sd.domainW / (imgH * aspect)));
+          return {
+            height: imgH, totalW: 2 * (SP.R + state.maxT), totalH: sphereHeight(SP.R, SP.thTop, SP.thBot, state.maxT),
+            domainW: sd.domainW, domainH: sd.domainH,
+            imgX0: 0, imgY0: 0, imgW: sd.domainW, imgH: imgH,
+            repeats: repeats, phase: 0.5 - 0.5 * repeats, R: SP.R, thTop: SP.thTop, thBot: SP.thBot,
+            photoHmm: (sd.domainW / repeats) / aspect
+          };
+        }
         if (state.type === "abajur") {
           var arc = Math.PI * state.shadeDia * state.shadeAngle / 360;
           var ringH = state.shadeRings ? RING_H : 0;
@@ -886,6 +1130,11 @@
       }
       // coordenadas da foto (u: 0..1 esq->dir, vTop: 0..1 topo->base) num ponto do dominio
       function uvFor(xmm, ymm, d) {
+        if (isSphereType()) {
+          var u = (xmm / d.domainW) * d.repeats + d.phase;
+          var scale = clamp(d.domainH / d.photoHmm, 0.7, 1.4);
+          return [u - Math.floor(u), clamp(0.5 + (0.5 - ymm / d.domainH) * scale, 0.001, 0.999)];
+        }
         if (state.type === "abajur") {
           var u = (xmm / d.domainW) * d.repeats + d.phase;
           return [u - Math.floor(u), 1 - (ymm - d.imgY0) / d.imgH];
@@ -970,9 +1219,43 @@
         return null;
       }
       // espessura da frente (relevo) num ponto do dominio
+      var textCache = { key: "", layout: null };
+      function textLayoutCached() {
+        var size = state.textSize;
+        var key = state.textStr + "|" + size;
+        if (textCache.key !== key) {
+          textCache = { key: key, layout: textLayout(state.textStr || "", size) };
+        }
+        return textCache.layout;
+      }
+      function textAdjust(t, xmm, ymm, d) {
+        if (!state.textOn || !state.textStr) return t;
+        var b = state.border;
+        var inBand = state.textPos === "superior" ? ymm > d.totalH - b : ymm < b;
+        if (!inBand) return t;
+        var lay = textLayoutCached();
+        if (!lay.segs.length) return t;
+        var maxW = d.totalW - 4;
+        var sc = lay.width > maxW ? maxW / lay.width : 1;
+        var x0 = (d.totalW - lay.width * sc) / 2;
+        var bandY0 = state.textPos === "superior" ? d.totalH - b : 0;
+        var y0 = bandY0 + (b - state.textSize * sc) / 2;
+        var cov = textCoverage(lay.segs, (xmm - x0) / sc, (ymm - y0) / sc, 0.09 * state.textSize + 0.15);
+        if (cov <= 0) return t;
+        if (state.textMode === "gravado") return Math.max(1.0, t - 0.7 * cov);
+        return t + 0.7 * cov;
+      }
       function frontThickness(lum, xmm, ymm, d) {
         var uv = uvFor(xmm, ymm, d);
         var t = thicknessAt(lum, uv[0], uv[1]);
+        if (isSphereType()) {
+          var ds2 = Math.min(xmm, d.domainW - xmm); // filete da emenda atras
+          if (ds2 < 2.2) t = Math.max(t, state.maxT + 0.7 * (1 - ds2 / 2.2));
+          var ed = Math.min(ymm, d.domainH - ymm); // aro reforcado nas bordas (some em 3 mm)
+          t = Math.max(t, state.minT + (state.maxT + 0.8 - state.minT) * (1 - smoothstep(0, 3, ed)));
+          return t;
+        }
+
         if (state.type === "chaveiro") { // aba na espessura maxima, bem reforcada
           var tdx = xmm - d.totalW / 2, tdy = ymm - (d.totalH + TAB_LIFT);
           if (tdx * tdx + tdy * tdy <= TAB_R * TAB_R) t = state.maxT;
@@ -1005,6 +1288,8 @@
             if (rf > 0) t = Math.max(t, state.maxT + RIM_RAISE * rf);
           }
         }
+        if (state.type === "plana" || state.type === "quadro" || state.type === "ima" || state.type === "duplo")
+          t = textAdjust(t, xmm, ymm, d);
         return t;
       }
       // deslocamento do verso: bolsos do ima escavados (+) e pes do quadro p/ tras (-)
@@ -1034,8 +1319,81 @@
       }
 
       /* ---------------- backlit preview ---------------- */
+      function renderBacklitSphere(cv, d) {
+        var SP = sphParams(), Rr = SP.R + state.maxT;
+        var lift = (state.maxT + 0.8) * Math.abs(Math.cos(SP.thBot));
+        var Htot = sphereHeight(SP.R, SP.thTop, SP.thBot, state.maxT) + (state.type === "bola" ? sphereLugExtra() : 0);
+        var viewW = 2 * Rr;
+        var cw = 480, ch = Math.round(cw * Htot / viewW);
+        if (ch > 620) { ch = 620; cw = Math.round(ch * viewW / Htot); }
+        cv.width = cw; cv.height = ch;
+        cv.style.aspectRatio = cw + " / " + ch;
+        cv.style.boxShadow = "none";
+        var lum = getLum(Math.max(90, Math.round(440 / d.repeats)));
+        var ctx = cv.getContext("2d");
+        var img = ctx.createImageData(cw, ch), data = img.data;
+        var range = state.maxT - state.minT, light = state.light / 100;
+        var zc = -SP.R * Math.cos(SP.thBot) + lift; // centro da esfera
+        for (var py = 0; py < ch; py++) {
+          var z = (1 - (py + 0.5) / ch) * Htot;
+          var dz = z - zc;
+          for (var pxI = 0; pxI < cw; pxI++) {
+            var idx = (py * cw + pxI) * 4;
+            var x = ((pxI + 0.5) / cw * 2 - 1) * Rr;
+            var r2 = x * x + dz * dz;
+            if (r2 > Rr * Rr) { data[idx + 3] = 0; continue; }
+            var th = Math.acos(clamp(dz / Rr, -1, 1));
+            if (th > SP.thBot) { data[idx + 3] = 0; continue; }
+            var sinTh = Math.max(0.02, Math.sin(th));
+            var phi = Math.asin(clamp(x / (Rr * sinTh), -1, 1));
+            var shadeFactor = 0.38 + 0.62 * Math.cos(phi);
+            var t;
+            if (th < SP.thTop) t = state.maxT + 0.4; // tampa
+            else {
+              var xmm = (phi / (2 * Math.PI) + 0.5) * d.domainW;
+              var ymm = (SP.thBot - th) / (SP.thBot - SP.thTop) * d.domainH;
+              t = frontThickness(lum, xmm, ymm, d);
+            }
+            var n = range > 0 ? (t - state.minT) / range : 0;
+            var trans = Math.pow(0.09, clamp(n, 0, 1.7)) * light * shadeFactor;
+            data[idx] = clamp(16 + 255 * trans, 0, 255);
+            data[idx + 1] = clamp(11 + 216 * trans, 0, 255);
+            data[idx + 2] = clamp(7 + 158 * trans, 0, 255);
+            data[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+      function renderBacklitCmyk(cv, d) {
+        var viewW = d.domainW;
+        var cw = 480, ch = Math.round(cw * d.domainH / viewW);
+        if (ch > 620) { ch = 620; cw = Math.round(ch * viewW / d.domainH); }
+        cv.width = cw; cv.height = ch;
+        cv.style.aspectRatio = cw + " / " + ch;
+        cv.style.boxShadow = "";
+        var sim = simulateCmyk(getRGB(240));
+        var tmp = document.createElement("canvas");
+        tmp.width = sim.cols; tmp.height = sim.rows;
+        var tctx = tmp.getContext("2d");
+        var img = tctx.createImageData(sim.cols, sim.rows), data = img.data;
+        var light = state.light / 100;
+        for (var i = 0, p = 0; i < sim.r.length; i++, p += 4) {
+          data[p] = clamp(sim.r[i] * 255 * light, 0, 255);
+          data[p + 1] = clamp(sim.g[i] * 255 * light, 0, 255);
+          data[p + 2] = clamp(sim.b[i] * 255 * light, 0, 255);
+          data[p + 3] = 255;
+        }
+        tctx.putImageData(img, 0, 0);
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#3a2c1c"; ctx.fillRect(0, 0, cw, ch); // moldura das camadas
+        var bx = state.border / d.domainW * cw, by = state.border / d.domainH * ch;
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(tmp, bx, by, cw - 2 * bx, ch - 2 * by);
+      }
       function renderBacklit() {
         var d = dims();
+        if (isSphereType()) { renderBacklitSphere($("#backlit"), d); return; }
+        if (state.type === "cmyk") { renderBacklitCmyk($("#backlit"), d); return; }
         var isShade = state.type === "abajur";
         // abajur: vista de frente da cupula acesa (diametro x altura)
         var viewW = isShade ? state.shadeDia : d.domainW;
@@ -1091,7 +1449,7 @@
               else if (pd2 < (pocketR + 0.8) * (pocketR + 0.8)) trans *= 0.55;
             }
             // partes elevadas (moldura, aneis, borda) pegam um pouco de luz ambiente
-            var raised = clamp((t - state.maxT) / FRAME_RAISE, 0, 1) * shadeFactor;
+            var raised = clamp((t - state.maxT) / FRAME_RAISE, 0, 1.8) * shadeFactor;
             data[idx]     = clamp(16 + 255 * trans + 34 * raised, 0, 255);
             data[idx + 1] = clamp(11 + 216 * trans + 23 * raised, 0, 255);
             data[idx + 2] = clamp(7 + 158 * trans + 11 * raised, 0, 255);
@@ -1131,7 +1489,7 @@
         for (var j = 0; j < rr; j++) for (var i = 0; i < cc; i++) {
           if (cellIncluded(g, i, j)) { inc[j * cc + i] = 1; included++; }
         }
-        var wrapX = state.type === "abajur" && state.shadeAngle >= 359; // cilindro fecha na emenda
+        var wrapX = isWrapType(); // cilindro/esfera fecha na emenda
         for (var j2 = 0; j2 < rr; j2++) for (var i2 = 0; i2 < cc; i2++) {
           if (!inc[j2 * cc + i2]) continue;
           if ((i2 === 0 && !wrapX) || (i2 > 0 && !inc[j2 * cc + i2 - 1])) walls++;
@@ -1158,7 +1516,13 @@
         } else { depth = state.maxT; widthLbl = fmt(d.totalW, 0); }
         $("#st-dim").textContent = state.type === "abajur"
           ? "Ø " + fmt(state.shadeDia, 0) + " × " + fmt(state.shadeH, 0) + " mm · " + fmt(state.shadeAngle, 0) + "°"
-          : widthLbl + " × " + fmt(d.domainH, 0) + " × " + fmt(depth, 1) + " mm";
+          : isSphereType()
+            ? "Ø " + fmt(2 * (d.R + state.maxT), 0) + " × " + fmt(d.totalH + (state.type === "bola" ? sphereLugExtra() : 0), 0) + " mm · abertura Ø " + fmt(2 * sphereRimRadius(d.R, d.thBot), 0) + " mm"
+            : state.type === "cmyk"
+              ? fmt(d.totalW, 0) + " × " + fmt(d.domainH, 0) + " mm · 4 camadas + base"
+              : state.type === "duplo"
+                ? fmt(d.totalW + 16, 0) + " × " + fmt(d.totalH + 24, 0) + " mm · moldura + 2 painéis + base"
+                : widthLbl + " × " + fmt(d.domainH, 0) + " × " + fmt(depth, 1) + " mm";
         $("#st-mesh").textContent = g.cols + " × " + g.rows + " · " + fmt(g.stepX, 2) + " mm";
         $("#st-tri").textContent = ct.tris.toLocaleString("pt-BR");
         var mb = (84 + 50 * ct.tris) / 1e6;
@@ -1173,6 +1537,21 @@
           var shapeName = { redondo: "redondo", coracao: "coração", retangular: "retangular" }[state.ornamentShape];
           $("#height-hint").textContent = "Enfeite " + shapeName + " de " + fmt(d.totalW, 0) + " × " +
             fmt(d.domainH, 0) + " mm já contando a aba do furo.";
+        } else if (isSphereType()) {
+          $("#height-hint").textContent = (state.type === "bola" ? "Bola" : "Globo") + " de Ø " + fmt(2 * d.R, 0) +
+            " mm (externo Ø " + fmt(2 * (d.R + state.maxT), 0) + "), altura " + fmt(d.totalH, 0) +
+            " mm, abertura inferior de Ø " + fmt(2 * sphereRimRadius(d.R, d.thBot), 0) + " mm. A foto se repete " +
+            d.repeats + (d.repeats === 1 ? " vez" : " vezes") + " ao redor, com a emenda atrás.";
+          $("#sphere-info").textContent = state.type === "bola"
+            ? "Pendure pela argola e coloque uma velinha LED dentro, pela abertura de baixo. Imprima em pé com brim de 8 mm, sem suportes."
+            : "O globo apoia no aro da abertura ou na base redonda/giratória do painel de suporte. Use LED fria dentro, com folga.";
+        } else if (state.type === "cmyk") {
+          $("#height-hint").textContent = "Imagem de " + fmt(state.width, 0) + " × " + fmt(d.height, 0) +
+            " mm; cada camada mede " + fmt(d.totalW, 0) + " × " + fmt(d.domainH, 0) + " mm com a moldura dos pinos.";
+          $("#cmyk-info").textContent = "Filamentos: PLA branco (camada Branco/K), amarelo, magenta/rosa e ciano/azul — translúcidos funcionam melhor. Camadas deitadas, 0,12 mm, 100% sólido.";
+        } else if (state.type === "duplo") {
+          $("#height-hint").textContent = "Painéis de " + fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) +
+            " mm; conjunto com moldura e base: " + fmt(d.totalW + 16, 0) + " × " + fmt(d.totalH + 24, 0) + " mm.";
         } else if (state.type === "quadro") {
           $("#height-hint").textContent = "Imagem de " + fmt(state.width, 0) + " × " + fmt(d.height, 0) +
             " mm; quadrinho total de " + fmt(d.totalW, 0) + " × " + fmt(d.totalH, 0) + " mm com a moldura.";
@@ -1292,6 +1671,1477 @@
         }
         return new Blob([buf], { type: "model/stl" });
       }
+      /* ================= modulos v1.3.0 (esfera, cmyk, bases, ferramentas) ================= */
+
+      /* =====================================================================
+         Gerador de Litofania 3D v1.3.0 - MODULO ESFERA (bola de Natal + globo)
+         ---------------------------------------------------------------------
+         Geometria esferica para os tipos "bola" (bola de Natal com argola) e
+         "globo" (luminaria esferica de mesa, sem argola).
+
+         Convencoes (as mesmas do app):
+           - X = largura (centrado), Y = profundidade (frente +), Z = altura.
+           - A foto entra pelo dominio retangular ja usado no pipeline de grade:
+               x em [0, 2*pi*R]            (volta completa, com wrap na emenda)
+               y em [0, R*(thBot - thTop)] (arco polar, da abertura ao topo)
+           - A espessura t (minT..maxT) vira raio externo R+t; o verso e a
+             esfera interna de raio R (lisa, sem relevo).
+           - Angulos thTop/thBot sao ANGULOS POLARES em RADIANOS, medidos a
+             partir do polo superior (0 = topo, pi/2 = equador, pi = base).
+             Os valores de state na interface ficam em graus e sao convertidos
+             na integracao (graus * pi/180).
+
+         Abertura inferior e overhang (decisao de projeto):
+           - thBot = 135 graus (padrao): a parede no aro inferior faz 45 graus
+             com a vertical (overhang de 45 graus). E o limite classico do FDM
+             sem suporte: imprime em pe sobre o aro, com brim de 5-8 mm e boa
+             ventilacao nas primeiras camadas. A abertura fica com raio interno
+             R*sin(135) = 0,707*R (Ø ~113 mm num globo R=60: cabe puck LED).
+           - thBot = 120 graus: overhang de 30 graus (bem mais seguro), mas a
+             esfera fica menos completa (parece uma cupula de 2/3) e a abertura
+             cresce para 0,866*R. Bom para globo grande ou filamento dificil.
+           - thBot = 150 graus: esfera quase inteira, abertura de 0,5*R, mas o
+             overhang sobe para 60 graus: exige brim largo, velocidade baixa nas
+             primeiras camadas e pode pedir suporte interno removivel. Oferecer
+             como opcao avancada, nao como padrao.
+           Faixa sugerida na interface: 120..150 graus, padrao 135.
+
+         Topo:
+           - A foto para em thTop (padrao ~18 graus). Acima disso a deformacao
+             equiretangular comprime demais a imagem (os pixels viram cunhas).
+           - O buraco do topo e fechado por uma TAMPA que continua a esfera ate
+             o polo (calota esferica de espessura uniforme), com uma faixa de
+             sobreposicao sobre a casca principal. A tampa e um casco fechado
+             separado: o fatiador une os cascos que se sobrepoem.
+           - Na bola, a tampa ganha uma ARGOLA vertical (toro no plano XZ) com
+             um pequeno boss cilindrico de reforco, para passar o cordao.
+
+         Base de impressao:
+           - sphereVertex desloca o Z para o aro inferior INTERNO ficar em z=0.
+             O aro externo (R+t) desce t*cos(thBot) abaixo disso (cos e negativo
+             para thBot > 90 graus), no maximo ~2,3 mm com maxT=3,2 e 135 graus.
+             sphereSoupTest ja entrega a malha transladada com o ponto mais
+             baixo em z=0 (pronta para a mesa); na integracao com o pipeline do
+             app, faca o mesmo com soupTranslate(soup, 0, 0, -soupBBox(soup).min[2]).
+
+         Dependencias: usa os helpers de malha do app (soupNew, soupTri,
+         soupMerge, soupTranslate, soupBBox), que precisam existir no escopo
+         global. Sem outras dependencias. Codigo em ES5 (var/function), como o
+         restante do app, para poder ser colado no index.html na integracao.
+         ===================================================================== */
+
+      // Padroes do modulo (radianos). A interface trabalha em graus.
+      var SPHERE_TH_TOP = 18 * Math.PI / 180;   // onde a foto para (perto do polo)
+      var SPHERE_TH_BOT = 135 * Math.PI / 180;  // abertura inferior (overhang 45 graus)
+      var SPHERE_CAP_OVERLAP = 6 * Math.PI / 180; // faixa da tampa sobre a casca
+      var SPHERE_LUG_R = 7;                     // raio maior da argola (mm)
+      var SPHERE_LUG_TUBE = 2.2;                // raio do tubo da argola (mm)
+
+      // limita um valor ao intervalo [a, b]
+      function sphereClamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+      // raio (interno) da abertura inferior: R*sin(thBot).
+      // O raio externo do aro e (R+t)*sin(thBot); o diametro livre da abertura
+      // (por onde entra a luz/LED) e 2*sphereRimRadius(R, thBot).
+      function sphereRimRadius(R, thBot) { return R * Math.sin(thBot); }
+
+      // altura total da peca SEM a argola, do ponto mais baixo do aro externo
+      // (com t = maxT) ate o polo externo da tampa (tampa com espessura maxT):
+      //   topo = (R+maxT) - R*cos(thBot)   (polo, ja com o deslocamento de Z)
+      //   base = maxT*cos(thBot)           (aro externo, abaixo do aro interno)
+      //   altura = topo - base = (R+maxT)*(1 - cos(thBot))
+      // thTop nao altera a altura (a tampa continua a esfera ate o polo); ele so
+      // marca onde a foto para. O parametro fica na assinatura por simetria com
+      // as demais funcoes e para validacao futura.
+      function sphereHeight(R, thTop, thBot, maxT) {
+        return (R + maxT) * (1 - Math.cos(thBot));
+      }
+
+      // altura extra que a argola acrescenta acima do polo da tampa:
+      // centro do toro em zTopo + lugR, topo do toro em centro + lugR + tubo.
+      function sphereLugExtra(lugR, lugTube) {
+        return 2 * (lugR == null ? SPHERE_LUG_R : lugR) +
+               (lugTube == null ? SPHERE_LUG_TUBE : lugTube);
+      }
+
+      // dimensoes do dominio retangular da esfera (para dims() na integracao)
+      function sphereDomain(R, thTop, thBot) {
+        return { domainW: 2 * Math.PI * R, domainH: R * (thBot - thTop) };
+      }
+
+      // Mapeia um ponto do dominio (x, y) para 3D sobre a esfera.
+      //   R        raio interno da esfera (mm)
+      //   thTop    angulo polar do topo da foto (rad, ~18 graus)
+      //   thBot    angulo polar da abertura inferior (rad, padrao 135 graus)
+      //   x, y     ponto no dominio: x em [0, domainW], y em [0, domainH]
+      //            (y=0 na abertura inferior, y=domainH no topo da foto)
+      //   t        espessura da litofania neste ponto (minT..maxT)
+      //   domainW  largura do dominio = 2*pi*R
+      //   domainH  altura do dominio = R*(thBot - thTop)
+      //   front    true = face externa (raio R+t, com relevo);
+      //            false = face interna (raio R, lisa)
+      // Retorna [x, y, z] com a frente da foto em +Y e o aro inferior interno
+      // em z=0. A emenda (x=0 e x=domainW) cai exatamente no mesmo ponto
+      // (phi = pi, atras), para o wrap fechar sem fresta nem vertice duplicado.
+      function sphereVertex(R, thTop, thBot, x, y, t, domainW, domainH, front) {
+        var v = domainH > 0 ? sphereClamp(y / domainH, 0, 1) : 0;
+        var th = thBot + v * (thTop - thBot); // y=0 -> thBot; y=domainH -> thTop
+        var u = domainW > 0 ? x / domainW : 0;
+        var phi;
+        if (u <= 0 || u >= 1) phi = Math.PI; // emenda exata atras (como o abajur)
+        else phi = (u - 0.5) * 2 * Math.PI;  // centro da foto (u=0,5) em +Y
+        var r = R + (front ? Math.max(0, t) : 0);
+        var s = r * Math.sin(th);
+        return [s * Math.sin(phi), s * Math.cos(phi), r * Math.cos(th) - R * Math.cos(thBot)];
+      }
+
+      // ponto da calota da tampa (esfera de raio r, angulo polar th, azimute phi)
+      // com o mesmo deslocamento de Z de sphereVertex (aro interno em z=0)
+      function sphereCapPoint(R, thBot, r, th, phi) {
+        var s = r * Math.sin(th);
+        return [s * Math.sin(phi), s * Math.cos(phi), r * Math.cos(th) - R * Math.cos(thBot)];
+      }
+
+      // Tampa que fecha o buraco do topo: calota esferica de espessura uniforme
+      // do polo ate thTop + sobreposicao, com face inferior (esfera interna) e
+      // parede anular na borda inferior. E um casco fechado; a faixa de
+      // sobreposicao fica por cima da casca principal e o fatiador une os dois.
+      //   R      raio interno da esfera (mm)
+      //   thTop  angulo polar onde a foto para (rad)
+      //   opts   { thBot: rad (padrao 135 graus), thick: espessura da tampa
+      //            (padrao 2,8; na integracao usar state.maxT), seg: segmentos
+      //            ao redor (padrao 128), rings: aneis do polo a borda (padrao
+      //            10), overlap: sobreposicao em rad (padrao 6 graus),
+      //            lug: true adiciona argola + boss (bola de Natal),
+      //            lugR/lugTube: raios da argola (padrao 7 / 2,2 mm) }
+      // Retorna uma soup (casco da tampa; com lug, mais os cascos fechados da
+      // argola e do boss, todos sobrepostos para o fatiador unir).
+      function sphereCapSoup(R, thTop, opts) {
+        opts = opts || {};
+        var thBot = opts.thBot == null ? SPHERE_TH_BOT : opts.thBot;
+        var thick = opts.thick == null ? 2.8 : Math.max(0.8, opts.thick);
+        var seg = Math.max(24, Math.round(opts.seg == null ? 128 : opts.seg));
+        var rings = Math.max(3, Math.round(opts.rings == null ? 10 : opts.rings));
+        var overlap = opts.overlap == null ? SPHERE_CAP_OVERLAP : opts.overlap;
+        var thEdge = Math.min(Math.PI / 2, thTop + overlap); // borda inferior da tampa
+        var rOut = R + thick, rIn = R;
+        var s = soupNew();
+        var m, k;
+
+        // vertices dos aneis (k=1..rings); o polo e um vertice unico (leque)
+        function ringPt(r, k2, m2) {
+          var th = thEdge * k2 / rings;
+          var phi = (m2 % seg) / seg * 2 * Math.PI;
+          return sphereCapPoint(R, thBot, r, th, phi);
+        }
+        var poleOut = sphereCapPoint(R, thBot, rOut, 0, 0);
+        var poleIn = sphereCapPoint(R, thBot, rIn, 0, 0);
+
+        // face externa (normal para fora): leque do polo + quads entre aneis
+        for (m = 0; m < seg; m++) soupTri(s, poleOut, ringPt(rOut, 1, m + 1), ringPt(rOut, 1, m));
+        for (k = 1; k < rings; k++) {
+          for (m = 0; m < seg; m++) {
+            var a = ringPt(rOut, k, m), b = ringPt(rOut, k, m + 1);
+            var c = ringPt(rOut, k + 1, m + 1), d = ringPt(rOut, k + 1, m);
+            soupTri(s, a, b, c); soupTri(s, a, c, d);
+          }
+        }
+        // face interna (normal para o centro da esfera): enrolamento invertido
+        for (m = 0; m < seg; m++) soupTri(s, poleIn, ringPt(rIn, 1, m), ringPt(rIn, 1, m + 1));
+        for (k = 1; k < rings; k++) {
+          for (m = 0; m < seg; m++) {
+            var a2 = ringPt(rIn, k, m), b2 = ringPt(rIn, k, m + 1);
+            var c2 = ringPt(rIn, k + 1, m + 1), d2 = ringPt(rIn, k + 1, m);
+            soupTri(s, a2, c2, b2); soupTri(s, a2, d2, c2);
+          }
+        }
+        // parede anular na borda inferior (liga externo e interno em thEdge)
+        for (m = 0; m < seg; m++) {
+          var o0 = ringPt(rOut, rings, m), o1 = ringPt(rOut, rings, m + 1);
+          var i0 = ringPt(rIn, rings, m), i1 = ringPt(rIn, rings, m + 1);
+          soupTri(s, o0, o1, i1); soupTri(s, o0, i1, i0);
+        }
+
+        if (opts.lug) {
+          var lugR = opts.lugR == null ? SPHERE_LUG_R : opts.lugR;
+          var lugTube = opts.lugTube == null ? SPHERE_LUG_TUBE : opts.lugTube;
+          var zTop = poleOut[2]; // polo externo da tampa
+          // centro do toro: o ponto mais baixo do circulo maior toca o polo,
+          // ou seja, a metade inferior do tubo fica embutida na tampa
+          var zc = zTop + lugR;
+          soupMerge(s, sphereTorusSoup(lugR, lugTube, zc, 48, 20));
+          // boss cilindrico de reforco entre a tampa e a argola (parece a
+          // "tampinha" metalica da bola de Natal e distribui o esforco do cordao)
+          var bossR = Math.max(2.6, lugTube + 1.0);
+          soupMerge(s, sphereBossSoup(bossR, zTop - thick * 0.7, zTop + lugTube + 0.6, 32));
+        }
+        return s;
+      }
+
+      // toro vertical no plano XZ (argola da bola de Natal), casco fechado.
+      // Centro em (0, 0, zc); raio maior lugR, raio do tubo lugTube.
+      function sphereTorusSoup(lugR, lugTube, zc, segA, segB) {
+        var s = soupNew();
+        function pt(a, b) {
+          var al = (a % segA) / segA * 2 * Math.PI; // ao redor do circulo maior
+          var be = (b % segB) / segB * 2 * Math.PI; // ao redor do tubo
+          var sa = Math.sin(al), ca = Math.cos(al);
+          var rr = lugR + lugTube * Math.cos(be);
+          return [rr * sa, lugTube * Math.sin(be), zc + rr * ca];
+        }
+        for (var a = 0; a < segA; a++) {
+          for (var b = 0; b < segB; b++) {
+            var p00 = pt(a, b), p10 = pt(a + 1, b), p11 = pt(a + 1, b + 1), p01 = pt(a, b + 1);
+            soupTri(s, p00, p10, p11); soupTri(s, p00, p11, p01);
+          }
+        }
+        return s;
+      }
+
+      // cilindro vertical fechado (boss da argola), de z0 ate z1, raio rb
+      function sphereBossSoup(rb, z0, z1, seg) {
+        var s = soupNew();
+        function pt(m, z) {
+          var phi = (m % seg) / seg * 2 * Math.PI;
+          return [rb * Math.sin(phi), rb * Math.cos(phi), z];
+        }
+        var cTop = [0, 0, z1], cBot = [0, 0, z0];
+        for (var m = 0; m < seg; m++) {
+          var a = pt(m, z0), b = pt(m + 1, z0), c = pt(m + 1, z1), d = pt(m, z1);
+          soupTri(s, a, c, b); soupTri(s, a, d, c);       // lateral (normal para fora)
+          soupTri(s, cTop, c, d);                          // topo (normal +Z)
+          soupTri(s, cBot, a, b);                          // base (normal -Z)
+        }
+        return s;
+      }
+
+      // Esfera completa para TESTE/validacao da geometria: grade frente/verso
+      // com wrap na emenda, paredes nos aros superior e inferior e a tampa.
+      // A integracao com o app usara o pipeline de grade existente
+      // (buildPieceSoup + sphereVertex em vertexPos); esta funcao prova que a
+      // geometria fecha, com o mesmo enrolamento de triangulos do app.
+      //   R        raio interno (mm)
+      //   thTop/thBot  angulos polares (rad)
+      //   thickFn  function(x, y, domainW, domainH) -> espessura t (mm).
+      //            Deve ser periodica em x (t(0,y) == t(domainW,y)) para a
+      //            emenda nao criar degrau; aqui a coluna da emenda reusa a
+      //            coluna 0, entao o fechamento e exato de qualquer forma.
+      //   step     passo da grade no dominio (mm)
+      //   opts     { lug: bool, capThick: espessura da tampa (padrao 2,8) }
+      // Retorna a soup ja transladada com o ponto mais baixo em z=0.
+      function sphereSoupTest(R, thTop, thBot, thickFn, step, opts) {
+        opts = opts || {};
+        var dom = sphereDomain(R, thTop, thBot);
+        var W = dom.domainW, H = dom.domainH;
+        var nu = Math.max(24, Math.round(W / step));       // celulas ao redor (wrap)
+        var nv = Math.max(8, Math.round(H / step));        // celulas na vertical
+        var sx = W / nu, sy = H / nv;
+        var s = soupNew();
+        var i, j;
+
+        // vertices em cache: frente (externo) e verso (interno), i com wrap
+        var front = [], back = [];
+        for (j = 0; j <= nv; j++) {
+          front.push([]); back.push([]);
+          for (i = 0; i < nu; i++) {
+            var x = i * sx, y = j * sy;
+            var t = thickFn ? thickFn(x, y, W, H) : 2.0;
+            if (!(t >= 0.4)) t = 0.4; // nunca zera a parede (evita degenerados)
+            front[j].push(sphereVertex(R, thTop, thBot, x, y, t, W, H, true));
+            back[j].push(sphereVertex(R, thTop, thBot, x, y, t, W, H, false));
+          }
+        }
+
+        for (j = 0; j < nv; j++) {
+          for (i = 0; i < nu; i++) {
+            var i1 = (i + 1) % nu; // wrap: a ultima coluna liga na primeira
+            var A = front[j][i], B = front[j][i1], C = front[j + 1][i1], D = front[j + 1][i];
+            var A2 = back[j][i], B2 = back[j][i1], C2 = back[j + 1][i1], D2 = back[j + 1][i];
+            soupTri(s, A, D, C); soupTri(s, A, C, B);       // frente (relevo)
+            soupTri(s, A2, B2, C2); soupTri(s, A2, C2, D2); // verso (liso)
+            if (j === 0) { // parede do aro inferior (abertura)
+              soupTri(s, A, B, B2); soupTri(s, A, B2, A2);
+            }
+            if (j === nv - 1) { // parede do aro superior (sob a tampa)
+              soupTri(s, C, D, D2); soupTri(s, C, D2, C2);
+            }
+            // sem paredes laterais: o wrap fecha a emenda
+          }
+        }
+
+        soupMerge(s, sphereCapSoup(R, thTop, {
+          thBot: thBot,
+          thick: opts.capThick == null ? 2.8 : opts.capThick,
+          lug: !!opts.lug,
+          seg: Math.max(72, nu)
+        }));
+
+        // base de impressao: ponto mais baixo (aro externo) em z=0
+        var bb = soupBBox(s);
+        if (bb.min[2] !== 0) s = soupTranslate(s, 0, 0, -bb.min[2]);
+        return s;
+      }
+
+      // exportacao para o teste em Node (no navegador, module nao existe e as
+      // funcoes ficam no escopo global do script, como o restante do app)
+
+      /* =====================================================================
+         cmyk.js — Módulo de litofania colorida CMYK (4 camadas) — v1.3.0
+         Gerador de Litofania 3D (karniello/gerador-litofania-3d)
+
+         MÉTODO
+         ------
+         Uma fonte de luz branca atrás da peça atravessa 4 camadas empilhadas
+         de PLA translúcido. Cada camada é uma litofania do seu canal CMYK:
+         onde o canal é forte, a camada é mais grossa e bloqueia mais luz
+         daquela cor complementar.
+
+           Ciano    (filamento ciano/azul translúcido)  -> bloqueia o vermelho
+           Magenta  (filamento magenta/rosa translúcido) -> bloqueia o verde
+           Amarelo  (filamento amarelo translúcido)      -> bloqueia o azul
+           Branco/K (filamento branco comum)             -> atenua TODAS as
+              cores; a espessura faz o papel do preto, igual à litofania
+              comum em branco (mais grosso = mais escuro).
+
+         ORDEM DE EMPILHAMENTO (da luz para o observador):
+           luz -> Branco/K -> Amarelo -> Magenta -> Ciano -> observador
+         O Branco/K fica perto da luz para difundir a luz primeiro (suaviza
+         pontos quentes do LED) e as camadas coloridas filtram depois.
+
+         ESPESSURAS (mm), proporcionais ao valor do canal v em [0,1]:
+           C, M, Y:  t = 0,4 + v * 1,4   (0,4 .. 1,8 mm)
+           K:        t = 0,8 + v * 1,6   (0,8 .. 2,4 mm)
+         A moldura de borda de cada camada tem 1,2 mm constantes e 4 furos
+         de registro Ø3,4 mm nos cantos. A base tem 4 pinos Ø3 mm nos
+         mesmos centros: as camadas encaixam nos pinos e ficam alinhadas.
+
+         GEOMETRIA (mesma convenção do app)
+         ----------------------------------
+         X = largura (centrado em 0), Y = profundidade, Z = altura, base
+         em Z=0. As camadas são entregues DEITADAS (foto para cima, Z =
+         espessura, Y de 0 até H+2*border); a integração gira a pilha para
+         imprimir/exibir em pé. A linha 0 do plano da foto é o TOPO da
+         imagem (Y máximo), como no getLum do app.
+
+         DEPENDÊNCIAS
+         ------------
+         Usa os helpers de malha do index.html: soupGrid, soupNew, soupTri,
+         soupMerge, insideRoundRect. No navegador, cole este arquivo no
+         mesmo escopo dos helpers (ou exponha-os); no Node, o teste os
+         coloca em globalThis antes do require.
+
+         SIMULAÇÃO
+         ---------
+         simulateCmyk() é uma APROXIMAÇÃO para prévia na tela: cada camada
+         transmite T = exp(-alfa * t), com alfa_C = alfa_M = alfa_Y = 1,9
+         e alfa_K = 0,55 (o branco atenua todos os canais). O resultado é
+         normalizado pela transmissão da pilha "em branco" (todos os canais
+         em 0), como uma exposição automática: branco puro vira 1. Limites
+         honestos: filamentos reais variam (pigmento, marca, temperatura);
+         o preto só de K sai cinza bem escuro, não preto absoluto — para
+         pretos mais fundos, a integração pode somar CMY sob o K (rich
+         black). A prévia serve para conferir cor/contraste, não é
+         colorimetria.
+         ===================================================================== */
+
+      // ---- constantes do módulo -------------------------------------------
+      var CMYK_FRAME_T = 1.2;      // espessura da moldura de borda (mm)
+      var CMYK_HOLE_R = 1.7;       // raio dos furos de registro (Ø3,4 mm)
+      var CMYK_PIN_R = 1.5;        // raio dos pinos da base (Ø3 mm)
+      var CMYK_BASE_T = 3.0;       // espessura da placa base (mm)
+      var CMYK_RIM_H = 1.5;        // altura extra do aro perimetral (mm)
+      var CMYK_RIM_W = 2.5;        // largura do aro / margem da base (mm)
+      var CMYK_MIN_WALL = 0.35;    // parede mínima das camadas (mm)
+      var CMYK_ALPHA = { c: 1.9, m: 1.9, y: 1.9, k: 0.55 };
+
+      // Metadados das camadas NA ORDEM DE EMPILHAMENTO (luz -> observador).
+      var CMYK_LAYERS = [
+        { id: "k", nome: "Branco/K", filamento: "PLA branco (o mesmo da litofania comum)" },
+        { id: "y", nome: "Amarelo", filamento: "PLA amarelo translúcido" },
+        { id: "m", nome: "Magenta", filamento: "PLA magenta/rosa translúcido" },
+        { id: "c", nome: "Ciano", filamento: "PLA ciano/azul translúcido" }
+      ];
+
+      // ---- conversão RGB -> CMYK ------------------------------------------
+      // rgb = { r, g, b, cols, rows } com Float32Array em [0,1] (saída do
+      // futuro getRGB, já com brilho/contraste/gama aplicados).
+      // K = 1 - max(R,G,B); C = (1-R-K)/(1-K) etc., com guarda para K=1
+      // (preto puro: C=M=Y=0, só o K trabalha).
+      function rgbToCmyk(rgb) {
+        var n = rgb.cols * rgb.rows;
+        var c = new Float32Array(n), m = new Float32Array(n),
+            y = new Float32Array(n), k = new Float32Array(n);
+        for (var i = 0; i < n; i++) {
+          var r = rgb.r[i], g = rgb.g[i], b = rgb.b[i];
+          var mx = Math.max(r, Math.max(g, b));
+          var kk = 1 - mx;
+          k[i] = kk;
+          if (kk >= 1) { c[i] = 0; m[i] = 0; y[i] = 0; }
+          else {
+            var d = 1 - kk;
+            c[i] = (1 - r - kk) / d;
+            m[i] = (1 - g - kk) / d;
+            y[i] = (1 - b - kk) / d;
+          }
+        }
+        return { c: c, m: m, y: y, k: k, cols: rgb.cols, rows: rgb.rows };
+      }
+
+      // ---- espessura por canal --------------------------------------------
+      // canal: "c" | "m" | "y" | "k"; v em [0,1]. Retorna mm.
+      function cmykThickness(canal, v) {
+        if (v < 0) v = 0; else if (v > 1) v = 1;
+        if (canal === "k") return 0.8 + v * 1.6;
+        return 0.4 + v * 1.4;
+      }
+
+      // Altura da pilha de molduras (4 x 1,2 mm) — é o que os pinos da base
+      // precisam atravessar. A integração passa este valor como stackH.
+      function cmykStackHeight() { return 4 * CMYK_FRAME_T; }
+
+      // ---- centros dos furos/pinos ----------------------------------------
+      // Retorna os 4 centros em coordenadas finais da peça (X centrado,
+      // Y de 0..H+2*border), centrados na moldura dos cantos: a border/2
+      // de cada borda.
+      function cmykHoleCenters(W, H, border) {
+        var x = W / 2 + border / 2;
+        var y0 = border / 2, y1 = H + 2 * border - border / 2;
+        return [
+          { x: -x, y: y0 }, { x: x, y: y0 },
+          { x: -x, y: y1 }, { x: x, y: y1 }
+        ];
+      }
+
+      // Amostragem bilinear de um plano cols x rows (linha 0 = topo).
+      // fx, fy em [0,1] sobre a área da foto; fy=0 é a base (Y mínimo).
+      function cmykSampleBilinear(plane, cols, rows, fx, fy) {
+        var px = fx * (cols - 1);
+        var py = (1 - fy) * (rows - 1); // linha 0 = topo da foto
+        if (px < 0) px = 0; else if (px > cols - 1) px = cols - 1;
+        if (py < 0) py = 0; else if (py > rows - 1) py = rows - 1;
+        var x0 = Math.floor(px), y0 = Math.floor(py);
+        var x1 = Math.min(x0 + 1, cols - 1), y1 = Math.min(y0 + 1, rows - 1);
+        var tx = px - x0, ty = py - y0;
+        var a = plane[y0 * cols + x0], b = plane[y0 * cols + x1];
+        var c = plane[y1 * cols + x0], d = plane[y1 * cols + x1];
+        return a * (1 - tx) * (1 - ty) + b * tx * (1 - ty) +
+               c * (1 - tx) * ty + d * tx * ty;
+      }
+
+      // ---- camada CMYK -----------------------------------------------------
+      // plane: Float32Array do canal (cols x rows). W, H: tamanho da foto
+      // em mm. border: largura da moldura (mm). canal: "c"|"m"|"y"|"k".
+      // step: passo da grade (mm); limitado a 0,85 para os furos Ø3,4
+      // sempre aparecerem na grade.
+      // Entrega a camada deitada: X centrado, Y 0..H+2*border, Z 0..t.
+      function buildCmykLayerSoup(plane, cols, rows, W, H, border, canal, step) {
+        var TW = W + 2 * border, TH = H + 2 * border;
+        var st = Math.min(step || 0.8, 0.85);
+        var holes = cmykHoleCenters(W, H, border);
+        // centros em coordenadas (u,v) do domínio da grade
+        var hu = [], hv = [];
+        for (var i = 0; i < 4; i++) {
+          hu.push(holes[i].x + TW / 2);
+          hv.push(holes[i].y);
+        }
+        var hr2 = CMYK_HOLE_R * CMYK_HOLE_R;
+        function inside(u, v) {
+          for (var j = 0; j < 4; j++) {
+            var du = u - hu[j], dv = v - hv[j];
+            if (du * du + dv * dv < hr2) return false; // dentro do furo
+          }
+          return true;
+        }
+        function top(u, v) {
+          var inPhoto = u >= border && u <= border + W &&
+                        v >= border && v <= border + H;
+          if (!inPhoto) return CMYK_FRAME_T;
+          var fx = (u - border) / W, fy = (v - border) / H;
+          var val = cmykSampleBilinear(plane, cols, rows, fx, fy);
+          return cmykThickness(canal, val);
+        }
+        return soupGrid({
+          u0: 0, u1: TW, v0: 0, v1: TH, step: st,
+          inside: inside,
+          top: top,
+          bot: function () { return 0; },
+          map: function (u, v, w) { return [u - TW / 2, v, w]; },
+          minWall: CMYK_MIN_WALL
+        });
+      }
+
+      // ---- base de empilhamento --------------------------------------------
+      // Placa de 3 mm com cantos arredondados, aro perimetral de 1,5 mm a
+      // mais (margem de 2,5 mm em volta da área das camadas: a pilha fica
+      // encaixada no rebaixo) e 4 pinos Ø3 mm nos centros dos furos.
+      // stackH: altura da pilha a atravessar (use cmykStackHeight()).
+      // Pino: exposto stackH+4 acima do topo da placa, embutido 1 mm nela.
+      function buildCmykBaseSoup(W, H, border, stackH) {
+        var TW = W + 2 * border, TH = H + 2 * border;
+        var BW = TW + 2 * CMYK_RIM_W, BH = TH + 2 * CMYK_RIM_W;
+        var hw = BW / 2, hd = BH / 2;
+        var radius = Math.min(4, border);
+        var plate = soupGrid({
+          u0: 0, u1: BW, v0: 0, v1: BH, step: 0.8,
+          inside: function (u, v) {
+            return insideRoundRect(u - hw, v - hd, hw, hd, radius);
+          },
+          top: function (u, v) {
+            var onRim = u < CMYK_RIM_W || u > BW - CMYK_RIM_W ||
+                        v < CMYK_RIM_W || v > BH - CMYK_RIM_W;
+            return CMYK_BASE_T + (onRim ? CMYK_RIM_H : 0);
+          },
+          bot: function () { return 0; },
+          // alinha com as camadas: X centrado, Y de -RIM_W até TH+RIM_W
+          map: function (u, v, w) { return [u - hw, v - CMYK_RIM_W, w]; },
+          minWall: 0.35
+        });
+        var base = soupNew();
+        soupMerge(base, plate);
+        var centers = cmykHoleCenters(W, H, border);
+        var zBot = CMYK_BASE_T - 1;              // embutido 1 mm na placa
+        var zTop = CMYK_BASE_T + stackH + 4;     // exposto stackH+4
+        for (var i = 0; i < 4; i++) {
+          soupMerge(base, cmykPinSoup(centers[i].x, centers[i].y, zBot, zTop));
+        }
+        return base;
+      }
+
+      // Cilindro fechado (casco próprio, watertight): lateral + tampas em
+      // leque. Vértices calculados uma vez e reutilizados (arestas casam
+      // por coordenadas exatas).
+      function cmykPinSoup(cx, cy, zBot, zTop) {
+        var s = soupNew();
+        var SEG = 24, r = CMYK_PIN_R;
+        var bot = [], top = [], i;
+        for (i = 0; i < SEG; i++) {
+          var a = i / SEG * Math.PI * 2;
+          var x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+          bot.push([x, y, zBot]);
+          top.push([x, y, zTop]);
+        }
+        var cBot = [cx, cy, zBot], cTop = [cx, cy, zTop];
+        for (i = 0; i < SEG; i++) {
+          var j = (i + 1) % SEG;
+          // lateral (normal para fora)
+          soupTri(s, bot[i], bot[j], top[j]);
+          soupTri(s, bot[i], top[j], top[i]);
+          // tampa superior (normal +Z) e inferior (normal -Z)
+          soupTri(s, cTop, top[i], top[j]);
+          soupTri(s, cBot, bot[j], bot[i]);
+        }
+        return s;
+      }
+
+      // ---- simulação da luz atravessando a pilha ---------------------------
+      // rgb = { r, g, b, cols, rows } em [0,1]. Retorna { r, g, b } em
+      // [0,1] (normalizado pela pilha em branco — ver cabeçalho).
+      // R = T_C * T_K, G = T_M * T_K, B = T_Y * T_K, T = exp(-alfa*t).
+      function simulateCmyk(rgb) {
+        var cmyk = rgbToCmyk(rgb);
+        var n = rgb.cols * rgb.rows;
+        var r = new Float32Array(n), g = new Float32Array(n), b = new Float32Array(n);
+        // transmissão da pilha em branco (todos os canais em 0)
+        var tC0 = Math.exp(-CMYK_ALPHA.c * cmykThickness("c", 0));
+        var tK0 = Math.exp(-CMYK_ALPHA.k * cmykThickness("k", 0));
+        var norm = tC0 * tK0;
+        for (var i = 0; i < n; i++) {
+          var tC = Math.exp(-CMYK_ALPHA.c * cmykThickness("c", cmyk.c[i]));
+          var tM = Math.exp(-CMYK_ALPHA.m * cmykThickness("m", cmyk.m[i]));
+          var tY = Math.exp(-CMYK_ALPHA.y * cmykThickness("y", cmyk.y[i]));
+          var tK = Math.exp(-CMYK_ALPHA.k * cmykThickness("k", cmyk.k[i]));
+          r[i] = tC * tK / norm;
+          g[i] = tM * tK / norm;
+          b[i] = tY * tK / norm;
+        }
+        return { r: r, g: g, b: b, cols: rgb.cols, rows: rgb.rows };
+      }
+
+      // ---- exportação (Node) / escopo do navegador -------------------------
+
+      /* =====================================================================
+         Gerador de Litofania 3D - modulo BASES (v1.3.0)
+         Dimmer USB-C / bateria / base giratoria.
+
+         Builders de parametros explicitos: nenhum le o "state" global.
+         Dependencias (ja existentes no index.html, antes deste modulo):
+           soupNew, soupTri, soupMerge, soupGrid, insideRoundRect,
+           smoothstep, clamp e as constantes SUP_* (com fallback abaixo).
+         Convencao igual a das bases v1.1/v1.2: X largura (centrado),
+         Y profundidade (frente +), Z altura, base em Z=0. Tudo via
+         soupGrid (heightfield fechado): cascos fechados por construcao.
+
+         Limite honesto do heightfield: nao existe furo horizontal fechado
+         nem cavidade interna. "Furo" de interruptor/USB vira entalhe aberto
+         na borda (o componente e colado/encaixado no entalhe) e a eletronica
+         do dimmer e superficial/externa (modulo touch colado no rebaixo,
+         cabo soldado entrando pelo entalhe), exceto quando ha bateria: ai
+         o compartimento inferior aberto por baixo guarda a eletronica.
+         ===================================================================== */
+
+      // constantes das bases (reaproveita as do app; fallback p/ teste isolado)
+      var B_GROOVE_FLOOR = (typeof SUP_GROOVE_FLOOR !== "undefined") ? SUP_GROOVE_FLOOR : 3.2;
+      var B_RIM = (typeof SUP_RIM !== "undefined") ? SUP_RIM : 9;
+      var B_BASE = (typeof SUP_BASE !== "undefined") ? SUP_BASE : 6;
+      var B_LED_FLOOR = (typeof SUP_LED_FLOOR !== "undefined") ? SUP_LED_FLOOR : 2.2;
+
+      var B_TOUCH_R = 7;        // rebaixo touch: diametro 14 mm
+      var B_TOUCH_DEPTH = 1.2;  // profundidade do rebaixo touch
+      var B_BATT_H = 28;        // altura total da base com bateria
+      var B_BATT_CEIL = 16;     // teto do compartimento (bot sobe ate 16)
+      var B_BATT_W = 78;        // compartimento: 78 x 24 (suporte 18650 75x21x15)
+      var B_BATT_D = 24;
+
+      // banda radial/axial: mistura h em direcao a val perto de c (mesmo padrao do app)
+      function bBand(h, c, halfW, val, cur) {
+        var f = 1 - smoothstep(halfW - 0.6, halfW + 0.6, Math.abs(h - c));
+        return cur * (1 - f) + val * f;
+      }
+      // distancia com sinal ao retangulo arredondado (negativo dentro)
+      function bRrSDF(x, y, hw, hd, r) {
+        var qx = Math.abs(x) - (hw - r), qy = Math.abs(y) - (hd - r);
+        var ax = Math.max(qx, 0), ay = Math.max(qy, 0);
+        return Math.sqrt(ax * ax + ay * ay) + Math.min(Math.max(qx, qy), 0) - r;
+      }
+      // faixa suave 1 no centro -> 0 fora (canais de fiacao no bot)
+      function bChan(v, c, hw) { return 1 - smoothstep(hw - 1.2, hw + 1.2, Math.abs(v - c)); }
+      // teto do compartimento de bateria (aberto por baixo) + canais de fiacao
+      function bBattBot(x, y, bw, bd, chanXs) {
+        var b = B_BATT_CEIL * (1 - smoothstep(-1.5, 1.5, bRrSDF(x, y, bw / 2, bd / 2, 6)));
+        // canais de 2 mm no verso: do compartimento ate os entalhes da borda frontal
+        for (var i = 0; i < chanXs.length; i++)
+          b = Math.max(b, 2 * bChan(x, chanXs[i], 4) * smoothstep(4, 10, y));
+        b = Math.max(b, 2 * bChan(y, bd / 2 + 3, 3) * (1 - smoothstep(18, 24, Math.abs(x))));
+        return b;
+      }
+      // rebaixo touch circular: devolve o teto de altura em (x,y)
+      function bTouchCap(x, y, cx, cy, rimH) {
+        var dx = x - cx, dy = y - cy, dt = Math.sqrt(dx * dx + dy * dy);
+        if (dt > B_TOUCH_R + 1.2) return 1e9;
+        return (rimH - B_TOUCH_DEPTH) + B_TOUCH_DEPTH * smoothstep(B_TOUCH_R - 1, B_TOUCH_R + 0.2, dt);
+      }
+
+      /* ---------------------------------------------------------------------
+         Base circular (abajur/curva) com dimmer e/ou bateria.
+         P = { Rgroove, gw, Rout, H (padrao 9; bateria forca 28 se H omitido),
+               led (padrao true), dimmer, battery, step }
+         - sulco em banda radial (piso 3,2), canal LED em anel (piso 2,2),
+           furo central diametro 8.
+         - dimmer: Rout efetivo +7 (banda frontal de 16 mm p/ caber o
+           rebaixo touch diametro 14 x 1,2 no topo, a frente) + entalhe
+           USB-C 10x4 na borda frontal (inside exclui o retangulo).
+         - battery: H=28, compartimento 78x24 aberto por baixo (teto em
+           Z=16; cabe suporte 18650 75x21x15 com folga), entalhe
+           semicircular diametro 6 do interruptor em x=+16 na borda frontal
+           e passagem de cabo (o entalhe 10x4, mesmo sem dimmer, p/ o cabo
+           do carregador). Compartimento encolhe se Rout for pequeno.
+         --------------------------------------------------------------------- */
+      function circularBaseSoup(P) {
+        var step = P.step || 1.0;
+        var battery = !!P.battery, dimmer = !!P.dimmer, led = P.led !== false;
+        var H = (P.H != null) ? P.H : (battery ? B_BATT_H : B_RIM);
+        var off = H - B_RIM; // mantem as profundidades (sulco/LED) ao subir a base
+        var Rg = P.Rgroove, gw = P.gw;
+        var Rout = P.Rout + (dimmer ? 7 : 0);
+        var Rl = Rg - gw / 2 - 9; // centro do anel de LED (fita de 12 mm)
+        var rim = B_RIM + off, base = B_BASE + off;
+        var grooveF = B_GROOVE_FLOOR + off, ledF = B_LED_FLOOR + off;
+        var touchY = Rg + gw / 2 + 8; // centro do touch na banda frontal de 16 mm
+        // compartimento da bateria, reduzido se o disco for pequeno
+        var bw = Math.min(B_BATT_W, 2 * Rout - 28), bd = B_BATT_D;
+        while (bw > 30 && Math.sqrt((bw / 2) * (bw / 2) + (bd / 2) * (bd / 2)) > Rout - 5) bw -= 4;
+        while (bd > 12 && Math.sqrt((bw / 2) * (bw / 2) + (bd / 2) * (bd / 2)) > Rout - 5) bd -= 2;
+        var cableNotch = dimmer || battery; // entalhe 10x4: USB-C (dimmer) / cabo (bateria)
+        return soupGrid({
+          u0: -Rout, u1: Rout, v0: -Rout, v1: Rout, step: step,
+          inside: function (x, y) {
+            var r = Math.sqrt(x * x + y * y);
+            if (r > Rout || r < 4) return false; // disco + furo central diametro 8
+            if (cableNotch && Math.abs(x) < 5 && y > Rout - 4) return false; // entalhe 10x4
+            if (battery) { var dx = x - 16, dy = y - Rout; if (dx * dx + dy * dy < 9) return false; } // interruptor diametro 6
+            return true;
+          },
+          top: function (x, y) {
+            var r = Math.sqrt(x * x + y * y);
+            var h = base;
+            if (r > Rg + gw / 2) h = rim;
+            h = bBand(r, Rg, gw / 2, grooveF, h);
+            if (led && Rl > 13) h = bBand(r, Rl, 6, ledF, h);
+            if (r < 17) h = Math.min(h, grooveF + 0.2 + 2.6 * smoothstep(15, 17, r)); // domo central
+            h = Math.min(h, rim - 4 * smoothstep(Rout - 2.5, Rout, r)); // chanfro da borda
+            if (dimmer) h = Math.min(h, bTouchCap(x, y, 0, touchY, rim));
+            return Math.max(h, 1.4);
+          },
+          bot: function (x, y) { return battery ? bBattBot(x, y, bw, bd, [0, 16]) : 0; },
+          minWall: 1.4
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+         Base giratoria (2 pecas) com rolamento 608 (22x8x7).
+         P = { R, Rgroove, gw, led (padrao true), motorHole, step }
+         -> { bottom, top }
+         - bottom: disco H=10 com bolso superior diametro 22,4 x 7 (piso em
+           Z=3) que recebe o anel externo do 608; furo central diametro 5,2
+           se motorHole.
+         - top: disco H=8 com boss inferior central diametro 12 x 3 (bot=0
+           no boss, bot=3 fora dele), sulco superior p/ a peca (piso 4,5),
+           canal LED opcional (piso 4,3) e furo diametro 5,2 se motorHole.
+         Montagem: o boss e colado/prensado na face do anel interno do 608
+         (o anel interno gira junto com o top; sobram 3 mm de vao entre os
+         discos). Giro manual livre; motor e opcional/externo: um
+         motoredutor de eixo 5 mm sob o bottom atravessa os furos de 5,2 e
+         prensa no boss. Use step <= 1,0 p/ o bolso e o furo sairem fiéis.
+         --------------------------------------------------------------------- */
+      function rotatingBaseSoups(P) {
+        var step = P.step || 1.0;
+        var R = P.R, Rg = P.Rgroove, gw = P.gw, led = P.led !== false, mh = !!P.motorHole;
+        var Rl = Rg - gw / 2 - 9;
+        function insideFn(x, y) {
+          var r = Math.sqrt(x * x + y * y);
+          if (r > R) return false;
+          if (mh && r < 2.6) return false; // furo do eixo: diametro 5,2
+          return true;
+        }
+        var bottom = soupGrid({
+          u0: -R, u1: R, v0: -R, v1: R, step: step,
+          inside: insideFn,
+          top: function (x, y) {
+            var r = Math.sqrt(x * x + y * y);
+            var f = 1 - smoothstep(10.6, 11.8, r); // bolso diametro ~22,4, piso Z=3 (prof. 7)
+            var h = 10 * (1 - f) + 3 * f;
+            h = Math.min(h, 10 - 3 * smoothstep(R - 2.5, R, r));
+            return Math.max(h, 1.4);
+          },
+          bot: function () { return 0; }, minWall: 1.4
+        });
+        var top = soupGrid({
+          u0: -R, u1: R, v0: -R, v1: R, step: step,
+          inside: insideFn,
+          top: function (x, y) {
+            var r = Math.sqrt(x * x + y * y);
+            var h = 6.5; // plato interno
+            if (r > Rg + gw / 2) h = 8;
+            h = bBand(r, Rg, gw / 2, 4.5, h); // sulco da peca (piso 4,5: bot=3 + parede)
+            if (led && Rl > 14) h = bBand(r, Rl, 6, 4.3, h);
+            h = Math.min(h, 8 - 3 * smoothstep(R - 2.5, R, r));
+            return Math.max(h, 4.3);
+          },
+          bot: function (x, y) {
+            var r = Math.sqrt(x * x + y * y);
+            return 3 * smoothstep(5.4, 6.6, r); // boss central diametro ~12 x 3
+          },
+          minWall: 1.2
+        });
+        return { bottom: bottom, top: top };
+      }
+
+      /* ---------------------------------------------------------------------
+         Suporte de mesa com dimmer (evolucao do buildMesa v1.2).
+         P = { W (largura da peca), gw, restH, step }
+         Mesma silhueta do buildMesa (sulco + apoio a 75 graus + descida a
+         60 graus), com tres acrescimos:
+         - canal de LED atras do sulco: banda rebaixada de 12 mm (em Y) ao
+           longo de X na base do apoio, piso 2,2; a fita deitada no canal
+           ilumina o verso da peca (ou colada na rampa traseira do canal,
+           virada p/ a peca).
+         - aba frontal larga (16 mm) com rebaixo touch diametro 14 x 1,2.
+         - entalhe USB-C 10x4 na lateral direita, na altura do canal de
+           LED (a bochecha direita tem uma abertura ali p/ o cabo sair).
+         mesaDimmerInfo(P) expoe D/yW/baseT p/ posicionar a peca na previa
+         (equivalente ao mesaPieceFn do app).
+         --------------------------------------------------------------------- */
+      function mesaDimmerInfo(P) {
+        var gw = P.gw, restH = P.restH || 60;
+        var lipD = 16, baseT = 3, trenchW = 12, trenchF = B_LED_FLOOR;
+        var tan75 = Math.tan(75 * Math.PI / 180), tan60 = Math.tan(60 * Math.PI / 180);
+        var runUp = (restH - trenchF) / tan75;
+        var runDown = (restH - baseT) / tan60;
+        var D = lipD + gw + trenchW + runUp + 2 + runDown + 6;
+        var yW = D - lipD - gw; // borda traseira do sulco (y=0 atras, y=D na frente)
+        return {
+          gw: gw, restH: restH, lipD: lipD, baseT: baseT, D: D, yW: yW, runUp: runUp,
+          trenchW: trenchW, trenchF: trenchF, Wbase: P.W + 10,
+          touchY: D - 8, usbY: yW - trenchW / 2
+        };
+      }
+      function mesaDimmerSoup(P) {
+        var I = mesaDimmerInfo(P), step = P.step || 1.0, W = I.Wbase;
+        var tan75 = Math.tan(75 * Math.PI / 180), tan60 = Math.tan(60 * Math.PI / 180);
+        function profile(y) {
+          if (y > I.D - I.lipD) return 10 - 1.6 * smoothstep(I.D - 1.6, I.D, y); // aba frontal
+          if (y >= I.yW) return I.baseT; // sulco
+          if (y >= I.yW - I.trenchW) return I.trenchF + 0.8 * smoothstep(I.yW - 1.2, I.yW, y); // canal LED
+          var up = I.trenchF + (I.yW - I.trenchW - y) * tan75;
+          if (up < I.restH) return up;
+          var yTop = I.yW - I.trenchW - I.runUp;
+          return Math.max(I.baseT, I.restH - (yTop - y) * tan60);
+        }
+        return soupGrid({
+          u0: -W / 2, u1: W / 2, v0: 0, v1: I.D, step: step,
+          inside: function (x, y) {
+            if (x > W / 2 - 4 && Math.abs(y - I.usbY) < 5) return false; // entalhe USB-C 10x4 lateral
+            return insideRoundRect(x, y - I.D / 2, W / 2, I.D / 2, 5);
+          },
+          top: function (x, y) {
+            var h = profile(y);
+            // bochechas laterais (como no buildMesa), com abertura p/ o cabo a direita
+            var cheekGap = (x > 0 && Math.abs(y - I.usbY) < 6);
+            if (!cheekGap && Math.abs(x) > P.W / 2 + 0.3 && y > I.yW - 10) h = Math.max(h, 12);
+            h = Math.min(h, bTouchCap(x, y, 0, I.touchY, 10));
+            return h;
+          },
+          bot: function () { return 0; }, minWall: 2.0
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+         Base do abajur quadrado v2 (evolucao do buildQuadradoBase v1.2).
+         P = { A (lado), t (espessura do painel), folga (padrao 0,4),
+               dimmer, battery, led (padrao true), step }
+         4 canaletas (bandas quadradas) + canal LED interno + furo central
+         diametro 8 + passagem de cabo traseira (rebaixo ate 2 mm), como na
+         v1.2. Variantes:
+         - dimmer: lado +16 (borda frontal de ~16 mm) com rebaixo touch
+           diametro 14 x 1,2 no topo da borda frontal e entalhe USB-C 10x4
+           na borda frontal em x=+20.
+         - battery: H=28 com compartimento inferior 78x24 (teto Z=16,
+           encolhe se A for pequeno), entalhe do interruptor diametro 6 em
+           x=-20 e canais de fiacao no verso ate os entalhes.
+         --------------------------------------------------------------------- */
+      function quadradoBaseV2Soup(P) {
+        var step = P.step || 1.0;
+        var A = P.A, t = P.t, folga = (P.folga != null) ? P.folga : 0.4;
+        var dimmer = !!P.dimmer, battery = !!P.battery, led = P.led !== false;
+        var gw = t + folga, hc = A / 2 - t / 2, hc2 = hc - gw / 2 - 9;
+        var S = A + 16 + (dimmer ? 16 : 0);
+        var off = battery ? (B_BATT_H - B_RIM) : 0;
+        var rim = B_RIM + off, base = B_BASE + off;
+        var grooveF = B_GROOVE_FLOOR + off, ledF = B_LED_FLOOR + off;
+        var touchY = hc + gw / 2 + 7.8; // centro do touch na borda frontal
+        var bw = Math.min(B_BATT_W, S - 24), bd = Math.min(B_BATT_D, S - 24);
+        return soupGrid({
+          u0: -S / 2, u1: S / 2, v0: -S / 2, v1: S / 2, step: step,
+          inside: function (x, y) {
+            var r = Math.sqrt(x * x + y * y);
+            if (r < 4) return false; // furo central diametro 8
+            if (dimmer && Math.abs(x - 20) < 5 && y > S / 2 - 4) return false; // entalhe USB-C 10x4
+            if (battery) { var dx = x + 20, dy = y - S / 2; if (dx * dx + dy * dy < 9) return false; } // interruptor diametro 6
+            return insideRoundRect(x, y, S / 2, S / 2, 6);
+          },
+          top: function (x, y) {
+            var h = Math.max(Math.abs(x), Math.abs(y));
+            var r = Math.sqrt(x * x + y * y);
+            var z = base;
+            if (h > hc + gw / 2) z = rim;
+            z = bBand(h, hc, gw / 2, grooveF, z);
+            if (led) z = bBand(h, hc2, 6, ledF, z);
+            if (r < 17) z = Math.min(z, grooveF + 0.2 + 2.6 * smoothstep(15, 17, r)); // domo central
+            z = Math.min(z, rim - 4 * smoothstep(S / 2 - 2.5, S / 2, h)); // chanfro da borda
+            if (y < 0 && Math.abs(x) < 3.5 && h > hc2 - 6) z = Math.min(z, 2.0); // passagem de cabo traseira
+            if (dimmer) z = Math.min(z, bTouchCap(x, y, 0, touchY, rim));
+            return Math.max(z, 1.2);
+          },
+          bot: function (x, y) { return battery ? bBattBot(x, y, bw, bd, [20, -20]) : 0; },
+          minWall: 1.2
+        });
+      }
+
+      // exportacao p/ Node (teste); no navegador as funcoes ficam globais
+
+      /* =====================================================================
+         Gerador de Litofania 3D — MÓDULO FERRAMENTAS (v1.3.0)
+         Fonte vetorial de traço único + texto em relevo, tira de calibração,
+         recorte por rosto/manual, fundo liso (sem ML), link de compartilhamento,
+         moldura dupla giratória e exemplos procedurais.
+
+         Convenções (iguais ao index.html): X largura centrado, Y profundidade
+         (frente +), Z altura, base Z=0. Depende dos helpers soup* do app
+         (soupNew, soupTri, soupMerge, soupTranslate, soupVolume, soupGrid).
+         Estilo ES5, sem dependências. NÃO edita o index.html: este arquivo é
+         incluído/colado no app na integração.
+
+         Campos de state sugeridos para a integração:
+           textOn (bool), textStr (string), textMode ("relevo"|"gravado"|"faixa"),
+           textSize (mm, altura da maiúscula), bgSmooth (0..1), bgThresh (0..1),
+           calibMin / calibMax (mm, faixa útil medida na tira de calibração).
+         ===================================================================== */
+
+      /* ---------------- utilidades ---------------- */
+      function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+      function sstep(a, b, x) { var t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+      function r3(v) { return Math.round(v * 1000) / 1000; }
+      // pontos de arco/elipse (graus, y para cima) — base dos glifos curvos
+      function arcPts(cx, cy, rx, ry, a0, a1, n) {
+        var p = [], i, a;
+        for (i = 0; i <= n; i++) {
+          a = (a0 + (a1 - a0) * i / n) * Math.PI / 180;
+          p.push([r3(cx + rx * Math.cos(a)), r3(cy + ry * Math.sin(a))]);
+        }
+        return p;
+      }
+      // junta duas polilinhas descartando o ponto de junção duplicado
+      function catPts(a, b) { return a.concat(b.slice(1)); }
+      // retângulo arredondado em coordenadas centradas (x,y)
+      function rrInsideC(x, y, W, H, r) {
+        var hw = W / 2, hd = H / 2;
+        var dx = Math.abs(x) - (hw - r), dy = Math.abs(y) - (hd - r);
+        if (dx <= 0 && dy <= 0) return Math.abs(x) <= hw && Math.abs(y) <= hd;
+        if (dx > 0 && dy > 0) return dx * dx + dy * dy <= r * r;
+        return Math.abs(x) <= hw && Math.abs(y) <= hd;
+      }
+      // garante enrolamento para fora (volume positivo) de um soup fechado
+      function soupEnsureOutward(s) {
+        if (soupVolume(s) >= 0) return s;
+        var o = soupNew(), p = s.pos, i;
+        for (i = 0; i < p.length; i += 9) {
+          o.pos.push(p[i], p[i + 1], p[i + 2], p[i + 6], p[i + 7], p[i + 8], p[i + 3], p[i + 4], p[i + 5]);
+        }
+        return o;
+      }
+
+      /* ---------------- fonte vetorial de traço único ----------------
+         Caixa do glifo: x em [0, w], y em [0, 1] (0 = base, 1 = topo da
+         maiúscula). Traços = polilinhas de pontos [x, y]. Acentos entram como
+         traço extra acima (y > 1); a cedilha, abaixo da base (y < 0). */
+      var GLYPHS = {
+        "A": { w: 0.72, s: [[[0, 0], [0.36, 1], [0.72, 0]], [[0.145, 0.38], [0.575, 0.38]]] },
+        "B": { w: 0.64, s: [[[0, 0], [0, 1]],
+          catPts([[0, 1], [0.32, 1]], catPts(arcPts(0.32, 0.775, 0.27, 0.225, 90, -90, 10), [[0, 0.55]])),
+          catPts([[0, 0.55], [0.36, 0.55]], catPts(arcPts(0.36, 0.275, 0.28, 0.275, 90, -90, 10), [[0, 0]]))] },
+        "C": { w: 0.66, s: [arcPts(0.34, 0.5, 0.32, 0.5, 52, 308, 16)] },
+        "D": { w: 0.68, s: [[[0, 0], [0, 1]],
+          catPts([[0, 1], [0.3, 1]], catPts(arcPts(0.3, 0.5, 0.38, 0.5, 90, -90, 14), [[0, 0]]))] },
+        "E": { w: 0.58, s: [[[0.58, 1], [0, 1], [0, 0], [0.58, 0]], [[0, 0.52], [0.46, 0.52]]] },
+        "F": { w: 0.54, s: [[[0.54, 1], [0, 1], [0, 0]], [[0, 0.52], [0.42, 0.52]]] },
+        "G": { w: 0.68, s: [arcPts(0.34, 0.5, 0.34, 0.5, 55, 335, 18), [[0.4, 0.42], [0.68, 0.42], [0.68, 0.28]]] },
+        "H": { w: 0.68, s: [[[0, 0], [0, 1]], [[0.68, 0], [0.68, 1]], [[0, 0.5], [0.68, 0.5]]] },
+        "I": { w: 0.32, s: [[[0.16, 0], [0.16, 1]], [[0, 1], [0.32, 1]], [[0, 0], [0.32, 0]]] },
+        "J": { w: 0.5, s: [catPts([[0.5, 1], [0.5, 0.26]], catPts(arcPts(0.25, 0.26, 0.25, 0.26, 0, -180, 10), [[0, 0.44]]))] },
+        "K": { w: 0.64, s: [[[0, 0], [0, 1]], [[0.62, 1], [0.06, 0.44]], [[0.2, 0.56], [0.64, 0]]] },
+        "L": { w: 0.54, s: [[[0, 1], [0, 0], [0.54, 0]]] },
+        "M": { w: 0.84, s: [[[0, 0], [0, 1], [0.42, 0.3], [0.84, 1], [0.84, 0]]] },
+        "N": { w: 0.72, s: [[[0, 0], [0, 1], [0.72, 0], [0.72, 1]]] },
+        "O": { w: 0.7, s: [arcPts(0.35, 0.5, 0.35, 0.5, 0, 360, 24)] },
+        "P": { w: 0.62, s: [[[0, 0], [0, 1]],
+          catPts([[0, 1], [0.32, 1]], catPts(arcPts(0.32, 0.72, 0.28, 0.28, 90, -90, 12), [[0, 0.44]]))] },
+        "Q": { w: 0.7, s: [arcPts(0.35, 0.5, 0.35, 0.5, 0, 360, 24), [[0.46, 0.2], [0.72, -0.02]]] },
+        "R": { w: 0.64, s: [[[0, 0], [0, 1]],
+          catPts([[0, 1], [0.32, 1]], catPts(arcPts(0.32, 0.72, 0.28, 0.28, 90, -90, 12), [[0, 0.44]])),
+          [[0.3, 0.44], [0.64, 0]]] },
+        "S": { w: 0.6, s: [[[0.56, 0.9], [0.44, 1], [0.24, 0.99], [0.09, 0.87], [0.06, 0.7], [0.13, 0.58], [0.3, 0.5], [0.47, 0.42], [0.55, 0.29], [0.52, 0.13], [0.38, 0.01], [0.18, 0], [0.05, 0.09]]] },
+        "T": { w: 0.64, s: [[[0, 1], [0.64, 1]], [[0.32, 1], [0.32, 0]]] },
+        "U": { w: 0.7, s: [catPts([[0, 1], [0, 0.3]], catPts(arcPts(0.35, 0.3, 0.35, 0.3, 180, 360, 14), [[0.7, 1]]))] },
+        "V": { w: 0.68, s: [[[0, 1], [0.34, 0], [0.68, 1]]] },
+        "W": { w: 0.94, s: [[[0, 1], [0.2, 0], [0.47, 0.56], [0.74, 0], [0.94, 1]]] },
+        "X": { w: 0.64, s: [[[0, 0], [0.64, 1]], [[0, 1], [0.64, 0]]] },
+        "Y": { w: 0.66, s: [[[0, 1], [0.33, 0.48], [0.66, 1]], [[0.33, 0.48], [0.33, 0]]] },
+        "Z": { w: 0.62, s: [[[0, 1], [0.62, 1], [0, 0], [0.62, 0]]] },
+        "0": { w: 0.62, s: [arcPts(0.31, 0.5, 0.31, 0.5, 0, 360, 24)] },
+        "1": { w: 0.5, s: [[[0.06, 0.78], [0.26, 1], [0.26, 0]], [[0.02, 0], [0.5, 0]]] },
+        "2": { w: 0.6, s: [catPts(arcPts(0.3, 0.72, 0.3, 0.28, 180, -10, 12), [[0.02, 0], [0.6, 0]])] },
+        "3": { w: 0.6, s: [catPts(arcPts(0.27, 0.74, 0.29, 0.26, 140, -90, 12),
+          catPts(arcPts(0.27, 0.26, 0.31, 0.26, 90, -140, 12), [[0.16, 0.01]]))] },
+        "4": { w: 0.62, s: [[[0.42, 0], [0.42, 1]], [[0.42, 1], [0.02, 0.3], [0.62, 0.3]]] },
+        "5": { w: 0.58, s: [catPts([[0.56, 1], [0.07, 1], [0.07, 0.58]],
+          catPts(arcPts(0.29, 0.29, 0.29, 0.29, 90, -150, 14), [[0.16, 0.01]]))] },
+        "6": { w: 0.6, s: [catPts([[0.54, 0.93], [0.38, 1], [0.18, 0.88], [0.06, 0.62], [0.03, 0.34]],
+          arcPts(0.3, 0.28, 0.27, 0.28, 180, 540, 20))] },
+        "7": { w: 0.56, s: [[[0.02, 1], [0.56, 1], [0.22, 0]]] },
+        "8": { w: 0.6, s: [arcPts(0.3, 0.73, 0.23, 0.27, 0, 360, 18), arcPts(0.3, 0.25, 0.29, 0.25, 0, 360, 20)] },
+        "9": { w: 0.6, s: [catPts(arcPts(0.3, 0.72, 0.28, 0.28, 0, 360, 20), [[0.56, 0.4], [0.44, 0.12], [0.24, 0], [0.07, 0.05]])] },
+        " ": { w: 0.5, s: [] },
+        ".": { w: 0.3, s: [[[0.09, 0.05], [0.21, 0.05]]] },
+        ",": { w: 0.3, s: [[[0.21, 0.12], [0.12, -0.09]]] },
+        "!": { w: 0.3, s: [[[0.15, 1], [0.15, 0.24]], [[0.09, 0.05], [0.21, 0.05]]] },
+        "?": { w: 0.56, s: [catPts(arcPts(0.28, 0.74, 0.28, 0.26, 180, -90, 14), [[0.28, 0.3]]), [[0.22, 0.05], [0.34, 0.05]]] },
+        "-": { w: 0.44, s: [[[0.02, 0.42], [0.42, 0.42]]] },
+        "&": { w: 0.68, s: [[[0.58, 0.88], [0.4, 1], [0.21, 0.91], [0.22, 0.73], [0.4, 0.57], [0.59, 0.35], [0.61, 0.15], [0.45, 0], [0.18, 0.02], [0.04, 0.19], [0.11, 0.37], [0.29, 0.51], [0.65, 0.85]]] },
+        "'": { w: 0.26, s: [[[0.17, 1], [0.1, 0.79]]] },
+        ":": { w: 0.3, s: [[[0.09, 0.64], [0.21, 0.64]], [[0.09, 0.06], [0.21, 0.06]]] },
+        "(": { w: 0.36, s: [arcPts(0.3, 0.5, 0.24, 0.5, 58, 302, 14)] },
+        ")": { w: 0.36, s: [arcPts(0.06, 0.5, 0.24, 0.5, 122, -122, 14)] },
+        "/": { w: 0.44, s: [[[0.03, 0], [0.41, 1]]] },
+        "♥": { w: 0.72, s: [[[0.36, 0], [0.1, 0.28], [0.03, 0.5], [0.06, 0.7], [0.18, 0.83], [0.3, 0.78], [0.36, 0.65], [0.42, 0.78], [0.54, 0.83], [0.66, 0.7], [0.69, 0.5], [0.62, 0.28], [0.36, 0]]] }
+      };
+      // acentos: traços extras centrados em cx (acima da letra; cedilha abaixo)
+      function accentStrokes(kind, cx) {
+        if (kind === "acute") return [[[cx - 0.02, 1.07], [cx + 0.13, 1.25]]];
+        if (kind === "grave") return [[[cx + 0.13, 1.07], [cx - 0.02, 1.25]]];
+        if (kind === "circ") return [[[cx - 0.13, 1.09], [cx, 1.27], [cx + 0.13, 1.09]]];
+        if (kind === "tilde") return [[[cx - 0.15, 1.13], [cx - 0.06, 1.22], [cx + 0.05, 1.09], [cx + 0.15, 1.18]]];
+        if (kind === "diaer") return [[[cx - 0.1, 1.14], [cx - 0.04, 1.14]], [[cx + 0.04, 1.14], [cx + 0.1, 1.14]]];
+        if (kind === "cedilla") return [[[cx + 0.09, -0.01], [cx + 0.09, -0.13], [cx - 0.01, -0.2], [cx - 0.11, -0.11]]];
+        return [];
+      }
+      var ACCENTS = {
+        "Á": ["A", "acute"], "À": ["A", "grave"], "Â": ["A", "circ"], "Ã": ["A", "tilde"], "Ä": ["A", "diaer"],
+        "É": ["E", "acute"], "È": ["E", "grave"], "Ê": ["E", "circ"], "Ë": ["E", "diaer"],
+        "Í": ["I", "acute"], "Ì": ["I", "grave"], "Î": ["I", "circ"], "Ï": ["I", "diaer"],
+        "Ó": ["O", "acute"], "Ò": ["O", "grave"], "Ô": ["O", "circ"], "Õ": ["O", "tilde"], "Ö": ["O", "diaer"],
+        "Ú": ["U", "acute"], "Ù": ["U", "grave"], "Û": ["U", "circ"], "Ü": ["U", "diaer"],
+        "Ç": ["C", "cedilla"], "Ñ": ["N", "tilde"], "Ý": ["Y", "acute"]
+      };
+      // glifo de um caractere (minúscula vira maiúscula; acento = letra + traço)
+      function glyphFor(ch) {
+        if (typeof ch !== "string" || !ch) return null;
+        var up = ch.charAt(0).toUpperCase();
+        var acc = ACCENTS[up];
+        if (acc) {
+          var base = GLYPHS[acc[0]], s = [], i, j, st, pts;
+          for (i = 0; i < base.s.length; i++) {
+            st = base.s[i]; pts = [];
+            for (j = 0; j < st.length; j++) pts.push([st[j][0], st[j][1]]);
+            s.push(pts);
+          }
+          var extra = accentStrokes(acc[1], base.w / 2);
+          for (i = 0; i < extra.length; i++) s.push(extra[i]);
+          return { w: base.w, s: s };
+        }
+        return GLYPHS[up] || null;
+      }
+      // layout de texto em mm: origem no canto inferior esquerdo (linha de base
+      // em y=0; acentos sobem além de sizeMm e a cedilha desce um pouco abaixo).
+      // Avanço por glifo: w*size + 0.18*size entre letras; espaço = 0.5*size.
+      function textLayout(text, sizeMm) {
+        var segs = [], cursor = 0, i, j, k, g, st;
+        text = String(text == null ? "" : text);
+        for (i = 0; i < text.length; i++) {
+          var ch = text.charAt(i);
+          if (ch === " " || ch === "\n" || ch === "\t") {
+            cursor += 0.5 * sizeMm;
+          } else {
+            g = glyphFor(ch);
+            if (!g) { cursor += 0.5 * sizeMm; }
+            else {
+              for (j = 0; j < g.s.length; j++) {
+                st = g.s[j];
+                for (k = 0; k + 1 < st.length; k++) {
+                  segs.push([cursor + st[k][0] * sizeMm, st[k][1] * sizeMm,
+                    cursor + st[k + 1][0] * sizeMm, st[k + 1][1] * sizeMm]);
+                }
+              }
+              cursor += g.w * sizeMm;
+            }
+          }
+          if (i < text.length - 1) cursor += 0.18 * sizeMm;
+        }
+        return { segs: segs, width: cursor, height: sizeMm };
+      }
+      // distância² ponto→segmento
+      function distSeg2(x, y, s) {
+        var dx = s[2] - s[0], dy = s[3] - s[1];
+        var L2 = dx * dx + dy * dy, t = 0;
+        if (L2 > 0) { t = ((x - s[0]) * dx + (y - s[1]) * dy) / L2; t = t < 0 ? 0 : (t > 1 ? 1 : t); }
+        var px = s[0] + t * dx - x, py = s[1] + t * dy - y;
+        return px * px + py * py;
+      }
+      // cobertura do traço (0..1) com borda suave de ±0.35 mm p/ impressão;
+      // rejeição rápida por bbox de cada segmento antes da distância exata
+      function textCoverage(segs, x, y, halfStroke) {
+        if (!segs || !segs.length) return 0;
+        var R = halfStroke + 0.35, best = Infinity, i, s;
+        for (i = 0; i < segs.length; i++) {
+          s = segs[i];
+          if (x < Math.min(s[0], s[2]) - R || x > Math.max(s[0], s[2]) + R ||
+              y < Math.min(s[1], s[3]) - R || y > Math.max(s[1], s[3]) + R) continue;
+          var d2 = distSeg2(x, y, s);
+          if (d2 < best) best = d2;
+          if (best === 0) break;
+        }
+        if (best === Infinity) return 0;
+        return 1 - sstep(halfStroke - 0.35, halfStroke + 0.35, Math.sqrt(best));
+      }
+
+      /* ---------------- tira de calibração ----------------
+         Tira deitada 132×36 mm, verso plano: 9 degraus de espessura com platô,
+         número de cada degrau em relevo (+0,5 mm) e título numa faixa inferior.
+         Imprima, ponha contra a luz e anote em calibMin/calibMax a faixa útil
+         do seu filamento/luz. */
+      var CALIB_STEPS = [0.8, 1.2, 1.6, 2.0, 2.4, 2.8, 3.2, 3.6, 4.0];
+      function buildCalibrationStrip(step) {
+        var W = 132, H = 36, mx = 6, stepW = (W - 2 * mx) / 9; // ≈13,3 mm/degrau
+        var ySteps0 = 9, ySteps1 = 34; // faixa dos degraus; abaixo, o título
+        // rótulos dos degraus (segmentos já em coordenadas absolutas da tira)
+        var labels = [], k;
+        for (k = 0; k < 9; k++) {
+          var txt = CALIB_STEPS[k].toFixed(1).replace(".", ",");
+          var lay = textLayout(txt, 5);
+          var x0 = mx + k * stepW + (stepW - lay.width) / 2;
+          var y0 = ySteps0 + ((ySteps1 - ySteps0) - 5) / 2;
+          var segs = [], i;
+          for (i = 0; i < lay.segs.length; i++) {
+            var s = lay.segs[i];
+            segs.push([s[0] + x0, s[1] + y0, s[2] + x0, s[3] + y0]);
+          }
+          labels.push(segs);
+        }
+        var tLay = textLayout("CALIBRACAO", 5);
+        var tx0 = (W - tLay.width) / 2, titleSegs = [];
+        for (k = 0; k < tLay.segs.length; k++) {
+          var ts = tLay.segs[k];
+          titleSegs.push([ts[0] + tx0, ts[1] + 2.2, ts[2] + tx0, ts[3] + 2.2]);
+        }
+        function stepThick(u) {
+          var pos = (u - mx) / stepW;
+          var idx = Math.floor(pos);
+          if (idx < 0) return CALIB_STEPS[0];
+          if (idx >= 8) return CALIB_STEPS[8];
+          var frac = pos - idx;
+          if (frac > 0.94) { // rampa curta entre platôs (≈0,8 mm)
+            var t = sstep(0.94, 1.06, frac);
+            return CALIB_STEPS[idx] + (CALIB_STEPS[idx + 1] - CALIB_STEPS[idx]) * t;
+          }
+          return CALIB_STEPS[idx];
+        }
+        return soupEnsureOutward(soupGrid({
+          u0: 0, u1: W, v0: 0, v1: H, step: step || 0.5, minWall: 0.4,
+          inside: function (u, v) { return rrInsideC(u - W / 2, v - H / 2, W, H, 3); },
+          top: function (u, v) {
+            if (u >= mx && u < W - mx && v >= ySteps0 && v <= ySteps1) {
+              var idx = Math.floor((u - mx) / stepW);
+              if (idx < 0) idx = 0; if (idx > 8) idx = 8;
+              return stepThick(u) + 0.5 * textCoverage(labels[idx], u, v, 0.5);
+            }
+            return 1.2 + 0.5 * textCoverage(titleSegs, u, v, 0.45);
+          },
+          bot: function () { return 0; },
+          map: function (u, v, w) { return [u - W / 2, v - H / 2, w]; }
+        }));
+      }
+
+      /* ---------------- recorte (crop) ---------------- */
+      // faces = [{x,y,w,h}] em px → união expandida por margin × maior lado de
+      // rosto, clampada à imagem. Devolve {x,y,w,h} ou null se não há rostos.
+      function cropRectFromFaces(faces, imgW, imgH, margin) {
+        if (!faces || !faces.length) return null;
+        if (margin == null) margin = 0.5;
+        var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, maxSide = 0, i, f;
+        for (i = 0; i < faces.length; i++) {
+          f = faces[i];
+          x0 = Math.min(x0, f.x); y0 = Math.min(y0, f.y);
+          x1 = Math.max(x1, f.x + f.w); y1 = Math.max(y1, f.y + f.h);
+          maxSide = Math.max(maxSide, f.w, f.h);
+        }
+        var ex = margin * maxSide;
+        x0 = Math.max(0, x0 - ex); y0 = Math.max(0, y0 - ex);
+        x1 = Math.min(imgW, x1 + ex); y1 = Math.min(imgH, y1 + ex);
+        var rx = Math.round(x0), ry = Math.round(y0);
+        var rw = Math.max(1, Math.round(x1) - rx), rh = Math.max(1, Math.round(y1) - ry);
+        if (rx + rw > imgW) rw = imgW - rx;
+        if (ry + rh > imgH) rh = imgH - ry;
+        return { x: rx, y: ry, w: rw, h: rh };
+      }
+      // recorte manual: margens em % (0..90) de cada lado
+      function cropRectManual(imgW, imgH, l, r, t, b) {
+        function cl(v) { v = +v || 0; return v < 0 ? 0 : (v > 90 ? 90 : v); }
+        var x0 = cl(l) / 100 * imgW, x1 = imgW * (1 - cl(r) / 100);
+        var y0 = cl(t) / 100 * imgH, y1 = imgH * (1 - cl(b) / 100);
+        if (x1 - x0 < 1) x1 = Math.min(imgW, x0 + 1);
+        if (y1 - y0 < 1) y1 = Math.min(imgH, y0 + 1);
+        var rx = Math.round(x0), ry = Math.round(y0);
+        return { x: rx, y: ry, w: Math.max(1, Math.round(x1) - rx), h: Math.max(1, Math.round(y1) - ry) };
+      }
+
+      /* ---------------- fundo liso (aproximação sem ML) ----------------
+         Média e variância locais via box blur com imagem integral. Onde a
+         variância local é baixa (fundo liso), a luminância é puxada para
+         max(lum, média local clareada rumo a 0,92), com peso
+         strength·(1 − var/varRef). Um portão de brilho protege áreas uniformes
+         escuras do sujeito (ex.: silhueta), e rostos/texturas têm variância
+         alta, logo são preservados. Por fim, valores acima de thresh são
+         aproximados de 1 suavemente. Não é segmentação: fundos com textura
+         forte ou degradês acentuados podem não achatar por completo. */
+      function boxBlur(src, cols, rows, r) {
+        var W1 = cols + 1, II = new Float64Array(W1 * (rows + 1)), out = new Float32Array(cols * rows);
+        var i, j;
+        for (j = 0; j < rows; j++) {
+          var rowSum = 0;
+          for (i = 0; i < cols; i++) {
+            rowSum += src[j * cols + i];
+            II[(j + 1) * W1 + i + 1] = II[j * W1 + i + 1] + rowSum;
+          }
+        }
+        for (j = 0; j < rows; j++) {
+          var y0 = Math.max(0, j - r), y1 = Math.min(rows - 1, j + r);
+          for (i = 0; i < cols; i++) {
+            var x0 = Math.max(0, i - r), x1 = Math.min(cols - 1, i + r);
+            var sum = II[(y1 + 1) * W1 + x1 + 1] - II[y0 * W1 + x1 + 1] - II[(y1 + 1) * W1 + x0] + II[y0 * W1 + x0];
+            out[j * cols + i] = sum / ((x1 - x0 + 1) * (y1 - y0 + 1));
+          }
+        }
+        return out;
+      }
+      function flattenBackground(lum, cols, rows, strength, thresh) {
+        strength = clamp01(strength == null ? 0 : strength);
+        thresh = clamp01(thresh == null ? 0.85 : thresh);
+        var out = new Float32Array(lum.length), i;
+        for (i = 0; i < lum.length; i++) out[i] = lum[i];
+        if (strength <= 0 || !cols || !rows) return out;
+        var r = Math.max(3, Math.min(16, Math.round(Math.min(cols, rows) / 24)));
+        var mean = boxBlur(lum, cols, rows, r);
+        var sq = new Float32Array(lum.length);
+        for (i = 0; i < lum.length; i++) sq[i] = lum[i] * lum[i];
+        var mean2 = boxBlur(sq, cols, rows, r);
+        var varRef = 0.008;
+        for (i = 0; i < lum.length; i++) {
+          var v = lum[i], m = mean[i];
+          var vr = Math.max(0, mean2[i] - m * m);
+          var w = strength * clamp01(1 - vr / varRef) * sstep(0.32, 0.58, m);
+          var mB = m < 0.92 ? m + (0.92 - m) * 0.9 : m;
+          var target = Math.max(v, mB);
+          var o = v + (target - v) * w;
+          if (o > thresh) o += (1 - o) * 0.55 * sstep(thresh, Math.min(1, thresh + 0.25), o) * strength;
+          out[i] = clamp01(o);
+        }
+        return out;
+      }
+
+      /* ---------------- link de compartilhamento ----------------
+         JSON dos campos whitelisted → base64url (sem padding), com suporte a
+         acentos via encodeURIComponent. decodeSettings devolve null em erro. */
+      var SHARE_KEYS = ["type", "widthMm", "minT", "maxT", "textOn", "textStr", "textMode",
+        "textSize", "bgSmooth", "bgThresh", "calibMin", "calibMax"];
+      function encodeSettings(obj, keys) {
+        var picked = {}, i, k;
+        keys = keys || SHARE_KEYS;
+        for (i = 0; i < keys.length; i++) {
+          k = keys[i];
+          if (obj && Object.prototype.hasOwnProperty.call(obj, k) && obj[k] !== undefined) picked[k] = obj[k];
+        }
+        var esc = encodeURIComponent(JSON.stringify(picked)), bin = "";
+        for (i = 0; i < esc.length; i++) {
+          if (esc.charAt(i) === "%") { bin += String.fromCharCode(parseInt(esc.substr(i + 1, 2), 16)); i += 2; }
+          else bin += esc.charAt(i);
+        }
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+      function decodeSettings(str) {
+        try {
+          if (typeof str !== "string" || !str) return null;
+          var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          var bin = atob(b64), esc = "", i;
+          for (i = 0; i < bin.length; i++) {
+            var h = bin.charCodeAt(i).toString(16);
+            esc += "%" + (h.length < 2 ? "0" : "") + h;
+          }
+          var obj = JSON.parse(decodeURIComponent(esc));
+          if (!obj || typeof obj !== "object") return null;
+          return obj;
+        } catch (e) { return null; }
+      }
+
+      /* ---------------- painéis e moldura dupla giratória ----------------
+         Painel plano deitado (Z = espessura, u/v em mm a partir do canto,
+         X centrado). Para montar na moldura: painel A = soupRotX(p, π/2) e
+         transladar Y -= folga/2, Z += H/2 + 5 (assenta no sulco inferior);
+         painel B = soupRotZ(soupRotX(p, π/2), π) e Y += folga/2, mesmo Z.
+         Assim os dois ficam costas com costas, cada foto legível do seu lado. */
+      function buildFlatPanelSoup(W, H, thickFn, step) {
+        return soupEnsureOutward(soupGrid({
+          u0: 0, u1: W, v0: 0, v1: H, step: step || 0.6, minWall: 0.5,
+          inside: function (u, v) { return rrInsideC(u - W / 2, v - H / 2, W, H, 2.5); },
+          top: function (u, v) { return thickFn(u, v); },
+          bot: function () { return 0; },
+          map: function (u, v, w) { return [u - W / 2, v - H / 2, w]; }
+        }));
+      }
+      // cilindro fechado (eixo Z) por grade polar manual — pino pivô
+      function soupPin(r, down, up, seg) {
+        var s = soupNew(), pts0 = [], pts1 = [], i, a;
+        for (i = 0; i < seg; i++) {
+          a = 2 * Math.PI * i / seg;
+          pts0.push([r * Math.cos(a), r * Math.sin(a), -down]);
+          pts1.push([r * Math.cos(a), r * Math.sin(a), up]);
+        }
+        var c0 = [0, 0, -down], c1 = [0, 0, up];
+        for (i = 0; i < seg; i++) {
+          var j = (i + 1) % seg;
+          soupTri(s, pts0[i], pts0[j], pts1[j]);
+          soupTri(s, pts0[i], pts1[j], pts1[i]);
+          soupTri(s, c0, pts0[j], pts0[i]);
+          soupTri(s, c1, pts1[i], pts1[j]);
+        }
+        return s;
+      }
+      // Moldura p/ 2 painéis costas com costas. P = {W, H, panelT, folga, step}.
+      // Corpo: H + 16 mm de altura (travessas de 8 embaixo/encima); pino pivô
+      // Ø6 × 8 expostos embaixo do centro (mais 2 embutidos na travessa).
+      function buildDuploFrameSoup(P) {
+        var W = P.W, H = P.H, panelT = P.panelT;
+        var folga = P.folga == null ? 1 : P.folga, step = P.step || 0.7;
+        var D = 2 * panelT + folga + 4;      // profundidade dos montantes/travessas
+        var gHalf = (2 * panelT + folga) / 2; // meia-largura do canal dos painéis
+        var Hb = H + 16;
+        var s = soupNew();
+        // montante: heightfield u=Y (profundidade), v=Z (altura), w=X 0..8;
+        // o canal dos painéis é um sulco central (w=4) na faixa dos painéis
+        function upright(left) {
+          return soupEnsureOutward(soupGrid({
+            u0: -D / 2, u1: D / 2, v0: 0, v1: Hb, step: step, minWall: 1.2,
+            inside: function (u, v) { return rrInsideC(u, v - Hb / 2, D, Hb, 2); },
+            top: function (u, v) { return (Math.abs(u) < gHalf && v > 4 && v < H + 12) ? 4 : 8; },
+            bot: function () { return 0; },
+            map: left
+              ? function (u, v, w) { return [-(W / 2 + 4) + w, u, v]; }
+              : function (u, v, w) { return [(W / 2 + 4) - w, u, v]; },
+            flip: !left
+          }));
+        }
+        soupMerge(s, upright(true));
+        soupMerge(s, upright(false));
+        var bw = W / 2 - 2.5; // travessas embutidas 1,5 mm nos montantes (união limpa no fatiador)
+        var botBar = soupGrid({
+          u0: -bw, u1: bw, v0: -D / 2, v1: D / 2, step: step, minWall: 1.2,
+          inside: function (u, v) { return rrInsideC(u, v, bw * 2, D, 1); },
+          top: function (u, v) { return Math.abs(v) < gHalf ? 5 : 8; },
+          bot: function () { return 0; }
+        });
+        soupMerge(s, soupEnsureOutward(botBar));
+        var topBar = soupGrid({
+          u0: -bw, u1: bw, v0: -D / 2, v1: D / 2, step: step, minWall: 1.2,
+          inside: function (u, v) { return rrInsideC(u, v, bw * 2, D, 1); },
+          top: function () { return 8; },
+          bot: function (u, v) { return Math.abs(v) < gHalf ? 3 : 0; }
+        });
+        soupMerge(s, soupTranslate(soupEnsureOutward(topBar), 0, 0, H + 8));
+        soupMerge(s, soupEnsureOutward(soupPin(3, 8, 2, 28)));
+        return s;
+      }
+      // Base da moldura dupla: (W·0,7) × 44 × 8, furo pivô Ø6,4 passante e
+      // rebaixo anelar (r 5..15, 1,5 de profundidade) p/ giro suave. P={W,step}
+      function buildDuploBaseSoup(P) {
+        var BW = P.W * 0.7, BD = 44, step = P.step || 0.7;
+        return soupEnsureOutward(soupGrid({
+          u0: -BW / 2, u1: BW / 2, v0: -BD / 2, v1: BD / 2, step: step, minWall: 1.2,
+          inside: function (u, v) {
+            if (u * u + v * v < 3.2 * 3.2) return false; // furo Ø6,4
+            return rrInsideC(u, v, BW, BD, 6);
+          },
+          top: function (u, v) {
+            var r2 = u * u + v * v;
+            return (r2 > 25 && r2 < 225) ? 6.5 : 8; // rebaixo anelar
+          },
+          bot: function () { return 0; }
+        }));
+      }
+
+      /* ---------------- exemplos procedurais (canvas 960×720) ---------------- */
+      function makeExampleCanvas() {
+        var c = document.createElement("canvas");
+        c.width = 960; c.height = 720;
+        return c;
+      }
+      function rngSeed(seed) {
+        return function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+      }
+      function circle(ctx, x, y, r, fill) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      }
+      function makeExampleRetrato() {
+        var c = makeExampleCanvas(), ctx = c.getContext("2d");
+        var g = ctx.createLinearGradient(0, 0, 0, 720);
+        g.addColorStop(0, "#8fd0f0"); g.addColorStop(0.6, "#dff4ff"); g.addColorStop(1, "#f7ecd2");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 720);
+        circle(ctx, 790, 120, 62, "#fff3a6"); // sol
+        ctx.fillStyle = "#ffffff"; // nuvens
+        ctx.beginPath(); ctx.ellipse(180, 110, 110, 34, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(700, 190, 90, 26, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#9db98a"; // morros
+        ctx.beginPath(); ctx.ellipse(160, 760, 420, 200, 0, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(830, 770, 420, 220, 0, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#b03a48"; // ombros/camisa
+        ctx.beginPath(); ctx.ellipse(480, 800, 300, 210, 0, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#e8b98a"; ctx.fillRect(448, 470, 64, 90); // pescoço
+        circle(ctx, 480, 340, 128, "#f2c79b"); // rosto
+        ctx.fillStyle = "#4a2c17"; // cabelo
+        ctx.beginPath(); ctx.arc(480, 320, 132, Math.PI * 0.95, Math.PI * 2.05); ctx.fill();
+        ctx.fillRect(346, 300, 26, 150); ctx.fillRect(588, 300, 26, 150);
+        circle(ctx, 432, 350, 11, "#26221f"); circle(ctx, 528, 350, 11, "#26221f"); // olhos
+        ctx.strokeStyle = "#4a2c17"; ctx.lineWidth = 7; ctx.lineCap = "round"; // sobrancelhas
+        ctx.beginPath(); ctx.moveTo(408, 322); ctx.lineTo(456, 318); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(504, 318); ctx.lineTo(552, 322); ctx.stroke();
+        ctx.strokeStyle = "#c98d5f"; ctx.lineWidth = 6; // nariz
+        ctx.beginPath(); ctx.moveTo(482, 362); ctx.lineTo(474, 392); ctx.stroke();
+        ctx.strokeStyle = "#8a4b3a"; ctx.lineWidth = 8; // sorriso
+        ctx.beginPath(); ctx.arc(480, 404, 46, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+        ctx.globalAlpha = 0.5; // bochechas
+        circle(ctx, 396, 400, 22, "#f0a08a"); circle(ctx, 564, 400, 22, "#f0a08a");
+        ctx.globalAlpha = 1;
+        return c;
+      }
+      function makeExampleAnimal() {
+        var c = makeExampleCanvas(), ctx = c.getContext("2d");
+        var g = ctx.createLinearGradient(0, 0, 0, 720);
+        g.addColorStop(0, "#101c3f"); g.addColorStop(0.7, "#2a3a6b"); g.addColorStop(1, "#3d4a7a");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 720);
+        var rnd = rngSeed(42), i; // estrelas
+        for (i = 0; i < 130; i++) circle(ctx, rnd() * 960, rnd() * 430, 1 + rnd() * 2.2, "#e8ecff");
+        ctx.fillStyle = "#f4ead0"; // lua crescente
+        ctx.beginPath();
+        ctx.arc(770, 140, 66, Math.PI * 0.35, Math.PI * 1.65);
+        ctx.arc(800, 140, 54, Math.PI * 1.6, Math.PI * 0.4, true);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#1a1426"; // chão
+        ctx.fillRect(0, 640, 960, 80);
+        ctx.fillStyle = "#241b33"; // cerca: pranchas + travessas
+        for (i = 0; i < 9; i++) {
+          var x = 40 + i * 104;
+          ctx.fillRect(x, 470, 54, 190);
+          ctx.beginPath(); ctx.moveTo(x, 470); ctx.lineTo(x + 27, 438); ctx.lineTo(x + 54, 470); ctx.closePath(); ctx.fill();
+        }
+        ctx.fillRect(0, 512, 960, 22); ctx.fillRect(0, 596, 960, 22);
+        ctx.fillStyle = "#0d0a14"; // gato sentado sobre a cerca
+        ctx.beginPath(); ctx.ellipse(480, 442, 62, 52, 0, 0, Math.PI * 2); ctx.fill(); // corpo
+        circle(ctx, 480, 368, 42, "#0d0a14"); // cabeça
+        ctx.beginPath(); ctx.moveTo(448, 340); ctx.lineTo(452, 302); ctx.lineTo(476, 330); ctx.closePath(); ctx.fill(); // orelhas
+        ctx.beginPath(); ctx.moveTo(512, 340); ctx.lineTo(508, 302); ctx.lineTo(484, 330); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#0d0a14"; ctx.lineWidth = 17; ctx.lineCap = "round"; // rabo
+        ctx.beginPath(); ctx.moveTo(536, 470); ctx.quadraticCurveTo(612, 470, 604, 396); ctx.stroke();
+        circle(ctx, 464, 368, 5.5, "#ffd76a"); circle(ctx, 496, 368, 5.5, "#ffd76a"); // olhos
+        return c;
+      }
+      function makeExamplePadrao() {
+        var c = makeExampleCanvas(), ctx = c.getContext("2d");
+        ctx.fillStyle = "#17142a"; ctx.fillRect(0, 0, 960, 720);
+        ctx.translate(480, 360);
+        var i, k;
+        function ring(r, w, color) {
+          ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke();
+        }
+        ring(320, 10, "#e8e2f4"); ring(296, 4, "#8f86c9"); ring(210, 6, "#e8e2f4"); ring(120, 5, "#8f86c9");
+        for (k = 0; k < 24; k++) { // triângulos externos
+          ctx.save(); ctx.rotate(k * Math.PI / 12);
+          ctx.beginPath(); ctx.moveTo(-13, -252); ctx.lineTo(13, -252); ctx.lineTo(0, -288); ctx.closePath();
+          ctx.fillStyle = k % 2 ? "#cfc6ee" : "#6f64b8"; ctx.fill(); ctx.restore();
+        }
+        for (k = 0; k < 12; k++) { // pétalas grandes
+          ctx.save(); ctx.rotate(k * Math.PI / 6);
+          ctx.beginPath(); ctx.ellipse(0, -162, 26, 46, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#a99be0"; ctx.fill();
+          ctx.beginPath(); ctx.ellipse(0, -162, 12, 30, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#f2edff"; ctx.fill(); ctx.restore();
+        }
+        for (k = 0; k < 36; k++) { // anel de pontos
+          ctx.save(); ctx.rotate(k * Math.PI / 18);
+          circle(ctx, 0, -228, 5, "#e8e2f4"); ctx.restore();
+        }
+        for (k = 0; k < 8; k++) { // flor interna
+          ctx.save(); ctx.rotate(k * Math.PI / 4);
+          ctx.beginPath(); ctx.ellipse(0, -74, 20, 42, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#f2edff"; ctx.fill(); ctx.restore();
+        }
+        circle(ctx, 0, 0, 34, "#ffd76a");
+        circle(ctx, 0, 0, 16, "#17142a");
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        return c;
+      }
+
+      /* exportação p/ Node (testes); no navegador as funções ficam globais */
+
       // espessura que precisa caber no sulco (quadro tem moldura elevada; abajur tem aneis)
       function pieceThick() {
         if (state.type === "quadro") return state.maxT + FRAME_RAISE + 0.35;
@@ -1302,25 +3152,37 @@
         plana: [
           { id: "nenhum", name: "Sem suporte", desc: "Só a peça" },
           { id: "mesa", name: "Suporte de mesa", desc: "Base com sulco e apoio inclinado" },
-          { id: "parede", name: "Suporte de parede", desc: "Par de apoios com furo p/ parafuso" }
+          { id: "parede", name: "Suporte de parede", desc: "Par de apoios com furo p/ parafuso" },
+          { id: "giratoria", name: "Base giratória", desc: "Discos com rolamento 608 + suporte de mesa" }
         ],
         quadro: [
           { id: "nenhum", name: "Sem suporte", desc: "Só o quadro" },
           { id: "mesa", name: "Suporte de mesa", desc: "Base com sulco e apoio inclinado" },
-          { id: "parede", name: "Suporte de parede", desc: "Par de apoios com furo p/ parafuso" }
+          { id: "parede", name: "Suporte de parede", desc: "Par de apoios com furo p/ parafuso" },
+          { id: "giratoria", name: "Base giratória", desc: "Discos com rolamento 608 + suporte de mesa" }
         ],
         curva: [
           { id: "nenhum", name: "Sem suporte", desc: "Só a peça curva" },
-          { id: "baseCurva", name: "Base curva com LED", desc: "Sulco em arco + canal p/ fita de LED" }
+          { id: "baseCurva", name: "Base curva com LED", desc: "Sulco em arco + canal p/ fita de LED" },
+          { id: "giratoria", name: "Base giratória", desc: "Discos com rolamento 608 e sulco" }
         ],
         abajur: [
           { id: "nenhum", name: "Sem suporte", desc: "Só a cúpula" },
           { id: "baseRedonda", name: "Base redonda com LED", desc: "Para a cúpula cilíndrica" },
-          { id: "quadrado", name: "Abajur quadrado", desc: "Base + topo + 4 painéis" }
+          { id: "quadrado", name: "Abajur quadrado", desc: "Base + topo + 4 painéis" },
+          { id: "giratoria", name: "Base giratória", desc: "Discos com rolamento 608 e sulco" }
         ],
         ima: [{ id: "nenhum", name: "Sem suporte", desc: "O ímã gruda direto na geladeira" }],
         chaveiro: [{ id: "nenhum", name: "Sem suporte", desc: "Vai na argola das chaves" }],
-        enfeite: [{ id: "nenhum", name: "Sem suporte", desc: "Pendura pelo furo da aba" }]
+        enfeite: [{ id: "nenhum", name: "Sem suporte", desc: "Pendura pelo furo da aba" }],
+        bola: [{ id: "nenhum", name: "Sem suporte", desc: "Pendura pela argola, com velinha LED dentro" }],
+        globo: [
+          { id: "nenhum", name: "Sem suporte", desc: "Só o globo (apoia no aro)" },
+          { id: "baseRedonda", name: "Base redonda com LED", desc: "Sulco no tamanho do aro do globo" },
+          { id: "giratoria", name: "Base giratória", desc: "Discos com rolamento 608 e sulco" }
+        ],
+        cmyk: [{ id: "nenhum", name: "Sem suporte", desc: "A base de empilhamento já vem nas peças" }],
+        duplo: [{ id: "nenhum", name: "Sem suporte", desc: "A base giratória já vem nas peças" }]
       };
       function supportAvailable() {
         var list = SUPPORTS[state.type] || SUPPORTS.plana;
@@ -1418,6 +3280,19 @@
 
       /* ---- base circular: sulco em arco (curva) ou anel (abajur) + canal de LED ---- */
       function baseCircularParams() {
+        if (state.type === "globo") {
+          var SP = sphParams(), th = pieceThick();
+          var zTop = SUP_RIM - SUP_GROOVE_FLOOR;
+          var cosTop = Math.cos(SP.thBot) + zTop / (SP.R + th);
+          var sinTop = Math.sqrt(Math.max(0.01, 1 - cosTop * cosTop));
+          var rIn = SP.R * Math.sin(SP.thBot), rOut = (SP.R + th) * sinTop;
+          var Rg2 = (rIn + rOut) / 2, gw2 = (rOut - rIn) + state.supFolga + 1.2;
+          return {
+            Rin: SP.R, thick: th, gw: gw2, Rg: Rg2,
+            Rout: Rg2 + gw2 / 2 + 9, Rl: Rg2 - gw2 / 2 - 9,
+            arc: 2 * Math.PI, arcDeg: 360, full: true
+          };
+        }
         var isShade = state.type === "abajur";
         var Rin = isShade ? state.shadeDia / 2 : state.radius;
         var thick = pieceThick();
@@ -1543,41 +3418,79 @@
       }
       function quadradoMontado(step, panelStep) {
         var P = quadradoParams();
-        var s = buildQuadradoBase(step);
-        soupMerge(s, soupTranslate(buildQuadradoTopo(step), 0, 0, SUP_GROOVE_FLOOR + P.panelH - 5));
+        var s = (state.supDimmer || state.supBateria)
+          ? quadradoBaseV2Soup({ A: P.A, t: P.t, folga: state.supFolga, dimmer: state.supDimmer, battery: state.supBateria, led: state.supLed, step: step })
+          : buildQuadradoBase(step);
+        var zOff = state.supBateria ? 19 : 0;
+        soupMerge(s, soupTranslate(buildQuadradoTopo(step), 0, 0, SUP_GROOVE_FLOOR + zOff + P.panelH - 5));
         var foto = state.sqPanels === "foto4";
         var pf = buildPanel(P.A, P.panelH, "foto", panelStep);
         var pb = buildPanel(P.A, P.panelH, foto ? "foto" : "difusor", panelStep);
         var pl = buildPanel(P.A - 2 * P.t - 0.6, P.panelH, foto ? "foto" : "difusor", panelStep);
-        soupMerge(s, soupTranslate(pf, 0, P.A / 2 - P.t, SUP_GROOVE_FLOOR));
-        soupMerge(s, soupTranslate(soupRotZ(pb, Math.PI), 0, -(P.A / 2 - P.t), SUP_GROOVE_FLOOR));
-        soupMerge(s, soupTranslate(soupRotZ(pl, -Math.PI / 2), P.A / 2 - P.t, 0, SUP_GROOVE_FLOOR));
-        soupMerge(s, soupTranslate(soupRotZ(pl, Math.PI / 2), -(P.A / 2 - P.t), 0, SUP_GROOVE_FLOOR));
+        soupMerge(s, soupTranslate(pf, 0, P.A / 2 - P.t, SUP_GROOVE_FLOOR + zOff));
+        soupMerge(s, soupTranslate(soupRotZ(pb, Math.PI), 0, -(P.A / 2 - P.t), SUP_GROOVE_FLOOR + zOff));
+        soupMerge(s, soupTranslate(soupRotZ(pl, -Math.PI / 2), P.A / 2 - P.t, 0, SUP_GROOVE_FLOOR + zOff));
+        soupMerge(s, soupTranslate(soupRotZ(pl, Math.PI / 2), -(P.A / 2 - P.t), 0, SUP_GROOVE_FLOOR + zOff));
         return s;
       }
 
       /* ---- pecas baixaveis do suporte escolhido ---- */
+      function giratoriaRout() {
+        var d = dims();
+        if (state.type === "plana" || state.type === "quadro") return Math.max(58, (d.totalW + 10) / 2 + 9);
+        return baseCircularParams().Rout + 4;
+      }
       function supportParts(step) {
         var d = dims(), parts = [];
         if (state.support === "mesa") {
-          var m = buildMesa(step);
-          parts.push({ key: "mesa", label: "Baixar suporte de mesa", file: "suporte-mesa-" + Math.round(d.totalW) + "mm.stl", soup: m.soup, factor: 0.55 });
+          if (state.supDimmer) {
+            parts.push({ key: "mesa", label: "Baixar suporte de mesa com dimmer", file: "suporte-mesa-dimmer-" + Math.round(d.totalW) + "mm.stl", soup: mesaDimmerSoup({ W: d.totalW, gw: pieceThick() + state.supFolga, restH: state.supRestH, step: step }), factor: 0.55 });
+          } else {
+            var m = buildMesa(step);
+            parts.push({ key: "mesa", label: "Baixar suporte de mesa", file: "suporte-mesa-" + Math.round(d.totalW) + "mm.stl", soup: m.soup, factor: 0.55 });
+          }
         } else if (state.support === "parede") {
           var p = buildParede(step);
           parts.push({ key: "parede", label: "Baixar suporte de parede (par)", file: "suporte-parede-" + Math.round(d.totalW) + "mm.stl", soup: p.soup, factor: 0.55 });
-        } else if (state.support === "baseCurva") {
-          parts.push({ key: "baseCurva", label: "Baixar base curva", file: "base-curva-r" + Math.round(state.radius) + "mm.stl", soup: buildBaseCircular(step), factor: 0.55 });
-        } else if (state.support === "baseRedonda") {
-          parts.push({ key: "baseRedonda", label: "Baixar base redonda", file: "base-redonda-d" + Math.round(state.shadeDia) + "mm.stl", soup: buildBaseCircular(step), factor: 0.55 });
+        } else if (state.support === "baseCurva" || state.support === "baseRedonda") {
+          var P = baseCircularParams();
+          var bs = (state.supDimmer || state.supBateria)
+            ? circularBaseSoup({ Rgroove: P.Rg, gw: P.gw, Rout: P.Rout, led: state.supLed, dimmer: state.supDimmer, battery: state.supBateria, step: step })
+            : buildBaseCircular(step);
+          var suf = (state.supDimmer ? " com dimmer" : "") + (state.supBateria ? " com bateria" : "");
+          if (state.support === "baseCurva")
+            parts.push({ key: "baseCurva", label: "Baixar base curva" + suf, file: "base-curva-r" + Math.round(state.radius) + "mm.stl", soup: bs, factor: 0.55 });
+          else
+            parts.push({ key: "baseRedonda", label: "Baixar base redonda" + suf, file: "base-redonda-d" + Math.round(state.type === "globo" ? state.globeDia : state.shadeDia) + "mm.stl", soup: bs, factor: 0.55 });
+        } else if (state.support === "giratoria") {
+          var isFlat = state.type === "plana" || state.type === "quadro";
+          var Pg = isFlat ? null : baseCircularParams();
+          var rot = rotatingBaseSoups({
+            R: giratoriaRout(),
+            Rgroove: isFlat ? giratoriaRout() - 14 : Pg.Rg,
+            gw: isFlat ? 6 : Pg.gw,
+            led: state.supLed, motorHole: state.supMotor, step: step
+          });
+          parts.push({ key: "girBaixo", label: "Baixar disco inferior (rolamento)", file: "base-giratoria-inferior.stl", soup: rot.bottom, factor: 0.55 });
+          parts.push({ key: "girCima", label: "Baixar disco superior", file: "base-giratoria-superior.stl", soup: rot.top, factor: 0.55 });
+          if (isFlat) {
+            var ms = state.supDimmer
+              ? mesaDimmerSoup({ W: d.totalW, gw: pieceThick() + state.supFolga, restH: state.supRestH, step: step })
+              : buildMesa(step).soup;
+            parts.push({ key: "mesa", label: "Baixar suporte de mesa (colar no disco)", file: "suporte-mesa-" + Math.round(d.totalW) + "mm.stl", soup: ms, factor: 0.55 });
+          }
         } else if (state.support === "quadrado") {
-          var P = quadradoParams(), foto = state.sqPanels === "foto4";
+          var P2 = quadradoParams(), foto = state.sqPanels === "foto4";
           var pstep = STEPS[state.detail];
-          parts.push({ key: "qbase", label: "Baixar base", file: "abajur-quadrado-base-" + P.A + "mm.stl", soup: buildQuadradoBase(step), factor: 0.55 });
-          parts.push({ key: "qtopo", label: "Baixar topo", file: "abajur-quadrado-topo-" + P.A + "mm.stl", soup: buildQuadradoTopo(step), factor: 0.55 });
-          parts.push({ key: "qfrente", label: "Baixar painel da frente", file: "painel-frente-" + P.A + "mm.stl", soup: buildPanel(P.A, P.panelH, "foto", pstep), factor: 1 });
-          parts.push({ key: "qfundo", label: "Baixar painel do fundo", file: "painel-fundo-" + P.A + "mm.stl", soup: buildPanel(P.A, P.panelH, foto ? "foto" : "difusor", pstep), factor: 1 });
-          parts.push({ key: "qlateral", label: "Baixar painel lateral (imprimir 2×)", file: "painel-lateral-" + P.A + "mm.stl", soup: buildPanel(P.A - 2 * P.t - 0.6, P.panelH, foto ? "foto" : "difusor", pstep), factor: 1 });
-          var cell = Math.max(P.S, P.A) + 12;
+          var qbase = (state.supDimmer || state.supBateria)
+            ? quadradoBaseV2Soup({ A: P2.A, t: P2.t, folga: state.supFolga, dimmer: state.supDimmer, battery: state.supBateria, led: state.supLed, step: step })
+            : buildQuadradoBase(step);
+          parts.push({ key: "qbase", label: "Baixar base", file: "abajur-quadrado-base-" + P2.A + "mm.stl", soup: qbase, factor: 0.55 });
+          parts.push({ key: "qtopo", label: "Baixar topo", file: "abajur-quadrado-topo-" + P2.A + "mm.stl", soup: buildQuadradoTopo(step), factor: 0.55 });
+          parts.push({ key: "qfrente", label: "Baixar painel da frente", file: "painel-frente-" + P2.A + "mm.stl", soup: buildPanel(P2.A, P2.panelH, "foto", pstep), factor: 1 });
+          parts.push({ key: "qfundo", label: "Baixar painel do fundo", file: "painel-fundo-" + P2.A + "mm.stl", soup: buildPanel(P2.A, P2.panelH, foto ? "foto" : "difusor", pstep), factor: 1 });
+          parts.push({ key: "qlateral", label: "Baixar painel lateral (imprimir 2×)", file: "painel-lateral-" + P2.A + "mm.stl", soup: buildPanel(P2.A - 2 * P2.t - 0.6, P2.panelH, foto ? "foto" : "difusor", pstep), factor: 1 });
+          var cell = Math.max(P2.S, P2.A) + 12;
           var all = soupNew();
           soupMerge(all, parts[0].soup);
           soupMerge(all, soupTranslate(soupRotX(parts[1].soup, Math.PI), cell, 0, SUP_RIM));
@@ -1585,15 +3498,26 @@
           soupMerge(all, soupTranslate(parts[3].soup, cell, -cell, 0));
           soupMerge(all, soupTranslate(parts[4].soup, 0, -2 * cell, 0));
           soupMerge(all, soupTranslate(parts[4].soup, cell, -2 * cell, 0));
-          parts.push({ key: "qtudo", label: "Baixar tudo num STL só", file: "abajur-quadrado-completo-" + P.A + "mm.stl", soup: all, factor: 0.8 });
+          parts.push({ key: "qtudo", label: "Baixar tudo num STL só", file: "abajur-quadrado-completo-" + P2.A + "mm.stl", soup: all, factor: 0.8 });
         }
         return parts;
       }
       // previa 3D: suporte montado + transformacao da peca para sentar nele
+      function sphereLift() {
+        var SP = sphParams();
+        return (state.maxT + 0.8) * Math.abs(Math.cos(SP.thBot));
+      }
       function supportPreview() {
         if (!source || state.support === "nenhum" || !supportAvailable()) return null;
         var step = 1.1;
         if (state.support === "mesa") {
+          if (state.supDimmer) {
+            var P = mesaDimmerInfo({ W: dims().totalW, gw: pieceThick() + state.supFolga, restH: state.supRestH });
+            return {
+              soup: mesaDimmerSoup({ W: dims().totalW, gw: P.gw, restH: state.supRestH, step: step }),
+              pieceFn: mesaPieceFn(P)
+            };
+          }
           var m = buildMesa(step);
           return { soup: m.soup, pieceFn: mesaPieceFn(m.P) };
         }
@@ -1601,24 +3525,65 @@
           return { soup: buildParede(step).soup, pieceFn: function (x, y, z) { return [x, y + 4.6, z + 3]; } };
         }
         if (state.support === "baseCurva" || state.support === "baseRedonda") {
+          var Pc = baseCircularParams();
+          var bs = (state.supDimmer || state.supBateria)
+            ? circularBaseSoup({ Rgroove: Pc.Rg, gw: Pc.gw, Rout: Pc.Rout, led: state.supLed, dimmer: state.supDimmer, battery: state.supBateria, step: step })
+            : buildBaseCircular(step);
+          var off = (state.supBateria ? 19 : 0);
+          if (state.type === "globo")
+            return { soup: bs, pieceFn: function (x, y, z) { return [x, y, z + SUP_GROOVE_FLOOR + off - sphereLift()]; } };
           var dy = state.type === "curva" ? state.radius : 0;
-          return { soup: buildBaseCircular(step), pieceFn: function (x, y, z) { return [x, y + dy, z + SUP_GROOVE_FLOOR]; } };
+          return { soup: bs, pieceFn: function (x, y, z) { return [x, y + dy, z + SUP_GROOVE_FLOOR + off]; } };
+        }
+        if (state.support === "giratoria") {
+          var isFlat = state.type === "plana" || state.type === "quadro";
+          var Pg = isFlat ? null : baseCircularParams();
+          var rot = rotatingBaseSoups({
+            R: giratoriaRout(), Rgroove: isFlat ? giratoriaRout() - 14 : Pg.Rg,
+            gw: isFlat ? 6 : Pg.gw, led: state.supLed, motorHole: state.supMotor, step: step
+          });
+          var asm = soupNew();
+          soupMerge(asm, rot.bottom);
+          soupMerge(asm, soupTranslate(rot.top, 0, 0, 10));
+          if (isFlat) {
+            var mP = state.supDimmer
+              ? mesaDimmerInfo({ W: dims().totalW, gw: pieceThick() + state.supFolga, restH: state.supRestH })
+              : mesaParams();
+            var mSoup = state.supDimmer
+              ? mesaDimmerSoup({ W: dims().totalW, gw: pieceThick() + state.supFolga, restH: state.supRestH, step: step })
+              : buildMesa(step).soup;
+            soupMerge(asm, soupTranslate(mSoup, 0, -mP.D / 2, 18));
+            var mFn = mesaPieceFn(mP);
+            return { soup: asm, pieceFn: function (x, y, z) { var q = mFn(x, y, z); return [q[0], q[1] - mP.D / 2, q[2] + 18]; } };
+          }
+          if (state.type === "globo")
+            return { soup: asm, pieceFn: function (x, y, z) { return [x, y, z + 14.5 - sphereLift()]; } };
+          var dy2 = state.type === "curva" ? state.radius : 0;
+          return { soup: asm, pieceFn: function (x, y, z) { return [x, y + dy2, z + 14.5]; } };
         }
         if (state.support === "quadrado") return { soup: quadradoMontado(step, 1.4), hidePiece: true };
         return null;
       }
       function supportSig() {
         return JSON.stringify([state.type, state.support, state.supFolga, state.supRestH, state.supPair,
-          state.supLed, state.supUsb, state.sqSide, state.sqH, state.sqPanels, state.width, state.maxT,
+          state.supLed, state.supUsb, state.supDimmer, state.supBateria, state.supMotor,
+          state.sqSide, state.sqH, state.sqPanels, state.width, state.maxT,
           state.minT, state.border, state.radius, state.shadeDia, state.shadeH, state.shadeAngle,
-          state.shadeRings, state.detail, state.brightness, state.contrast, state.gamma, state.invert,
-          state.mirror, state.smooth, source ? source.w + "x" + source.h : ""]);
+          state.shadeRings, state.ballDia, state.globeDia, state.sphOpen,
+          state.textOn, state.textStr, state.textMode, state.textPos, state.textSize,
+          state.bgSmooth, state.bgThresh,
+          state.detail, state.brightness, state.contrast, state.gamma, state.invert,
+          state.mirror, state.smooth, source ? source.w + "x" + source.h : "",
+          source2 ? source2.w + "x" + source2.h : ""]);
       }
 
       /* ---------------- STL export ---------------- */
       function vertexPos(g, frontArr, backArr, i, j, front) {
         var x = i * g.stepX, y = j * g.stepY;
         var t = frontArr[j * g.cols + i], b = backArr[j * g.cols + i];
+        if (isSphereType()) {
+          return sphereVertex(g.d.R, g.d.thTop, g.d.thBot, x, y, front ? t : 0, g.d.domainW, g.d.domainH, front);
+        }
         if (state.type === "abajur") {
           // cilindro centrado na origem: frente (centro da foto) em +Y, emenda atras
           var th = (x / g.d.domainW - 0.5) * state.shadeAngle * Math.PI / 180;
@@ -1635,7 +3600,7 @@
       }
       // frente = relevo da foto (+ moldura/aneis/borda); verso = bolsos do ima ou pes do quadro
       function buildThicknessGrid(g) {
-        var imgCols = state.type === "abajur"
+        var imgCols = (state.type === "abajur" || isSphereType())
           ? Math.max(8, Math.round(g.cols / g.d.repeats))
           : Math.max(8, Math.round(g.cols * g.d.imgW / g.d.domainW));
         var lum = getLum(imgCols);
@@ -1655,7 +3620,47 @@
         }
         return { front: front, back: back };
       }
+      function flipSoup(s) {
+        var out = soupNew(), p = s.pos;
+        for (var i = 0; i < p.length; i += 9) {
+          out.pos.push(p[i], p[i + 1], p[i + 2], p[i + 6], p[i + 7], p[i + 8], p[i + 3], p[i + 4], p[i + 5]);
+        }
+        return out;
+      }
+      function cmykLayerSoup(canal, step) {
+        var d = dims();
+        var cols = Math.max(24, Math.min(420, Math.round(d.imgW / Math.max(step, 0.3))));
+        var cmyk = cmykPlanes(cols);
+        return buildCmykLayerSoup(cmyk[canal], cmyk.cols, cmyk.rows, d.imgW, d.imgH, state.border, canal, step);
+      }
+      function duploPanelSoup(which, step) {
+        var d = dims();
+        var src = which === "verso" ? (source2 || source) : source;
+        var lum = getLum(Math.max(24, Math.round(d.imgW / Math.max(step, 0.3))), src);
+        var b = state.border;
+        var panel = buildFlatPanelSoup(d.totalW, d.totalH, function (u, v) {
+          var t = thicknessAt(lum, (u - b) / d.imgW, 1 - (v - b) / d.imgH);
+          return textAdjust(t, u, v, d);
+        }, step);
+        // deitado -> em pe (relevo p/ +Y), como a placa plana
+        var standing = flipSoup(soupXform(panel, function (x, y, z) { return [x, z, y]; }));
+        return soupTranslate(standing, 0, 0, d.totalH / 2);
+      }
+      function duploFramePrintSoup(step) {
+        var d = dims();
+        var frame = buildDuploFrameSoup({ W: d.totalW, H: d.totalH, panelT: state.maxT, folga: 1, step: step });
+        // imprime de cabeca para baixo: travessa superior na placa, pino para cima
+        return soupTranslate(soupRotX(frame, Math.PI), 0, 0, d.totalH + 16);
+      }
       function buildPieceSoup() {
+        if (state.type === "cmyk") {
+          var cs = cmykLayerSoup("k", STEPS[state.detail]);
+          return { soup: cs, tris: cs.pos.length / 9, g: computeGrid() };
+        }
+        if (state.type === "duplo") {
+          var fs = duploFramePrintSoup(0.6);
+          return { soup: fs, tris: fs.pos.length / 9, g: computeGrid() };
+        }
         var g = computeGrid();
         var counted = countTriangles(g);
         var inc = counted.inc;
@@ -1672,7 +3677,7 @@
             var C2 = vertexPos(g, tArr, bArr, i + 1, j + 1, false), D2 = vertexPos(g, tArr, bArr, i, j + 1, false);
             soupTri(soup, A, D, C); soupTri(soup, A, C, B);       // frente (relevo)
             soupTri(soup, A2, B2, C2); soupTri(soup, A2, C2, D2); // verso (liso)
-            var wrapX = state.type === "abajur" && state.shadeAngle >= 359;
+            var wrapX = isWrapType();
             var edges = [
               [A, B, A2, B2, j === 0 || !inc[(j - 1) * cc + i]],
               [B, C, B2, C2, (i === cc - 1 && !wrapX) || (i < cc - 1 && !inc[j * cc + i + 1])],
@@ -1686,7 +3691,31 @@
             }
           }
         }
+        if (isSphereType()) {
+          var SP = sphParams();
+          soupMerge(soup, sphereCapSoup(SP.R, SP.thTop, { thBot: SP.thBot, thick: state.maxT, lug: state.type === "bola" }));
+          var bb = soupBBox(soup);
+          if (bb.min[2] < 0) soup = soupTranslate(soup, 0, 0, -bb.min[2]);
+          return { soup: soup, tris: soup.pos.length / 9, g: g };
+        }
         return { soup: soup, tris: counted.tris, g: g };
+      }
+      function extraParts(step) {
+        var parts = [];
+        if (state.type === "cmyk") {
+          var d = dims();
+          var names = { c: ["Baixar camada Ciano", "litofania-cmyk-ciano.stl"], m: ["Baixar camada Magenta", "litofania-cmyk-magenta.stl"], y: ["Baixar camada Amarelo", "litofania-cmyk-amarelo.stl"] };
+          ["c", "m", "y"].forEach(function (id) {
+            parts.push({ key: "cmyk" + id, label: names[id][0], file: names[id][1], soup: cmykLayerSoup(id, step), factor: 1 });
+          });
+          parts.push({ key: "cmykbase", label: "Baixar base de empilhamento", file: "litofania-cmyk-base.stl", soup: buildCmykBaseSoup(d.imgW, d.imgH, state.border, cmykStackHeight()), factor: 0.55 });
+        } else if (state.type === "duplo") {
+          var d2 = dims();
+          parts.push({ key: "dupfrente", label: "Baixar painel da frente", file: "painel-frente-duplo.stl", soup: duploPanelSoup("frente", step), factor: 1 });
+          parts.push({ key: "dupverso", label: "Baixar painel do verso", file: "painel-verso-duplo.stl", soup: duploPanelSoup("verso", step), factor: 1 });
+          parts.push({ key: "dupbase", label: "Baixar base giratória do duplo", file: "base-duplo-giratorio.stl", soup: buildDuploBaseSoup({ W: d2.totalW, step: step }), factor: 0.55 });
+        }
+        return parts;
       }
       function generateSTL() {
         var out = buildPieceSoup();
@@ -1736,10 +3765,88 @@
           idx.push(vid(s.pos[i], s.pos[i + 1], s.pos[i + 2]), vid(s.pos[i + 3], s.pos[i + 4], s.pos[i + 5]), vid(s.pos[i + 6], s.pos[i + 7], s.pos[i + 8]));
         return { pos: pos, idx: idx };
       }
+      function previewSoupGL() {
+        var step = 0.9;
+        if (state.type === "cmyk") {
+          var d = dims();
+          var s = buildCmykBaseSoup(d.imgW, d.imgH, state.border, cmykStackHeight());
+          var order = ["k", "y", "m", "c"], z = 3.2;
+          order.forEach(function (id) {
+            soupMerge(s, soupTranslate(cmykLayerSoup(id, step), 0, 0, z));
+            z += 1.4;
+          });
+          var st = flipSoup(soupXform(s, function (x, y, z) { return [x, z, y]; }));
+          var bb = soupBBox(st);
+          return soupTranslate(st, 0, 0, -bb.min[2]);
+        }
+        if (state.type === "duplo") {
+          var d2 = dims();
+          var s2 = buildDuploBaseSoup({ W: d2.totalW, step: step });
+          soupMerge(s2, soupTranslate(buildDuploFrameSoup({ W: d2.totalW, H: d2.totalH, panelT: state.maxT, folga: 1, step: step }), 0, 0, 8));
+          var lumA = getLum(Math.max(24, Math.round(d2.imgW / 0.9)));
+          var pf = buildFlatPanelSoup(d2.totalW, d2.totalH, function (u, v) {
+            return textAdjust(thicknessAt(lumA, (u - state.border) / d2.imgW, 1 - (v - state.border) / d2.imgH), u, v, d2);
+          }, step);
+          var pA = flipSoup(soupXform(pf, function (x, y, z) { return [x, z, y]; }));
+          soupMerge(s2, soupTranslate(pA, 0, 0.5, d2.totalH / 2 + 13));
+          var lumB = getLum(Math.max(24, Math.round(d2.imgW / 0.9)), source2 || source);
+          var pb = buildFlatPanelSoup(d2.totalW, d2.totalH, function (u, v) {
+            return textAdjust(thicknessAt(lumB, (u - state.border) / d2.imgW, 1 - (v - state.border) / d2.imgH), u, v, d2);
+          }, step);
+          var pB = soupRotZ(flipSoup(soupXform(pb, function (x, y, z) { return [x, z, y]; })), Math.PI);
+          soupMerge(s2, soupTranslate(pB, 0, -0.5, d2.totalH / 2 + 13));
+          return s2;
+        }
+        return null;
+      }
       function buildGLMesh() {
         if (!gl && !initGL()) { setStatus("Seu navegador não suporta WebGL — use a prévia “Contra a luz”.", true); return; }
         var d = dims();
-        var maxCols = state.type === "abajur" ? 340 : 180; // cilindro pede mais voltas
+        var pvSoup = previewSoupGL();
+        if (pvSoup) {
+          var si0 = soupToIndexed(pvSoup);
+          var nv0 = si0.pos.length / 3;
+          var pos0 = new Float32Array(nv0 * 3), glow0 = new Float32Array(nv0);
+          var min0 = [1e9, 1e9, 1e9], max0 = [-1e9, -1e9, -1e9];
+          for (var v0 = 0; v0 < nv0; v0++) {
+            var gx0 = si0.pos[v0 * 3], gy0 = si0.pos[v0 * 3 + 2], gz0 = si0.pos[v0 * 3 + 1];
+            pos0[v0 * 3] = gx0; pos0[v0 * 3 + 1] = gy0; pos0[v0 * 3 + 2] = gz0;
+            glow0[v0] = 0.55;
+            if (gx0 < min0[0]) min0[0] = gx0; if (gx0 > max0[0]) max0[0] = gx0;
+            if (gy0 < min0[1]) min0[1] = gy0; if (gy0 > max0[1]) max0[1] = gy0;
+            if (gz0 < min0[2]) min0[2] = gz0; if (gz0 > max0[2]) max0[2] = gz0;
+          }
+          var cen0 = [(min0[0] + max0[0]) / 2, (min0[1] + max0[1]) / 2, (min0[2] + max0[2]) / 2];
+          var md0 = Math.max(max0[0] - min0[0], max0[1] - min0[1], max0[2] - min0[2]) || 1;
+          var sc0 = 1.72 / md0;
+          for (var v1 = 0; v1 < nv0; v1++) for (var k0 = 0; k0 < 3; k0++) pos0[v1 * 3 + k0] = (pos0[v1 * 3 + k0] - cen0[k0]) * sc0;
+          var gi0 = [];
+          for (var t0 = 0; t0 < si0.idx.length; t0 += 3) gi0.push(si0.idx[t0], si0.idx[t0 + 2], si0.idx[t0 + 1]);
+          var indices0 = new Uint32Array(gi0);
+          var norm0 = new Float32Array(nv0 * 3);
+          for (var t1 = 0; t1 < indices0.length; t1 += 3) {
+            var ia0 = indices0[t1] * 3, ib0 = indices0[t1 + 1] * 3, ic0 = indices0[t1 + 2] * 3;
+            var ux0 = pos0[ib0] - pos0[ia0], uy0 = pos0[ib0 + 1] - pos0[ia0 + 1], uz0 = pos0[ib0 + 2] - pos0[ia0 + 2];
+            var vx0 = pos0[ic0] - pos0[ia0], vy0 = pos0[ic0 + 1] - pos0[ia0 + 1], vz0 = pos0[ic0 + 2] - pos0[ia0 + 2];
+            var nx0 = uy0 * vz0 - uz0 * vy0, ny0 = uz0 * vx0 - ux0 * vz0, nz0 = ux0 * vy0 - uy0 * vx0;
+            [ia0, ib0, ic0].forEach(function (ii) { norm0[ii] += nx0; norm0[ii + 1] += ny0; norm0[ii + 2] += nz0; });
+          }
+          for (var n0 = 0; n0 < nv0; n0++) {
+            var len0 = Math.sqrt(norm0[n0 * 3] ** 2 + norm0[n0 * 3 + 1] ** 2 + norm0[n0 * 3 + 2] ** 2) || 1;
+            norm0[n0 * 3] /= len0; norm0[n0 * 3 + 1] /= len0; norm0[n0 * 3 + 2] /= len0;
+          }
+          if (glBuffers) { gl.deleteBuffer(glBuffers.pos); gl.deleteBuffer(glBuffers.norm); gl.deleteBuffer(glBuffers.glow); gl.deleteBuffer(glBuffers.idx); }
+          function mkBuf0(target, arr) { var b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, arr, gl.STATIC_DRAW); return b; }
+          glBuffers = {
+            pos: mkBuf0(gl.ARRAY_BUFFER, pos0), norm: mkBuf0(gl.ARRAY_BUFFER, norm0),
+            glow: mkBuf0(gl.ARRAY_BUFFER, glow0), idx: mkBuf0(gl.ELEMENT_ARRAY_BUFFER, indices0)
+          };
+          glCount = indices0.length;
+          glDirty = false;
+          drawGL();
+          return;
+        }
+        var maxCols = (state.type === "abajur" || isSphereType()) ? 340 : 180; // cilindro/esfera pede mais voltas
         var cols = d.domainW >= d.domainH ? maxCols : Math.max(70, Math.round(maxCols * d.domainW / d.domainH));
         var rows = Math.max(40, Math.round(cols * d.domainH / d.domainW));
         if (rows > 220) { cols = Math.round(cols * 220 / rows); rows = 220; }
@@ -1770,12 +3877,23 @@
             var A = j2 * cols + i2, B = A + 1, Dd = A + cols, C = Dd + 1;
             quadM(A, C, B, Dd);                                  // frente (relevo)
             quadM(A + back, B + back, C + back, Dd + back);      // verso
-            var wrapX = state.type === "abajur" && state.shadeAngle >= 359;
+            var wrapX = isWrapType();
             if (j2 === 0 || !cellIncluded(g, i2, j2 - 1)) quadM(A, B, B + back, A + back);
             if ((i2 === cc - 1 && !wrapX) || (i2 < cc - 1 && !cellIncluded(g, i2 + 1, j2))) quadM(B, C, C + back, B + back);
             if (j2 === rr - 1 || !cellIncluded(g, i2, j2 + 1)) quadM(C, Dd, Dd + back, C + back);
             if ((i2 === 0 && !wrapX) || (i2 > 0 && !cellIncluded(g, i2 - 1, j2))) quadM(Dd, A, A + back, Dd + back);
           }
+        }
+        if (isSphereType()) {
+          var SPg = sphParams();
+          var cap = sphereCapSoup(SPg.R, SPg.thTop, { thBot: SPg.thBot, thick: state.maxT, lug: state.type === "bola" });
+          cap = soupTranslate(cap, 0, 0, sphereLift());
+          if (sup && sup.pieceFn) cap = soupXform(cap, function (x, y, z) { return sup.pieceFn(x, y, z); });
+          var sci = soupToIndexed(cap);
+          var soff = mpos.length / 3;
+          for (var sq = 0; sq < sci.pos.length; sq++) mpos.push(sci.pos[sq]);
+          for (var sq2 = 0; sq2 < sci.pos.length / 3; sq2++) glowArr.push(0.1);
+          for (var sq3 = 0; sq3 < sci.idx.length; sq3++) idxArr.push(sci.idx[sq3] + soff);
         }
         if (sup) {
           var si = soupToIndexed(sup.soup);
@@ -1907,6 +4025,30 @@
           state.shadeAngle = clamp(state.shadeAngle, 180, 360);
           state.hole = false;
         }
+        if (isSphereType()) {
+          state.ballDia = clamp(state.ballDia, 60, 100);
+          state.globeDia = clamp(state.globeDia, 100, 160);
+          state.sphOpen = clamp(state.sphOpen, 120, 150);
+          state.hole = false;
+        }
+        if (state.type === "cmyk") {
+          state.border = clamp(state.border, 6, 15); // moldura dos pinos de registro
+          state.width = clamp(state.width, 50, 220);
+          state.hole = false;
+        }
+        if (state.type === "duplo") {
+          state.border = clamp(state.border, 6, 14);
+          state.width = clamp(state.width, 50, 200);
+          state.hole = false;
+        }
+        state.bgSmooth = clamp(state.bgSmooth, 0, 100);
+        state.bgThresh = clamp(state.bgThresh, 50, 100);
+        state.cropMargin = clamp(state.cropMargin, 0, 150);
+        state.textSize = clamp(state.textSize, 3, 10);
+        if (state.textOn && (state.type === "plana" || state.type === "quadro" || state.type === "ima" || state.type === "duplo")) {
+          var needB = Math.ceil(state.textSize + 2);
+          if (state.border < needB) state.border = Math.min(24, needB);
+        }
         if (state.maxT < state.minT + 0.4) state.maxT = Math.round((state.minT + 0.4) * 10) / 10;
         if (state.hole && state.border < 8) state.border = 8;
         if (state.type === "curva") {
@@ -1923,6 +4065,7 @@
         renderBacklit();
         updateStats();
         updateSupportPanel();
+        updateExtraPanel();
         updateP1SPanel();
         glDirty = true;
         if (activeTab === "gl") buildGLMesh();
@@ -1948,17 +4091,23 @@
           b.setAttribute("aria-pressed", String(b.getAttribute("data-sqpanels") === state.sqPanels));
         });
         var sup = state.support;
-        var hasGroove = sup === "mesa" || sup === "parede" || sup === "baseCurva" || sup === "baseRedonda" || sup === "quadrado";
-        var hasLed = sup === "baseCurva" || sup === "baseRedonda" || sup === "quadrado";
+        var hasGroove = sup === "mesa" || sup === "parede" || sup === "baseCurva" || sup === "baseRedonda" || sup === "quadrado" || sup === "giratoria";
+        var hasLed = sup === "baseCurva" || sup === "baseRedonda" || sup === "quadrado" || sup === "giratoria";
         $("#sup-folga-row").classList.toggle("hidden", !hasGroove);
         $("#sup-rest-row").classList.toggle("hidden", sup !== "mesa");
-        $("#sup-pair-row").classList.toggle("hidden", sup !== "mesa");
+        $("#sup-pair-row").classList.toggle("hidden", sup !== "mesa" || state.supDimmer);
         $("#sup-led-row").classList.toggle("hidden", !hasLed);
-        $("#sup-usb-row").classList.toggle("hidden", !hasLed);
+        $("#sup-usb-row").classList.toggle("hidden", !hasLed || state.supDimmer || state.supBateria);
         $("#sup-sq-row").classList.toggle("hidden", sup !== "quadrado");
+        $("#sup-dimmer-row").classList.toggle("hidden", !(sup === "mesa" || sup === "baseCurva" || sup === "baseRedonda" || sup === "quadrado"));
+        $("#sup-bateria-row").classList.toggle("hidden", !(sup === "baseCurva" || sup === "baseRedonda" || sup === "quadrado"));
+        $("#sup-motor-row").classList.toggle("hidden", sup !== "giratoria");
         $("#supPair").checked = state.supPair;
         $("#supLed").checked = state.supLed;
         $("#supUsb").checked = state.supUsb;
+        $("#supDimmer").checked = state.supDimmer;
+        $("#supBateria").checked = state.supBateria;
+        $("#supMotor").checked = state.supMotor;
         $("#sup-desc").textContent = {
           plana: "A placa pode ir na mesa (base com sulco) ou na parede (par de apoios com parafuso).",
           quadro: "Além do pé integrado, o quadro pode ir numa base de mesa ou em apoios de parede.",
@@ -1966,7 +4115,11 @@
           abajur: "A cúpula pode ganhar uma base redonda com LED — ou virar um abajur quadrado de painéis planos.",
           ima: "Este tipo não precisa de suporte: os ímãs seguram a peça na geladeira.",
           chaveiro: "Este tipo não precisa de suporte: vai direto na argola das chaves.",
-          enfeite: "Este tipo não precisa de suporte: pendura pelo furo da aba, com fio ou fita."
+          enfeite: "Este tipo não precisa de suporte: pendura pelo furo da aba, com fio ou fita.",
+          bola: "A bola pendura pela argola: fio ou fita no topo e uma velinha LED dentro, pela abertura de baixo.",
+          globo: "O globo pode apoiar no próprio aro ou ganhar uma base com LED — inclusive giratória.",
+          cmyk: "As camadas empilham na base com pinos que já vem nas peças, abaixo da prévia.",
+          duplo: "A moldura gira no pivô da base que já vem nas peças, abaixo da prévia."
         }[state.type];
         $("#sup-note").textContent = {
           nenhum: "",
@@ -1975,8 +4128,16 @@
           parede: "Dois apoios com furo escareado de Ø 4,5 mm para parafuso com bucha. Encaixe a peça nos sulcos depois de fixar os apoios na parede, nivelados.",
           baseCurva: "A peça curva encaixa no sulco em arco. Cole a fita de LED no canal interno e passe o cabo pela canaleta lateral. Use só LED fria.",
           baseRedonda: "A cúpula encaixa no sulco circular. Cole a fita de LED no canal interno; o cabo sai pela canaleta de trás ou pelo furo central de 8 mm. Use só LED fria.",
-          quadrado: "Monte assim: painéis nos sulcos da base (relevo para fora), topo por cima travando tudo. Fita de LED no canal interno quadrado; cabo pela canaleta traseira, por baixo do painel de trás. Painel lateral: imprima 2×."
+          quadrado: "Monte assim: painéis nos sulcos da base (relevo para fora), topo por cima travando tudo. Fita de LED no canal interno quadrado; cabo pela canaleta traseira, por baixo do painel de trás. Painel lateral: imprima 2×.",
+          giratoria: "Monte assim: rolamento 608 (22 × 8 × 7 mm) prensado no bolso do disco inferior; o boss do disco superior cola/prensa na face do anel interno. A peça encaixa no sulco do disco superior e gira com a mão." +
+            ((state.type === "plana" || state.type === "quadro") ? " Cole o suporte de mesa sobre o disco superior com supercola." : "")
         }[sup] || "";
+        if (state.supDimmer && sup !== "nenhum")
+          $("#sup-note").textContent += " Dimmer USB-C: cole o módulo touch/dimmer sob o rebaixo redondo e a fita/módulo LED no canal; o cabo USB-C sai pelo entalhe.";
+        if (state.supBateria && sup !== "nenhum")
+          $("#sup-note").textContent += " Bateria: o suporte 18650 (75 × 21 × 15 mm) entra no bolso de baixo; interruptor no furo da borda. Nunca solde direto na célula.";
+        if (sup === "giratoria" && state.supMotor)
+          $("#sup-note").textContent += " Furo de motor: um motoredutor de eixo 5 mm sob o disco inferior atravessa os furos e prensa no boss (motor opcional, comprado à parte).";
         var info = $("#sup-info"), dl = $("#sup-downloads");
         if (sup === "nenhum" || !source) {
           info.textContent = "";
@@ -2009,6 +4170,32 @@
             (sup === "quadrado" ? " (base/topo a 20%, painéis a 100%)" : " com 20% de preenchimento");
         }
       }
+      var extraCache = { sig: "", parts: null };
+      function updateExtraPanel() {
+        var info = $("#extra-info"), dl = $("#extra-downloads");
+        if (!source || (state.type !== "cmyk" && state.type !== "duplo")) {
+          info.textContent = ""; dl.innerHTML = ""; extraCache = { sig: "", parts: null };
+          return;
+        }
+        var sig = supportSig();
+        if (extraCache.sig === sig) return;
+        var parts = extraParts(0.6);
+        extraCache = { sig: sig, parts: parts };
+        dl.innerHTML = "";
+        parts.forEach(function (pt) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn";
+          b.textContent = pt.label;
+          b.setAttribute("data-extradl", pt.key);
+          dl.appendChild(b);
+        });
+        var grams = 0;
+        parts.forEach(function (pt) { grams += soupGrams(pt.soup, pt.factor); });
+        info.textContent = state.type === "cmyk"
+          ? "Camadas Ciano/Magenta/Amarelo + base de empilhamento ≈ " + fmt(grams, 0) + " g (a camada Branco/K é o botão “Baixar STL” acima). Empilhe: luz → Branco → Amarelo → Magenta → Ciano."
+          : "Painéis da frente e do verso + base giratória ≈ " + fmt(grams, 0) + " g (a moldura é o botão “Baixar STL” acima; imprima a moldura de cabeça para baixo, pino para cima).";
+      }
       function downloadBlob(blob, name) {
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
@@ -2031,10 +4218,24 @@
         $("#quadro-ctl").classList.toggle("hidden", state.type !== "quadro");
         $("#shade-ctl").classList.toggle("hidden", state.type !== "abajur");
         $("#ornament-ctl").classList.toggle("hidden", state.type !== "enfeite");
-        $("#border-ctl").classList.toggle("hidden", state.type === "abajur");
-        $("#width-ctl").classList.toggle("hidden", state.type === "abajur");
+        $("#sphere-ctl").classList.toggle("hidden", !isSphereType());
+        $("#sphere-title").textContent = state.type === "bola" ? "Bola de Natal" : "Globo luminária";
+        $("#balldia-ctl").classList.toggle("hidden", state.type !== "bola");
+        $("#globedia-ctl").classList.toggle("hidden", state.type !== "globo");
+        $("#cmyk-ctl").classList.toggle("hidden", state.type !== "cmyk");
+        $("#duplo-ctl").classList.toggle("hidden", state.type !== "duplo");
+        var textType = state.type === "plana" || state.type === "quadro" || state.type === "ima" || state.type === "duplo";
+        $("#text-ctl").classList.toggle("hidden", !textType);
+        $("#text-fields").classList.toggle("hidden", !state.textOn);
+        $("#textOn").checked = state.textOn;
+        if (document.activeElement !== $("#textStr")) $("#textStr").value = state.textStr;
+        $$("[data-textmode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-textmode") === state.textMode)); });
+        $$("[data-textpos]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-textpos") === state.textPos)); });
+        $("#border-ctl").classList.toggle("hidden", state.type === "abajur" || isSphereType());
+        $("#width-ctl").classList.toggle("hidden", state.type === "abajur" || isSphereType());
         $("#hole-row").classList.toggle("hidden",
-          state.type === "chaveiro" || state.type === "abajur" || state.type === "enfeite");
+          state.type === "chaveiro" || state.type === "abajur" || state.type === "enfeite" ||
+          isSphereType() || state.type === "cmyk" || state.type === "duplo");
         $("#invert").checked = state.invert;
         $("#mirror").checked = state.mirror;
         $("#smooth").checked = state.smooth;
@@ -2045,27 +4246,39 @@
         $("#width-label").textContent = state.type === "enfeite" ? "Tamanho do enfeite" : "Largura da imagem";
         $("#size-sub").textContent = state.type === "abajur"
           ? "Diâmetro, altura e ângulo da cúpula ficam no painel do abajur, no cartão 5."
-          : state.type === "enfeite"
-            ? "A foto é recortada dentro do formato escolhido."
-            : "A altura acompanha a proporção da foto.";
+          : isSphereType()
+            ? "Diâmetro e abertura da esfera ficam no painel dela, no cartão 5."
+            : state.type === "enfeite"
+              ? "A foto é recortada dentro do formato escolhido."
+              : state.type === "cmyk"
+                ? "Largura da foto; a moldura guarda os pinos de registro das camadas."
+                : state.type === "duplo"
+                  ? "Largura dos painéis; a moldura e a base acompanham."
+                  : "A altura acompanha a proporção da foto.";
         $("#border-label").textContent = state.type === "quadro" ? "Largura da moldura do quadro"
-          : state.type === "enfeite" ? "Largura da borda reforçada" : "Largura da moldura";
+          : state.type === "enfeite" ? "Largura da borda reforçada"
+          : state.type === "cmyk" ? "Moldura dos pinos de registro" : "Largura da moldura";
         $("#border-hint").textContent = state.type === "quadro"
           ? "Moldura larga e elevada, com chanfro e sulco decorativo. 12 mm é o clássico de quadrinho."
           : state.type === "enfeite"
             ? "Borda elevada seguindo o formato, em volta da foto recortada."
-            : "Borda na espessura máxima, em volta da imagem. Dá rigidez e acabamento.";
+            : state.type === "cmyk"
+              ? "Moldura onde ficam os 4 furos dos pinos de registro (mínimo 6 mm)."
+              : "Borda na espessura máxima, em volta da imagem. Dá rigidez e acabamento.";
         $$('[data-bind="width"]').forEach(function (el) {
           el.min = state.type === "enfeite" ? 35 : 30;
           el.max = state.type === "enfeite" ? 140 : 250;
         });
         $$('[data-bind="border"]').forEach(function (el) {
-          el.min = state.type === "quadro" ? 7 : state.type === "enfeite" ? 3 : 0;
-          el.max = state.type === "quadro" ? 24 : state.type === "enfeite" ? 8 : 15;
+          el.min = state.type === "quadro" ? 7 : state.type === "enfeite" ? 3 : (state.type === "cmyk" || state.type === "duplo") ? 6 : 0;
+          el.max = state.type === "quadro" ? 24 : state.type === "enfeite" ? 8 : state.type === "duplo" ? 14 : 15;
         });
         if (activeTab === "backlit") {
           $("#stage-badge").textContent = state.type === "abajur"
-            ? "Cúpula acesa, vista de frente" : "Simulação com luz atrás";
+            ? "Cúpula acesa, vista de frente"
+            : isSphereType() ? "Esfera acesa, vista de frente"
+            : state.type === "cmyk" ? "Simulação da cor contra a luz"
+            : "Simulação com luz atrás";
         }
         $("#light").value = state.light;
         $("#light-val").textContent = state.light + "%";
@@ -2087,7 +4300,11 @@
           chaveiro: "STL binário em milímetros, já em pé, com a aba e o furo de 5 mm para a argola.",
           quadro: "STL binário em milímetros, já em pé com a moldura elevada — imprima com brim.",
           abajur: "STL binário em milímetros, cúpula já em pé e sem suportes — use lâmpada LED fria, com folga.",
-          enfeite: "STL binário em milímetros, já em pé com a aba e o furo — pode deitar no fatiador, se preferir."
+          enfeite: "STL binário em milímetros, já em pé com a aba e o furo — pode deitar no fatiador, se preferir.",
+          bola: "STL da bola com a tampa e a argola — em pé sobre o aro, brim de 8 mm, sem suportes.",
+          globo: "STL do globo com a tampa — em pé sobre o aro, brim de 8 mm, sem suportes.",
+          cmyk: "STL da camada Branco/K (deitada). As camadas Ciano/Magenta/Amarelo e a base estão nos botões abaixo.",
+          duplo: "STL da moldura (imprima de cabeça para baixo, pino para cima). Painéis e base estão nos botões abaixo."
         }[state.type];
       }
 
@@ -2128,7 +4345,11 @@
             chaveiro: "Chaveiro: 50 mm, aba reforçada com furo de 5 mm e cantos arredondados.",
             quadro: "Quadro: imagem de 120 mm com moldura elevada de 12 mm e pé de apoio atrás.",
             abajur: "Abajur: cúpula de Ø 120 × 100 mm envolvendo a foto ao redor da lâmpada LED.",
-            enfeite: "Enfeite pendurável: 70 mm, borda reforçada e furo no topo para o fio ou a fita."
+            enfeite: "Enfeite pendurável: 70 mm, borda reforçada e furo no topo para o fio ou a fita.",
+            bola: "Bola de Natal: esfera de Ø 80 mm com argola — velinha LED dentro, pela abertura de baixo.",
+            globo: "Globo luminária: esfera de Ø 120 mm para a base redonda ou giratória, com LED dentro.",
+            cmyk: "Colorida CMYK: 4 camadas (branco, amarelo, magenta, ciano) empilhadas nos pinos da base.",
+            duplo: "Porta-retrato duplo: duas fotos costas com costas girando na base pelo pivô."
           }[type]);
         });
       });
@@ -2143,7 +4364,7 @@
             ": a foto já aparece recortada na prévia contra a luz.");
         });
       });
-      ["invert", "mirror", "smooth", "frameFoot", "shadeRings", "supPair", "supLed", "supUsb"].forEach(function (id) {
+      ["invert", "mirror", "smooth", "frameFoot", "shadeRings", "supPair", "supLed", "supUsb", "supDimmer", "supBateria", "supMotor", "textOn"].forEach(function (id) {
         $("#" + id).addEventListener("change", function (e) { state[id] = e.target.checked; scheduleUpdate(); });
       });
       $("#sup-seg").addEventListener("click", function (e) {
@@ -2155,6 +4376,36 @@
       });
       $$("[data-sqpanels]").forEach(function (b) {
         b.addEventListener("click", function () { state.sqPanels = b.getAttribute("data-sqpanels"); scheduleUpdate(); });
+      });
+      $$("[data-textmode]").forEach(function (b) {
+        b.addEventListener("click", function () { state.textMode = b.getAttribute("data-textmode"); scheduleUpdate(); });
+      });
+      $$("[data-textpos]").forEach(function (b) {
+        b.addEventListener("click", function () { state.textPos = b.getAttribute("data-textpos"); scheduleUpdate(); });
+      });
+      $("#textStr").addEventListener("input", function (e) { state.textStr = e.target.value; scheduleUpdate(); });
+      $("#extra-downloads").addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("[data-extradl]") : null;
+        if (!b || b.disabled) return;
+        var key = b.getAttribute("data-extradl");
+        b.disabled = true;
+        var label = b.textContent;
+        b.textContent = "Gerando…";
+        setTimeout(function () {
+          try {
+            var parts = extraParts(STEPS[state.detail]);
+            var pt = null;
+            parts.forEach(function (p) { if (p.key === key) pt = p; });
+            if (!pt) throw new Error("parte nao encontrada");
+            var header = "Peca " + pt.key + " - gerador de litofania 3D v" + APP_VERSION;
+            downloadBlob(soupToSTLBlob(pt.soup, header), pt.file);
+            setStatus("STL gerado: " + pt.file + " (" + (pt.soup.pos.length / 9).toLocaleString("pt-BR") + " triângulos). Boa impressão!");
+          } catch (err) {
+            setStatus("Algo falhou ao gerar a peça. Tente de novo.", true);
+          }
+          b.disabled = false;
+          b.textContent = label;
+        }, 30);
       });
       $("#sup-downloads").addEventListener("click", function (e) {
         var b = e.target.closest ? e.target.closest("[data-supdl]") : null;
@@ -2229,6 +4480,19 @@
       window.addEventListener("resize", function () { if (activeTab === "gl") drawGL(); });
 
       /* ---------------- upload ---------------- */
+      function setOrig(canvas, name, url) {
+        origSource = { canvas: canvas, w: canvas.width, h: canvas.height, name: name };
+        $("#crop-restore").classList.add("hidden");
+        setSource(canvas, name, url);
+      }
+      function applyCrop(rect) {
+        if (!origSource || !rect) return;
+        var c = document.createElement("canvas");
+        c.width = Math.max(8, Math.round(rect.w)); c.height = Math.max(8, Math.round(rect.h));
+        c.getContext("2d").drawImage(origSource.canvas, rect.x, rect.y, rect.w, rect.h, 0, 0, c.width, c.height);
+        setSource(c, origSource.name + " (recorte)", null);
+        $("#crop-restore").classList.remove("hidden");
+      }
       function loadFile(file) {
         if (!file) return;
         if (!/^image\//.test(file.type)) { setStatus("Esse arquivo não é uma imagem. Envie JPG, PNG ou WebP.", true); return; }
@@ -2240,7 +4504,7 @@
           c.width = Math.round(img.naturalWidth * scale);
           c.height = Math.round(img.naturalHeight * scale);
           c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-          setSource(c, file.name, url);
+          setOrig(c, file.name, url);
           setStatus("Foto carregada! Ajuste e confira a prévia contra a luz.");
         };
         img.onerror = function () {
@@ -2267,16 +4531,106 @@
           if (/^image\//.test(items[i].type)) { loadFile(items[i].getAsFile()); break; }
         }
       });
-      $("#rotate").addEventListener("click", function () {
-        if (!source) return;
+      function rotatedCanvas(src) {
         var c = document.createElement("canvas");
-        c.width = source.h; c.height = source.w;
+        c.width = src.h; c.height = src.w;
         var ctx = c.getContext("2d");
         ctx.translate(c.width / 2, c.height / 2);
         ctx.rotate(Math.PI / 2);
-        ctx.drawImage(source.canvas, -source.w / 2, -source.h / 2);
-        setSource(c, source.name, null);
+        ctx.drawImage(src.canvas, -src.w / 2, -src.h / 2);
+        return c;
+      }
+      $("#rotate").addEventListener("click", function () {
+        if (!source) return;
+        if (origSource) {
+          var oc = rotatedCanvas(origSource);
+          origSource = { canvas: oc, w: oc.width, h: oc.height, name: origSource.name };
+        }
+        setSource(rotatedCanvas(source), source.name, null);
       });
+      $("#crop-faces").addEventListener("click", function () {
+        if (!origSource) return;
+        var btn = $("#crop-faces");
+        if (typeof window.FaceDetector === "undefined") {
+          setStatus("Este navegador não tem detecção de rostos — use o recorte manual abaixo.", true);
+          $("#crop-manual").open = true;
+          return;
+        }
+        btn.disabled = true;
+        try {
+          var det = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 10 });
+          det.detect(origSource.canvas).then(function (faces) {
+            btn.disabled = false;
+            var list = (faces || []).map(function (f) {
+              var b = f.boundingBox;
+              return { x: b.x, y: b.y, w: b.width, h: b.height };
+            });
+            var rect = cropRectFromFaces(list, origSource.w, origSource.h, state.cropMargin / 100);
+            if (!rect) {
+              setStatus("Nenhum rosto encontrado nesta foto — use o recorte manual.", true);
+              $("#crop-manual").open = true;
+              return;
+            }
+            applyCrop(rect);
+            setStatus(list.length + (list.length === 1 ? " rosto encontrado" : " rostos encontrados") + " — foto recortada nos rostos.");
+          }).catch(function () {
+            btn.disabled = false;
+            setStatus("A detecção de rostos falhou — use o recorte manual.", true);
+          });
+        } catch (e) {
+          btn.disabled = false;
+          setStatus("A detecção de rostos falhou — use o recorte manual.", true);
+        }
+      });
+      $("#crop-apply").addEventListener("click", function () {
+        if (!origSource) return;
+        var rect = cropRectManual(origSource.w, origSource.h, state.cropL, state.cropR, state.cropT, state.cropB);
+        if (!rect) { setStatus("Recorte vazio — reduza as margens.", true); return; }
+        applyCrop(rect);
+        setStatus("Recorte manual aplicado.");
+      });
+      $("#crop-restore").addEventListener("click", function () {
+        if (!origSource) return;
+        setSource(origSource.canvas, origSource.name, null);
+        $("#crop-restore").classList.add("hidden");
+        setStatus("Foto original restaurada.");
+      });
+      function initExamples() {
+        var makers = { paisagem: makeSample, retrato: makeExampleRetrato, animal: makeExampleAnimal, padrao: makeExamplePadrao };
+        var names = { paisagem: "Exemplo: paisagem", retrato: "Exemplo: retrato", animal: "Exemplo: animal", padrao: "Exemplo: padrão" };
+        Object.keys(makers).forEach(function (k) {
+          var img = $("#ex-" + k);
+          try { if (img) img.src = makers[k]().toDataURL("image/png"); } catch (e) {}
+        });
+        $$("[data-example]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var k = b.getAttribute("data-example");
+            setOrig(makers[k](), names[k], null);
+            setStatus("Exemplo carregado — experimente os tipos de peça!");
+          });
+        });
+      }
+      function loadFile2(file) {
+        if (!file) return;
+        if (!/^image\//.test(file.type)) { setStatus("Esse arquivo não é uma imagem. Envie JPG, PNG ou WebP.", true); return; }
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          var scale = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+          var c = document.createElement("canvas");
+          c.width = Math.round(img.naturalWidth * scale);
+          c.height = Math.round(img.naturalHeight * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          source2 = { canvas: c, w: c.width, h: c.height, name: file.name };
+          $("#duplo-info").textContent = "Verso: " + file.name + " (" + c.width + " × " + c.height + " px).";
+          scheduleUpdate();
+          setStatus("Segunda foto carregada para o verso do porta-retrato!");
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); setStatus("Não consegui abrir essa imagem.", true); };
+        img.src = url;
+      }
+      $("#pick2").addEventListener("click", function () { $("#file2").click(); });
+      $("#file2").addEventListener("change", function (e) { loadFile2(e.target.files[0]); e.target.value = ""; });
 
       /* ---------------- download ---------------- */
       $("#download").addEventListener("click", function () {
@@ -2289,6 +4643,10 @@
             var out = generateSTL();
             var name = state.type === "abajur"
               ? "litofania-abajur-d" + Math.round(state.shadeDia) + "x" + Math.round(state.shadeH) + "mm.stl"
+              : state.type === "bola" ? "litofania-bola-de-natal-d" + Math.round(state.ballDia) + "mm.stl"
+              : state.type === "globo" ? "litofania-globo-d" + Math.round(state.globeDia) + "mm.stl"
+              : state.type === "cmyk" ? "litofania-cmyk-branco-k.stl"
+              : state.type === "duplo" ? "moldura-duplo-giratorio.stl"
               : "litofania-" + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.domainH) + "mm" +
                 (state.type === "plana" ? "" : "-" + TYPE_NAMES[state.type]) + ".stl";
             var url = URL.createObjectURL(out.blob);
@@ -2559,6 +4917,16 @@
         if (state.type === "enfeite" || state.type === "chaveiro") {
           return { w: d.totalW, d: d.domainH, h: state.maxT + (state.type === "enfeite" ? RIM_RAISE : 0), brim: 6, flat: true };
         }
+        if (isSphereType()) {
+          var Rr2 = d.R + state.maxT + 0.8;
+          return { w: 2 * Rr2, d: 2 * Rr2, h: d.totalH + (state.type === "bola" ? sphereLugExtra() : 0), brim: 8 };
+        }
+        if (state.type === "cmyk") {
+          return { w: d.totalW, d: d.domainH, h: 2.4, brim: 4, flat: true };
+        }
+        if (state.type === "duplo") {
+          return { w: d.totalW + 16, d: 2 * state.maxT + 6, h: d.totalH + 24, brim: 6 };
+        }
         return { w: d.totalW, d: state.maxT, h: d.domainH, brim: 6 };
       }
       function pieceFitsP1S() {
@@ -2569,9 +4937,14 @@
         var d = dims();
         if (state.support === "mesa") return d.totalW + 10 + 2 * 4 <= PRINTERS.p1s.usable;
         if (state.support === "baseCurva") return 2 * (state.radius + 12.4) + 2 * 4 <= PRINTERS.p1s.usable;
+        if (state.support === "giratoria") return 2 * giratoriaRout() + 2 * 4 <= PRINTERS.p1s.usable;
         return true;
       }
       function maxFitWidth() {
+        if (isSphereType()) {
+          var maxDiaS = PRINTERS.p1s.usable - 2 * 8 - 2 * (state.maxT + 0.8);
+          return { dia: Math.floor(Math.min(state.type === "bola" ? 100 : 160, maxDiaS)), h: 254 };
+        }
         if (state.type === "abajur") {
           var maxDia = 252 - 2 * 6 - 2 * pieceThick();
           if (state.support === "baseRedonda") maxDia = Math.min(maxDia, 252 - 2 * 4 - 27);
@@ -2605,6 +4978,14 @@
       function pieceEstimate() {
         var sig = supportSig();
         if (estCache.sig === sig && estCache.piece) return estCache.piece;
+        if (isSphereType() || state.type === "cmyk" || state.type === "duplo") {
+          var volS = Math.abs(soupVolume(buildPieceSoup().soup));
+          if (state.type === "cmyk" || state.type === "duplo")
+            extraParts(0.8).forEach(function (pt) { volS += Math.abs(soupVolume(pt.soup)) * pt.factor; });
+          var estS = { grams: volS / 1000 * 1.24, hours: volS / (0.12 * 0.42) / 36 * 1.25 / 3600 };
+          estCache.sig = sig; estCache.piece = estS;
+          return estS;
+        }
         var g = computeGrid();
         var counted = countTriangles(g), inc = counted.inc;
         var tg = buildThicknessGrid(g);
@@ -2647,7 +5028,11 @@
         chaveiro: "deitado, foto para cima (o 3MF já vem assim; no STL, gire 90° no fatiador)",
         quadro: "em pé, com o brim segurando a moldura",
         abajur: "em pé, cúpula sem suportes",
-        enfeite: "deitado, foto para cima (o 3MF já vem assim; no STL, gire 90° no fatiador)"
+        enfeite: "deitado, foto para cima (o 3MF já vem assim; no STL, gire 90° no fatiador)",
+        bola: "em pé sobre o aro da abertura, brim de 8 mm, sem suportes",
+        globo: "em pé sobre o aro da abertura, brim de 8 mm, sem suportes",
+        cmyk: "camadas deitadas, foto para cima (já saem assim)",
+        duplo: "painéis em pé; moldura de cabeça para baixo (pino para cima); base como sai"
       };
       function updateP1SPanel() {
         if (!source) return;
@@ -2675,7 +5060,9 @@
             var mx = maxFitWidth();
             var sug = state.type === "abajur"
               ? "Maior tamanho que cabe: cúpula de Ø " + mx.dia + " mm e altura até " + mx.h + " mm."
-              : "Maior largura de imagem que cabe neste tipo: ≈ " + mx.width + " mm.";
+              : isSphereType()
+                ? "Maior diâmetro que cabe: Ø " + mx.dia + " mm."
+                : "Maior largura de imagem que cabe neste tipo: ≈ " + mx.width + " mm.";
             fitEl.innerHTML = "<b>⚠ Não cabe na P1S assim</b>" + issues.join("<br>") + "<br>" + sug;
             canAutofit = !pieceFitsP1S() || !supportWidthFits();
           }
@@ -2691,6 +5078,15 @@
           ["Orientação", ORIENT_TXT[state.type]],
           ["PLA branco", "bico 210 °C (1ª 215) · mesa 60 °C (1ª 65) · ventoinha 100%"]
         ];
+        if (isSphereType()) pieceRows[4] = ["Brim / costura", "externo 8 mm (folga 0,1) · costura alinhada atrás (na emenda)"];
+        if (state.type === "cmyk") {
+          pieceRows[0] = ["Preset de processo", "Litofania P1S 0.12 (nas 4 camadas)"];
+          pieceRows[7] = ["Filamentos", "branco + amarelo + magenta + ciano (translúcidos), bico 210 °C"];
+          pieceRows.push(["Base de empilhamento", "preset Suportes P1S 0.20"]);
+        }
+        if (state.type === "duplo") {
+          pieceRows.push(["Moldura e base", "preset Suportes P1S 0.20"]);
+        }
         var html = '<p class="cfg-head">Peça — ' + TYPE_NAMES[state.type] + "</p>" + cfgTable(pieceRows);
         if (state.support !== "nenhum") {
           var supRows = [
@@ -2702,6 +5098,9 @@
             ["Orientação", "como sai do arquivo (base para baixo)"]
           ];
           if (state.support === "quadrado") supRows.push(["Painéis do quadrado", "usam o preset Litofania P1S 0.12 (são litofanias)"]);
+          if (state.support === "giratoria") supRows.push(["Rolamento", "608 (22 × 8 × 7 mm) — prensar no disco inferior"]);
+          if (state.supDimmer) supRows.push(["Dimmer USB-C", "módulo touch sob o rebaixo · cabo pelo entalhe"]);
+          if (state.supBateria) supRows.push(["Bateria", "suporte 18650 no bolso inferior · interruptor no furo"]);
           html += '<p class="cfg-head">Suporte / base</p>' + cfgTable(supRows);
         }
         $("#p1s-cfg").innerHTML = html;
@@ -2709,7 +5108,11 @@
         $("#p1s-est").textContent = "Estimativa (o fatiador confirma): peça ≈ " + fmt(pe.grams, 0) + " g · ≈ " + fmtHours(pe.hours) +
           (se ? " · suporte ≈ " + fmt(se.grams, 0) + " g · ≈ " + fmtHours(se.hours) : "") + " de PLA branco.";
         $("#p1s-3mf-sup").classList.toggle("hidden", state.support === "nenhum");
-        $("#p1s-3mf-note").textContent = state.support === "quadrado"
+        $("#p1s-3mf-note").textContent = state.type === "cmyk"
+          ? "O 3MF da peça vem em 5 placas (Branco/K, Ciano, Magenta, Amarelo e base) com o preset da litofania — para a base, troque o processo para “Suportes P1S 0.20” e o filamento de cada placa para a cor dela. Se o Bambu Studio não aceitar o projeto, use STL + presets."
+          : state.type === "duplo"
+            ? "O 3MF da peça vem em 3 placas (moldura, painéis e base) com o preset da litofania — para a moldura e a base, troque o processo para “Suportes P1S 0.20”. Se o Bambu Studio não aceitar o projeto, use STL + presets."
+            : state.support === "quadrado"
           ? "O 3MF da peça abre posicionado na placa da P1S. O 3MF do abajur quadrado vem em 3 placas (base, painéis e topo) com o preset da litofania embutido — para a base e o topo, troque o processo para “Suportes P1S 0.20” antes de fatiar essas placas. Se o Bambu Studio não aceitar o projeto, use STL + presets."
           : "O 3MF já abre com a peça posicionada no centro da placa da P1S e as configurações embutidas. Se o seu Bambu Studio não aceitar o projeto, use o STL + presets — o resultado é o mesmo.";
       }
@@ -2724,7 +5127,11 @@
       });
       $("#p1s-autofit").addEventListener("click", function () {
         var mx = maxFitWidth();
-        if (state.type === "abajur") {
+        if (isSphereType()) {
+          if (state.type === "bola") state.ballDia = Math.min(state.ballDia, mx.dia);
+          else state.globeDia = Math.min(state.globeDia, mx.dia);
+          setStatus("Diâmetro ajustado para Ø " + mx.dia + " mm — agora cabe na P1S.");
+        } else if (state.type === "abajur") {
           state.shadeDia = Math.min(state.shadeDia, mx.dia);
           state.shadeH = Math.min(state.shadeH, mx.h);
           setStatus("Cúpula ajustada para Ø " + fmt(state.shadeDia, 0) + " × " + fmt(state.shadeH, 0) + " mm — agora cabe na P1S.");
@@ -2771,6 +5178,30 @@
       }
       $("#p1s-3mf-piece").addEventListener("click", function () {
         busy3MF($("#p1s-3mf-piece"), function () {
+          if (state.type === "cmyk") {
+            var d = dims();
+            var plates = [
+              { name: "Branco K", items: [{ soup: cmykLayerSoup("k", 0.5), name: "Camada Branco K" }] },
+              { name: "Ciano", items: [{ soup: cmykLayerSoup("c", 0.5), name: "Camada Ciano" }] },
+              { name: "Magenta", items: [{ soup: cmykLayerSoup("m", 0.5), name: "Camada Magenta" }] },
+              { name: "Amarelo", items: [{ soup: cmykLayerSoup("y", 0.5), name: "Camada Amarelo" }] },
+              { name: "Base", items: [{ soup: buildCmykBaseSoup(d.imgW, d.imgH, state.border, cmykStackHeight()), name: "Base de empilhamento" }] }
+            ];
+            return make3MF(plates, PRESET_LITO, "Litofania CMYK - P1S")
+              .then(function (blob) { return { blob: blob, name: "litofania-cmyk-p1s.3mf" }; });
+          }
+          if (state.type === "duplo") {
+            var plates2 = [
+              { name: "Moldura", items: [{ soup: duploFramePrintSoup(0.6), name: "Moldura do porta-retrato" }] },
+              { name: "Painéis", items: [
+                { soup: duploPanelSoup("frente", 0.5), name: "Painel da frente", cx: 128, cy: 100 },
+                { soup: duploPanelSoup("verso", 0.5), name: "Painel do verso", cx: 128, cy: 156 }
+              ] },
+              { name: "Base", items: [{ soup: buildDuploBaseSoup({ W: dims().totalW, step: 0.6 }), name: "Base giratória" }] }
+            ];
+            return make3MF(plates2, PRESET_LITO, "Porta-retrato duplo - P1S")
+              .then(function (blob) { return { blob: blob, name: "porta-retrato-duplo-p1s.3mf" }; });
+          }
           var out = buildPieceSoup();
           var soup = orientPieceSoup(out.soup);
           var name = "litofania-" + TYPE_NAMES[state.type] + "-p1s.3mf";
@@ -2797,15 +5228,99 @@
             return make3MF(plates, PRESET_LITO, "Abajur quadrado - P1S")
               .then(function (blob) { return { blob: blob, name: "abajur-quadrado-p1s.3mf" }; });
           }
+          if (state.support === "giratoria") {
+            var gplates = [
+              { name: "Disco inferior", items: [{ soup: byKey.girBaixo.soup, name: "Disco inferior (rolamento 608)" }] },
+              { name: "Disco superior", items: [{ soup: byKey.girCima.soup, name: "Disco superior" }] }
+            ];
+            if (byKey.mesa) gplates.push({ name: "Suporte de mesa", items: [{ soup: byKey.mesa.soup, name: "Suporte de mesa (colar no disco)" }] });
+            return make3MF(gplates, PRESET_SUP, "Base giratória - P1S")
+              .then(function (blob) { return { blob: blob, name: "base-giratoria-p1s.3mf" }; });
+          }
           var pt = parts[0];
           return make3MF([{ name: "Suporte", items: [{ soup: pt.soup, name: pt.label.replace(/^Baixar /, "") }] }], PRESET_SUP, "Suporte de litofania - P1S")
             .then(function (blob) { return { blob: blob, name: pt.file.replace(/\.stl$/, "-p1s.3mf") }; });
         }, "3MF do suporte gerado");
       });
 
+      /* ---------------- ferramentas: calibracao e compartilhar ---------------- */
+      $("#calib-dl").addEventListener("click", function () {
+        var btn = $("#calib-dl");
+        btn.disabled = true;
+        setTimeout(function () {
+          try {
+            var soup = buildCalibrationStrip(0.5);
+            downloadBlob(soupToSTLBlob(soup, "Tira de calibracao - gerador de litofania 3D v" + APP_VERSION), "tira-calibracao-litofania.stl");
+            setStatus("Tira de calibração gerada: imprima, coloque contra a luz e escolha os degraus no cartão 7.");
+          } catch (err) {
+            setStatus("Algo falhou ao gerar a tira. Tente de novo.", true);
+          }
+          btn.disabled = false;
+        }, 30);
+      });
+      $("#calib-apply").addEventListener("click", function () {
+        state.minT = clamp(state.calibMin, 0.4, 3);
+        state.maxT = clamp(state.calibMax, state.minT + 0.4, 5);
+        try { localStorage.setItem("lito-calib-v1", JSON.stringify({ min: state.minT, max: state.maxT })); } catch (e) {}
+        $("#calib-note").textContent = "Calibração aplicada e salva: espessura mínima " + fmt(state.minT, 1) + " mm, máxima " + fmt(state.maxT, 1) + " mm.";
+        scheduleUpdate();
+        setStatus("Espessuras calibradas aplicadas à peça.");
+      });
+      function loadCalibration() {
+        try {
+          var raw = localStorage.getItem("lito-calib-v1");
+          if (!raw) return;
+          var c = JSON.parse(raw);
+          if (typeof c.min === "number" && typeof c.max === "number") {
+            state.calibMin = c.min; state.calibMax = c.max;
+            state.minT = c.min; state.maxT = c.max;
+            $("#calib-note").textContent = "Calibração salva neste navegador: " + fmt(c.min, 1) + "–" + fmt(c.max, 1) + " mm (já aplicada às espessuras).";
+          }
+        } catch (e) {}
+      }
+      $("#share-link").addEventListener("click", function () {
+        var enc = encodeSettings(state, Object.keys(DEFAULTS));
+        // fora do site publicado (arquivo local, space), o link aponta p/ a pagina oficial
+        var base = /\.github\.io$/.test(location.hostname || "")
+          ? location.origin + location.pathname
+          : "https://karniello.github.io/gerador-litofania-3d/";
+        var url = base + "#ajustes=" + enc;
+        function done() { setStatus("Link copiado! Quem abrir vê os mesmos ajustes (a foto não vai no link)."); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(); });
+        } else fallbackCopy();
+        function fallbackCopy() {
+          var ta = document.createElement("textarea");
+          ta.value = url;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { setStatus("Não consegui copiar — o link está na barra de endereços após aplicar.", true); }
+          ta.remove();
+        }
+        try { history.replaceState(null, "", "#ajustes=" + enc); } catch (e) {}
+      });
+      function restoreShare() {
+        var m = /#ajustes=([A-Za-z0-9_-]+)/.exec(location.hash || "");
+        if (!m) return false;
+        var obj = decodeSettings(m[1]);
+        if (!obj) return false;
+        var applied = 0;
+        Object.keys(DEFAULTS).forEach(function (k) {
+          if (Object.prototype.hasOwnProperty.call(obj, k) && typeof obj[k] === typeof DEFAULTS[k]) {
+            state[k] = obj[k]; applied++;
+          }
+        });
+        if (applied) setStatus("Ajustes restaurados do link — envie sua foto para gerar a peça.");
+        return applied > 0;
+      }
+
       /* ---------------- boot ---------------- */
-      setSource(makeSample(), "Imagem de exemplo", null);
-      setStatus("Mostrando uma imagem de exemplo — envie sua foto para gerar a sua litofania.");
+      setOrig(makeSample(), "Imagem de exemplo", null);
+      initExamples();
+      loadCalibration();
+      if (!restoreShare())
+        setStatus("Mostrando uma imagem de exemplo — envie sua foto para gerar a sua litofania.");
       update();
     </script>
   </body>

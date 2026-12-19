@@ -1,5 +1,32 @@
 # Registro de mudanças — Gerador de Litofania 3D
 
+## v1.3.0 — 19/12/2026
+
+### Novidades
+- **Quatro tipos novos de peça** no cartão **5 — Tipo de peça**:
+  - **Bola de Natal**: esfera de litofania de Ø 60–100 mm com tampa, boss e argola superior para pendurar; abertura inferior para velinha LED ou módulo LED. Imprime em pé sobre o aro, com brim de 8 mm e sem suportes de impressão.
+  - **Globo luminária**: esfera de Ø 100–160 mm com abertura inferior para LED, compatível com a base redonda e com a nova base giratória.
+  - **Colorida CMYK**: separa a foto em quatro camadas empilháveis — Branco/K, Amarelo, Magenta e Ciano — com base e pinos de registro; inclui prévia simulada da cor contra a luz e exportação 3MF em 5 placas.
+  - **Porta-retrato duplo giratório**: moldura para duas fotos costas com costas, painéis frente/verso e base com pivô de giro manual livre; a segunda foto é opcional (sem ela, o verso repete a foto principal).
+- **Texto na moldura** (Plana, Quadro, Ímã e porta-retrato duplo): texto opcional em relevo ou gravado, com fonte vetorial embutida, posição inferior/superior e tamanho ajustável. A moldura é alargada automaticamente quando necessário para caber a fonte.
+- **Recorte da foto** no cartão **1 — Foto**: botão **Recortar nos rostos** usando a detecção de rostos do navegador quando disponível, margem ajustável e recorte manual por margens (esquerda/direita/topo/base), com restauração da foto original.
+- **Galeria de exemplos** no cartão 1: paisagem, retrato, animal e padrão gerados no próprio navegador, sem baixar imagens externas.
+- **Fundo mais liso** no cartão **4 — Ajustes da imagem**: controle de suavização de áreas de fundo com baixa variação local e limiar de brilho para clarear o fundo. É uma aproximação sem inteligência artificial: funciona melhor em fundos simples e pode afetar áreas lisas do assunto.
+- **Novas bases e opções de suporte**:
+  - **Base giratória** para Plana, Quadro, Curva, Abajur e Globo: disco com bolso para rolamento 608 (22 × 7 × 8 mm), giro manual e furo central opcional para eixo de motor externo.
+  - **Dimmer USB-C** nas bases de mesa, curva, redonda e quadrada: rebaixo para botão touch/dimmer, entalhe para conector USB-C e passagem de cabo.
+  - **Compartimento de bateria** nas bases curva, redonda e quadrada: espaço inferior parametrizado para powerbank pequeno ou bateria 18650 com suporte, furo para interruptor e passagem de cabo.
+- **Cartão 7 — Ferramentas**:
+  - **Tira de calibração** imprimível com degraus de 0,8 a 4,0 mm numerados em relevo; depois de imprimir e testar contra a luz, o app salva a faixa escolhida no navegador e aplica como espessuras mínima/máxima sugeridas.
+  - **Link de compartilhamento**: codifica os ajustes na URL (sem a foto), com botão para copiar e restauração automática ao abrir o link.
+- O cartão **6 — Impressora e impressão** foi atualizado para os novos tipos e bases: cabimento na P1S, brim de 8 mm para esferas, filamentos CMYK, rolamento 608, estimativas e projetos 3MF em múltiplas placas quando necessário.
+
+### Observações
+- A detecção de rostos depende do navegador; quando não está disponível ou não encontra rostos, use o recorte manual.
+- A cor CMYK depende dos filamentos reais (ciano, magenta, amarelo e branco) e da luz usada; a prévia é uma simulação aproximada.
+- Pesos e tempos continuam estimados por volume e configurações típicas; confira no fatiador antes de imprimir.
+- Os 7 tipos originais, os suportes anteriores e os presets P1S foram preservados.
+
 ## v1.2.0 — 18/12/2026
 
 ### Novidades
