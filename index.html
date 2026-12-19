@@ -177,6 +177,15 @@
       .sup-downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
       .sup-downloads .btn { flex: 1 1 auto; }
       .sup-info { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-2); margin-top: 8px; }
+      .fit-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 12px; background: var(--panel-2); font-size: 0.9rem; }
+      .fit-box.ok { border-color: var(--ok); }
+      .fit-box.warn { border-color: var(--accent); background: var(--accent-soft); }
+      .fit-box b { display: block; margin-bottom: 4px; }
+      .cfg-table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 0.87rem; }
+      .cfg-table th, .cfg-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .cfg-table th { color: var(--ink-2); font-weight: 600; white-space: nowrap; width: 42%; }
+      .cfg-table td { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; }
+      .cfg-head { font-weight: 700; margin-top: 14px; }
 
       /* ---------- stage ---------- */
       .stage-card { padding: 0; overflow: hidden; }
@@ -241,8 +250,8 @@
     <div class="wrap">
       <header class="top">
         <div>
-          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.1.0</span></h1>
-          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur ou um enfeite pendurável — agora também com <b>suportes e bases</b> prontos para mesa, parede e LED.</p>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.2.0</span></h1>
+          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur ou um enfeite pendurável — com <b>suportes e bases</b> prontos para mesa, parede e LED — e com a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
         </div>
         <div class="steps" aria-hidden="true">
           <span><b>1</b> Envie a foto</span>
@@ -555,6 +564,35 @@
               <button class="btn" id="reset" type="button">Restaurar ajustes padrão</button>
             </div>
           </section>
+          <section class="card" aria-labelledby="h-printer">
+            <h2 id="h-printer"><span class="num">6</span> Impressora e impressão</h2>
+            <p class="sub">Configuração pronta para a sua impressora: cabimento na placa, presets do Bambu Studio e projeto 3MF posicionado.</p>
+            <div class="ctl">
+              <div class="seg" role="group" aria-label="Impressora">
+                <button type="button" data-printer="p1s" aria-pressed="true">Bambu Lab P1S<small>placa 256 × 256 × 256 mm · bico 0,4</small></button>
+                <button type="button" data-printer="generica" aria-pressed="false">Genérica<small>sem limite de placa</small></button>
+              </div>
+            </div>
+            <div class="fit-box" id="p1s-fit" aria-live="polite"></div>
+            <div class="ctl hidden" id="p1s-autofit-row">
+              <button class="btn" id="p1s-autofit" type="button">Ajustar tamanhos para caber na P1S</button>
+            </div>
+            <p class="panel-title" style="margin-top:14px">Configuração recomendada (Bambu Studio)</p>
+            <div id="p1s-cfg"></div>
+            <p class="hint" id="p1s-est"></p>
+            <div class="sup-downloads">
+              <button class="btn" id="p1s-dl-lito" type="button">Preset litofania (.json)</button>
+              <button class="btn" id="p1s-dl-sup" type="button">Preset suportes (.json)</button>
+              <button class="btn" id="p1s-dl-fil" type="button">Filamento PLA branco (.json)</button>
+              <button class="btn" id="p1s-dl-zip" type="button">Os 3 presets (.zip)</button>
+            </div>
+            <p class="hint">Importe no Bambu Studio em <b>Arquivo → Importar → Importar presets</b> (ou arraste os arquivos para a janela). Se a sua versão recusar algum arquivo, copie os valores da tabela acima — são os mesmos.</p>
+            <div class="sup-downloads">
+              <button class="btn primary" id="p1s-3mf-piece" type="button">Baixar 3MF da peça (placa P1S)</button>
+              <button class="btn hidden" id="p1s-3mf-sup" type="button">Baixar 3MF do suporte</button>
+            </div>
+            <p class="hint" id="p1s-3mf-note">O 3MF já abre com a peça posicionada no centro da placa da P1S e as configurações embutidas. Se o seu Bambu Studio não aceitar o projeto, use o STL + presets — o resultado é o mesmo.</p>
+          </section>
         </div>
       </main>
 
@@ -624,13 +662,15 @@
           </article>
           <article class="tip">
             <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 7V3"/><circle cx="12" cy="5" r="1.6"/></svg></div>
-            <h3>Enfeite: fio de nylon ou fita</h3>
+            <h3>Bambu Lab P1S: use o cartão 6</h3>
+          <p>No cartão <b>6 · Impressora e impressão</b>, o app já mostra se a peça cabe na placa de 256 × 256 mm da P1S, a configuração recomendada para a peça e o suporte escolhidos, os presets do Bambu Studio para baixar e um <b>3MF já posicionado</b> no centro da placa. Placa PEI texturizada limpa (álcool isopropílico), PLA branco seco e a primeira camada conferida de perto fazem o resto.</p>
+          <h3>Enfeite: fio de nylon ou fita</h3>
             <p>O enfeite imprime <b>deitado ou em pé</b> — deitado é mais rápido e o furo fica mais resistente. Passe <b>fio de nylon ou fita</b> pelo furo da aba e pendure na árvore, na janela ou no retrovisor, onde a luz atravesse a foto.</p>
           </article>
         </div>
       </section>
 
-      <footer>Gerador de Litofania 3D <b>v1.1.0</b> — feito para imprimir em casa: foto → STL → luz atrás. Boa impressão!</footer>
+      <footer>Gerador de Litofania 3D <b>v1.2.0</b> — feito para imprimir em casa: foto → STL → luz atrás. Boa impressão!</footer>
     </div>
 
     <script>
@@ -642,7 +682,7 @@
       function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
       var STEPS = { baixa: 1.0, media: 0.6, alta: 0.4 };
-      var APP_VERSION = "1.1.0";
+      var APP_VERSION = "1.2.0";
       var DEFAULTS = {
         width: 120, minT: 0.8, maxT: 3.2, detail: "media",
         brightness: 0, contrast: 1, gamma: 1,
@@ -655,7 +695,9 @@
         // suportes e bases (v1.1.0)
         support: "nenhum", supFolga: 0.4, supRestH: 40, supPair: false,
         supLed: true, supUsb: false,
-        sqSide: 120, sqH: 100, sqPanels: "foto4"
+        sqSide: 120, sqH: 100, sqPanels: "foto4",
+        // impressora e impressao (v1.2.0)
+        printer: "p1s"
       };
       // valores padrao de cada tipo de peca (aplicados ao trocar no seletor)
       var PRESETS = {
@@ -1613,33 +1655,13 @@
         }
         return { front: front, back: back };
       }
-      function generateSTL() {
+      function buildPieceSoup() {
         var g = computeGrid();
         var counted = countTriangles(g);
-        var tris = counted.tris, inc = counted.inc;
+        var inc = counted.inc;
         var tg = buildThicknessGrid(g);
         var tArr = tg.front, bArr = tg.back;
-        var buf = new ArrayBuffer(84 + 50 * tris);
-        var dv = new DataView(buf);
-        var header = "Litofania " + TYPE_NAMES[state.type] + " " + Math.round(g.d.totalW) + "x" + Math.round(g.d.domainH) + "mm - gerador de litofania 3D";
-        for (var h = 0; h < Math.min(80, header.length); h++) dv.setUint8(h, header.charCodeAt(h));
-        dv.setUint32(80, tris, true);
-        var off = 84;
-        function tri(a, b, c) {
-          var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
-          var vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
-          var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-          var len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
-          dv.setFloat32(off, nx / len, true); dv.setFloat32(off + 4, ny / len, true); dv.setFloat32(off + 8, nz / len, true);
-          var pts = [a, b, c];
-          for (var k = 0; k < 3; k++) {
-            dv.setFloat32(off + 12 + k * 12, pts[k][0], true);
-            dv.setFloat32(off + 16 + k * 12, pts[k][1], true);
-            dv.setFloat32(off + 20 + k * 12, pts[k][2], true);
-          }
-          dv.setUint16(off + 48, 0, true);
-          off += 50;
-        }
+        var soup = soupNew();
         var cc = g.cols - 1, rr = g.rows - 1;
         for (var j = 0; j < rr; j++) {
           for (var i = 0; i < cc; i++) {
@@ -1648,8 +1670,8 @@
             var C = vertexPos(g, tArr, bArr, i + 1, j + 1, true), D = vertexPos(g, tArr, bArr, i, j + 1, true);
             var A2 = vertexPos(g, tArr, bArr, i, j, false), B2 = vertexPos(g, tArr, bArr, i + 1, j, false);
             var C2 = vertexPos(g, tArr, bArr, i + 1, j + 1, false), D2 = vertexPos(g, tArr, bArr, i, j + 1, false);
-            tri(A, D, C); tri(A, C, B);       // frente (relevo)
-            tri(A2, B2, C2); tri(A2, C2, D2); // verso (liso)
+            soupTri(soup, A, D, C); soupTri(soup, A, C, B);       // frente (relevo)
+            soupTri(soup, A2, B2, C2); soupTri(soup, A2, C2, D2); // verso (liso)
             var wrapX = state.type === "abajur" && state.shadeAngle >= 359;
             var edges = [
               [A, B, A2, B2, j === 0 || !inc[(j - 1) * cc + i]],
@@ -1659,12 +1681,17 @@
             ];
             for (var e = 0; e < 4; e++) {
               if (!edges[e][4]) continue;
-              tri(edges[e][0], edges[e][1], edges[e][3]);
-              tri(edges[e][0], edges[e][3], edges[e][2]);
+              soupTri(soup, edges[e][0], edges[e][1], edges[e][3]);
+              soupTri(soup, edges[e][0], edges[e][3], edges[e][2]);
             }
           }
         }
-        return { blob: new Blob([buf], { type: "model/stl" }), tris: tris, g: g };
+        return { soup: soup, tris: counted.tris, g: g };
+      }
+      function generateSTL() {
+        var out = buildPieceSoup();
+        var header = "Litofania " + TYPE_NAMES[state.type] + " " + Math.round(out.g.d.totalW) + "x" + Math.round(out.g.d.domainH) + "mm - gerador de litofania 3D v" + APP_VERSION;
+        return { blob: soupToSTLBlob(out.soup, header), tris: out.tris, g: out.g };
       }
 
       /* ---------------- WebGL preview ---------------- */
@@ -1896,6 +1923,7 @@
         renderBacklit();
         updateStats();
         updateSupportPanel();
+        updateP1SPanel();
         glDirty = true;
         if (activeTab === "gl") buildGLMesh();
       }
@@ -2275,6 +2303,504 @@
           btn.disabled = false;
           btn.innerHTML = label;
         }, 30);
+      });
+
+      /* ---------------- impressora P1S e impressao (v1.2.0) ---------------- */
+      var PRINTERS = {
+        p1s: { name: "Bambu Lab P1S", x: 256, y: 256, z: 256, usable: 252, maxH: 254 },
+        generica: { name: "Genérica", x: 0, y: 0, z: 0, usable: 0, maxH: 0 }
+      };
+      var PRESET_LITO = {
+        type: "process", name: "Litofania P1S 0.12", inherits: "0.20mm Standard @BBL P1P",
+        from: "User", instantiation: "true", version: "2.0.0.0",
+        compatible_printers: ["Bambu Lab P1S 0.4 nozzle", "Bambu Lab P1P 0.4 nozzle"],
+        layer_height: "0.12", initial_layer_print_height: "0.2",
+        wall_loops: "999", wall_generator: "arachne", detect_thin_wall: "1",
+        sparse_infill_density: "100%", sparse_infill_pattern: "rectilinear",
+        top_shell_layers: "3", bottom_shell_layers: "3", top_surface_pattern: "monotonic",
+        outer_wall_speed: "30", inner_wall_speed: "40", sparse_infill_speed: "60",
+        internal_solid_infill_speed: "60", top_surface_speed: "30", bridge_speed: "40",
+        gap_fill_speed: "30", initial_layer_speed: "25", initial_layer_infill_speed: "40",
+        travel_speed: "200",
+        outer_wall_acceleration: "3000", inner_wall_acceleration: "4000",
+        sparse_infill_acceleration: "4000", travel_acceleration: "8000", default_acceleration: "6000",
+        seam_position: "back",
+        brim_type: "outer_only", brim_width: "6", brim_object_gap: "0.1",
+        enable_support: "0", ironing_type: "no ironing",
+        line_width: "0.42", initial_layer_line_width: "0.5", outer_wall_line_width: "0.42",
+        inner_wall_line_width: "0.42", sparse_infill_line_width: "0.42",
+        internal_solid_infill_line_width: "0.42", top_surface_line_width: "0.42",
+        support_line_width: "0.42",
+        wall_sequence: "inner wall/outer wall", print_sequence: "by layer",
+        skirt_loops: "0", reduce_crossing_wall: "1"
+      };
+      var PRESET_SUP = {
+        type: "process", name: "Suportes P1S 0.20", inherits: "0.20mm Standard @BBL P1P",
+        from: "User", instantiation: "true", version: "2.0.0.0",
+        compatible_printers: ["Bambu Lab P1S 0.4 nozzle", "Bambu Lab P1P 0.4 nozzle"],
+        layer_height: "0.2", initial_layer_print_height: "0.2",
+        wall_loops: "3", wall_generator: "arachne", detect_thin_wall: "1",
+        sparse_infill_density: "20%", sparse_infill_pattern: "gyroid",
+        top_shell_layers: "4", bottom_shell_layers: "3", top_surface_pattern: "monotonic",
+        outer_wall_speed: "40", inner_wall_speed: "60", sparse_infill_speed: "80",
+        internal_solid_infill_speed: "60", top_surface_speed: "40", bridge_speed: "40",
+        gap_fill_speed: "40", initial_layer_speed: "30", initial_layer_infill_speed: "50",
+        travel_speed: "200",
+        outer_wall_acceleration: "4000", inner_wall_acceleration: "5000",
+        sparse_infill_acceleration: "5000", travel_acceleration: "8000", default_acceleration: "6000",
+        seam_position: "back",
+        brim_type: "outer_only", brim_width: "4", brim_object_gap: "0.1",
+        enable_support: "0", ironing_type: "no ironing",
+        line_width: "0.42", initial_layer_line_width: "0.5", outer_wall_line_width: "0.42",
+        inner_wall_line_width: "0.42", sparse_infill_line_width: "0.42",
+        internal_solid_infill_line_width: "0.42", top_surface_line_width: "0.42",
+        support_line_width: "0.42",
+        wall_sequence: "inner wall/outer wall", print_sequence: "by layer",
+        skirt_loops: "0"
+      };
+      var PRESET_FIL = {
+        type: "filament", name: "PLA Branco Litofania", inherits: "Generic PLA",
+        from: "User", instantiation: "true", version: "2.0.0.0",
+        compatible_printers: ["Bambu Lab P1S 0.4 nozzle", "Bambu Lab P1P 0.4 nozzle"],
+        filament_type: ["PLA"], filament_vendor: ["Generic"], filament_colour: ["#FFFFFF"],
+        filament_density: ["1.24"], filament_diameter: ["1.75"],
+        nozzle_temperature: ["210"], nozzle_temperature_initial_layer: ["215"],
+        hot_plate_temp: ["60"], hot_plate_temp_initial_layer: ["65"],
+        textured_plate_temp: ["60"], textured_plate_temp_initial_layer: ["65"],
+        eng_plate_temp: ["60"], eng_plate_temp_initial_layer: ["65"],
+        filament_max_volumetric_speed: ["12"],
+        filament_flow_ratio: ["0.98"],
+        fan_min_speed: ["80"], fan_max_speed: ["100"],
+        slow_down_for_layer_cooling: ["1"], slow_down_min_speed: ["20"], fan_cooling_layer_time: ["8"],
+        retraction_length: ["0.8"], retraction_speed: ["30"], deretraction_speed: ["30"],
+        retraction_minimum_travel: ["1"], retraction_when_changing_layer: ["0"],
+        filament_retraction_length: ["0.8"], filament_retraction_speed: ["30"]
+      };
+      var PRESET_FILES = [
+        { key: "lito", file: "preset-processo-litofania-p1s-0.12.json", obj: PRESET_LITO },
+        { key: "sup", file: "preset-processo-suportes-p1s-0.20.json", obj: PRESET_SUP },
+        { key: "fil", file: "preset-filamento-pla-branco-litofania.json", obj: PRESET_FIL }
+      ];
+      function presetText(obj) { return JSON.stringify(obj, null, 2) + "\n"; }
+      function projectSettings(processPreset) {
+        var out = {};
+        Object.keys(processPreset).forEach(function (k) {
+          if (["type", "name", "inherits", "from", "instantiation", "version", "compatible_printers"].indexOf(k) < 0) out[k] = processPreset[k];
+        });
+        Object.keys(PRESET_FIL).forEach(function (k) {
+          if (["type", "name", "inherits", "from", "instantiation", "version", "compatible_printers"].indexOf(k) < 0) out[k] = PRESET_FIL[k];
+        });
+        out.printer_model = "Bambu Lab P1S";
+        out.printer_variant = "0.4";
+        out.printer_settings_id = "Bambu Lab P1S 0.4 nozzle";
+        out.print_settings_id = processPreset.name;
+        out.filament_settings_id = [PRESET_FIL.name];
+        out.nozzle_diameter = ["0.4"];
+        out.printable_area = ["0x0", "256x0", "256x256", "0x256"];
+        out.printable_height = "256";
+        out.curr_bed_type = "Textured PEI Plate";
+        out.default_filament_colour = [""];
+        out.filament_colour = ["#FFFFFF"];
+        return out;
+      }
+      // ZIP minimo (store ou deflate-raw quando disponivel) p/ presets e 3MF
+      var CRC_T = null;
+      function crc32(u8) {
+        if (!CRC_T) {
+          CRC_T = [];
+          for (var n = 0; n < 256; n++) {
+            var c = n;
+            for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+            CRC_T[n] = c >>> 0;
+          }
+        }
+        var crc = 0xFFFFFFFF;
+        for (var i = 0; i < u8.length; i++) crc = CRC_T[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+      function deflateRaw(u8) {
+        if (typeof CompressionStream === "undefined" || typeof Response === "undefined") return Promise.resolve(null);
+        try {
+          var cs = new CompressionStream("deflate-raw");
+          return new Response(new Blob([u8]).stream().pipeThrough(cs)).arrayBuffer()
+            .then(function (b) { return new Uint8Array(b); })
+            .catch(function () { return null; });
+        } catch (e) { return Promise.resolve(null); }
+      }
+      function zipBuild(files) {
+        var enc = new TextEncoder();
+        var jobs = files.map(function (f) {
+          var data = typeof f.data === "string" ? enc.encode(f.data) : f.data;
+          return deflateRaw(data).then(function (comp) {
+            var useComp = comp && comp.length < data.length;
+            return { name: f.name, nameB: enc.encode(f.name), data: data, comp: useComp ? comp : data, method: useComp ? 8 : 0, crc: crc32(data) };
+          });
+        });
+        return Promise.all(jobs).then(function (items) {
+          var parts = [], central = [], offset = 0;
+          function head(size) { var b = new Uint8Array(size); return { b: b, dv: new DataView(b.buffer) }; }
+          items.forEach(function (it) {
+            var lh = head(30);
+            lh.dv.setUint32(0, 0x04034b50, true); lh.dv.setUint16(4, 20, true);
+            lh.dv.setUint16(6, 0x0800, true); lh.dv.setUint16(8, it.method, true);
+            lh.dv.setUint16(10, 0, true); lh.dv.setUint16(12, 0x21, true);
+            lh.dv.setUint32(14, it.crc, true); lh.dv.setUint32(18, it.comp.length, true);
+            lh.dv.setUint32(22, it.data.length, true); lh.dv.setUint16(26, it.nameB.length, true);
+            lh.dv.setUint16(28, 0, true);
+            parts.push(lh.b, it.nameB, it.comp);
+            var ch = head(46);
+            ch.dv.setUint32(0, 0x02014b50, true); ch.dv.setUint16(4, 20, true); ch.dv.setUint16(6, 20, true);
+            ch.dv.setUint16(8, 0x0800, true); ch.dv.setUint16(10, it.method, true);
+            ch.dv.setUint16(12, 0, true); ch.dv.setUint16(14, 0x21, true);
+            ch.dv.setUint32(16, it.crc, true); ch.dv.setUint32(20, it.comp.length, true);
+            ch.dv.setUint32(24, it.data.length, true); ch.dv.setUint16(28, it.nameB.length, true);
+            ch.dv.setUint32(42, offset, true);
+            central.push(ch.b, it.nameB);
+            offset += 30 + it.nameB.length + it.comp.length;
+          });
+          var cenSize = central.reduce(function (a, b) { return a + b.length; }, 0);
+          var eh = head(22);
+          eh.dv.setUint32(0, 0x06054b50, true);
+          eh.dv.setUint16(8, items.length, true); eh.dv.setUint16(10, items.length, true);
+          eh.dv.setUint32(12, cenSize, true); eh.dv.setUint32(16, offset, true);
+          var all = parts.concat(central, [eh.b]);
+          var total = all.reduce(function (a, b) { return a + b.length; }, 0);
+          var out = new Uint8Array(total), pos = 0;
+          all.forEach(function (b) { out.set(b, pos); pos += b.length; });
+          return out;
+        });
+      }
+      function xmlEsc(t) {
+        return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      // normaliza a soup: centro XY em (cx,cy), base em Z=0
+      function soupPlace(s, cx, cy) {
+        var bb = soupBBox(s);
+        var dx = cx - (bb.min[0] + bb.max[0]) / 2, dy = cy - (bb.min[1] + bb.max[1]) / 2, dz = -bb.min[2];
+        return soupTranslate(s, dx, dy, dz);
+      }
+      function soupDedupe(s) {
+        var map = {}, verts = [], tris = [];
+        function vid(x, y, z) {
+          var k = Math.round(x * 10000) + "," + Math.round(y * 10000) + "," + Math.round(z * 10000);
+          var id = map[k];
+          if (id === undefined) { id = verts.length / 3; map[k] = id; verts.push(x, y, z); }
+          return id;
+        }
+        var p = s.pos;
+        for (var i = 0; i < p.length; i += 9) {
+          tris.push(vid(p[i], p[i + 1], p[i + 2]), vid(p[i + 3], p[i + 4], p[i + 5]), vid(p[i + 6], p[i + 7], p[i + 8]));
+        }
+        return { verts: verts, tris: tris };
+      }
+      function num3(v) { return Math.round(v * 1000) / 1000; }
+      // plates: [{name, items:[{soup, name, cx, cy}]}] -> Blob 3MF (projeto Bambu Studio)
+      function make3MF(plates, processPreset, title) {
+        var objects = [], oid = 0;
+        var resXml = "", buildXml = "", cfgObjects = "", cfgPlates = "";
+        plates.forEach(function (pl, pi) {
+          var instXml = "";
+          pl.items.forEach(function (it) {
+            oid++;
+            var placed = soupPlace(it.soup, it.cx == null ? 128 : it.cx, it.cy == null ? 128 : it.cy);
+            var dd = soupDedupe(placed);
+            var vXml = "";
+            for (var i = 0; i < dd.verts.length; i += 3)
+              vXml += '<vertex x="' + num3(dd.verts[i]) + '" y="' + num3(dd.verts[i + 1]) + '" z="' + num3(dd.verts[i + 2]) + '"/>';
+            var tXml = "";
+            for (var j = 0; j < dd.tris.length; j += 3)
+              tXml += '<triangle v1="' + dd.tris[j] + '" v2="' + dd.tris[j + 1] + '" v3="' + dd.tris[j + 2] + '"/>';
+            resXml += '<object id="' + oid + '" type="model"><mesh><vertices>' + vXml + "</vertices><triangles>" + tXml + "</triangles></mesh></object>";
+            buildXml += '<item objectid="' + oid + '" transform="1 0 0 0 1 0 0 0 1 0 0 0" printable="1"/>';
+            cfgObjects += '<object id="' + oid + '"><metadata key="name" value="' + xmlEsc(it.name) + '"/><metadata key="extruder" value="1"/></object>';
+            instXml += '<model_instance><metadata key="object_id" value="' + oid + '"/><metadata key="instance_id" value="0"/></model_instance>';
+          });
+          cfgPlates += "<plate>" +
+            '<metadata key="plater_id" value="' + (pi + 1) + '"/>' +
+            '<metadata key="plater_name" value="' + xmlEsc(pl.name) + '"/>' +
+            '<metadata key="locked" value="false"/>' + instXml + "</plate>";
+        });
+        var modelXml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+          '<model unit="millimeter" xml:lang="pt-BR" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">' +
+          '<metadata name="Application">BambuStudio-01.10.00.00</metadata>' +
+          '<metadata name="BambuStudio:3mfVersion">1</metadata>' +
+          '<metadata name="Title">' + xmlEsc(title) + "</metadata>" +
+          "<resources>" + resXml + "</resources><build>" + buildXml + "</build></model>";
+        var modelCfg = '<?xml version="1.0" encoding="UTF-8"?>\n<config>' + cfgObjects + cfgPlates + "</config>";
+        var files = [
+          { name: "[Content_Types].xml", data: '<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="config" ContentType="text/plain"/></Types>' },
+          { name: "_rels/.rels", data: '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>' },
+          { name: "3D/3dmodel.model", data: modelXml },
+          { name: "Metadata/project_settings.config", data: JSON.stringify(projectSettings(processPreset), null, 2) },
+          { name: "Metadata/model_settings.config", data: modelCfg }
+        ];
+        return zipBuild(files).then(function (bytes) { return new Blob([bytes], { type: "model/3mf" }); });
+      }
+      // orientacao recomendada de impressao da peca (3MF): chaveiro/enfeite deitados, foto p/ cima
+      function orientPieceSoup(s) {
+        if (state.type === "chaveiro" || state.type === "enfeite") return soupRotX(s, Math.PI / 2);
+        return s;
+      }
+      function pieceFootprint() {
+        var d = dims();
+        if (state.type === "abajur") {
+          var R = state.shadeDia / 2 + pieceThick();
+          var half = state.shadeAngle * Math.PI / 360;
+          var full = state.shadeAngle >= 359;
+          return { w: full ? 2 * R : 2 * R * Math.sin(half), d: full ? 2 * R : R * (1 - Math.cos(half)) + pieceThick(), h: state.shadeH, brim: 6 };
+        }
+        if (state.type === "curva") {
+          var half2 = d.totalW / (2 * state.radius);
+          return { w: 2 * (state.radius + state.maxT) * Math.sin(half2), d: state.maxT + state.radius * (1 - Math.cos(half2)), h: d.domainH, brim: 6 };
+        }
+        if (state.type === "quadro") {
+          return { w: d.totalW, d: state.maxT + FRAME_RAISE + 0.35 + (state.frameFoot ? d.footDepth : 0), h: d.domainH, brim: 6 };
+        }
+        if (state.type === "enfeite" || state.type === "chaveiro") {
+          return { w: d.totalW, d: d.domainH, h: state.maxT + (state.type === "enfeite" ? RIM_RAISE : 0), brim: 6, flat: true };
+        }
+        return { w: d.totalW, d: state.maxT, h: d.domainH, brim: 6 };
+      }
+      function pieceFitsP1S() {
+        var f = pieceFootprint(), P = PRINTERS.p1s;
+        return (f.w + 2 * f.brim <= P.usable) && (f.d + 2 * f.brim <= P.usable) && (f.h <= P.maxH);
+      }
+      function supportWidthFits() {
+        var d = dims();
+        if (state.support === "mesa") return d.totalW + 10 + 2 * 4 <= PRINTERS.p1s.usable;
+        if (state.support === "baseCurva") return 2 * (state.radius + 12.4) + 2 * 4 <= PRINTERS.p1s.usable;
+        return true;
+      }
+      function maxFitWidth() {
+        if (state.type === "abajur") {
+          var maxDia = 252 - 2 * 6 - 2 * pieceThick();
+          if (state.support === "baseRedonda") maxDia = Math.min(maxDia, 252 - 2 * 4 - 27);
+          return { dia: Math.floor(Math.min(200, maxDia)), h: 254 };
+        }
+        var lo = 30, hi = 250, cur = state.width;
+        for (var i = 0; i < 24; i++) {
+          var mid = (lo + hi) / 2;
+          state.width = mid;
+          if (pieceFitsP1S() && supportWidthFits()) lo = mid; else hi = mid;
+        }
+        state.width = cur;
+        return { width: Math.floor(lo) };
+      }
+      function supportFitIssues() {
+        var issues = [];
+        if (state.support === "nenhum" || !supCache.parts) return issues;
+        var P = PRINTERS.p1s;
+        supCache.parts.forEach(function (pt) {
+          var bb = soupBBox(pt.soup);
+          var brim = pt.factor === 1 ? 6 : 4;
+          if (bb.size[0] + 2 * brim > P.usable || bb.size[1] + 2 * brim > P.usable || bb.size[2] > P.maxH) {
+            issues.push(pt.key === "qtudo"
+              ? "O arquivo “tudo num STL só” do abajur quadrado (" + fmt(bb.size[0], 0) + " × " + fmt(bb.size[1], 0) + " mm) não cabe numa placa só da P1S — baixe a base, os painéis e o topo separados (ou use o 3MF do suporte, que já vem em 3 placas)."
+              : "A parte “" + pt.label.replace(/^Baixar /, "") + "” (" + fmt(bb.size[0], 0) + " × " + fmt(bb.size[1], 0) + " × " + fmt(bb.size[2], 0) + " mm) passa da placa da P1S.");
+          }
+        });
+        return issues;
+      }
+      var estCache = { sig: "", piece: null, sup: null };
+      function pieceEstimate() {
+        var sig = supportSig();
+        if (estCache.sig === sig && estCache.piece) return estCache.piece;
+        var g = computeGrid();
+        var counted = countTriangles(g), inc = counted.inc;
+        var tg = buildThicknessGrid(g);
+        var cc = g.cols - 1, rr = g.rows - 1, vol = 0;
+        for (var j = 0; j < rr; j++) for (var i = 0; i < cc; i++) {
+          if (!inc[j * cc + i]) continue;
+          var t = tg.front[j * g.cols + i], b = tg.back[j * g.cols + i];
+          vol += Math.max(0, t - b) * g.stepX * g.stepY;
+        }
+        var est = { grams: vol / 1000 * 1.24, hours: vol / (0.12 * 0.42) / 36 * 1.25 / 3600 };
+        estCache.sig = sig; estCache.piece = est;
+        return est;
+      }
+      function supportEstimate() {
+        if (state.support === "nenhum" || !supCache.parts) return null;
+        var grams = 0, hours = 0;
+        supCache.parts.forEach(function (pt) {
+          if (pt.key === "qtudo") return;
+          var n = pt.key === "qlateral" ? 2 : 1;
+          var vol = Math.abs(soupVolume(pt.soup));
+          grams += vol / 1000 * 1.24 * pt.factor * n;
+          hours += (pt.factor === 1 ? vol / (0.12 * 0.42) / 36 * 1.25 : vol * pt.factor / (0.2 * 0.42) / 48 * 1.2) / 3600 * n;
+        });
+        return { grams: grams, hours: hours };
+      }
+      function fmtHours(h) {
+        if (h < 1) return fmt(Math.round(h * 60), 0) + " min";
+        var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+        return hh + " h" + (mm ? " " + mm + " min" : "");
+      }
+      function cfgTable(rows) {
+        var t = '<table class="cfg-table">';
+        rows.forEach(function (r) { t += "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; });
+        return t + "</table>";
+      }
+      var ORIENT_TXT = {
+        plana: "em pé (vertical), foto para você",
+        curva: "em pé, no arco como sai do arquivo",
+        ima: "em pé, bolsos dos ímãs atrás",
+        chaveiro: "deitado, foto para cima (o 3MF já vem assim; no STL, gire 90° no fatiador)",
+        quadro: "em pé, com o brim segurando a moldura",
+        abajur: "em pé, cúpula sem suportes",
+        enfeite: "deitado, foto para cima (o 3MF já vem assim; no STL, gire 90° no fatiador)"
+      };
+      function updateP1SPanel() {
+        if (!source) return;
+        $$("[data-printer]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-printer") === state.printer));
+        });
+        var fitEl = $("#p1s-fit"), f = pieceFootprint();
+        var canAutofit = false;
+        if (state.printer !== "p1s") {
+          fitEl.className = "fit-box";
+          fitEl.innerHTML = "<b>Impressora genérica</b>Sem limite de placa: a peça mede " + fmt(f.w, 0) + " × " + fmt(f.d, 0) + " × " + fmt(f.h, 0) + " mm — confira se cabe na sua impressora. As configurações abaixo continuam valendo para o Bambu Studio.";
+        } else {
+          var issues = [];
+          if (f.w + 2 * f.brim > PRINTERS.p1s.usable || f.d + 2 * f.brim > PRINTERS.p1s.usable)
+            issues.push("A pegada da peça (" + fmt(f.w, 0) + " × " + fmt(f.d, 0) + " mm, mais o brim de " + f.brim + " mm) passa da placa de 256 × 256 mm da P1S.");
+          if (f.h > PRINTERS.p1s.maxH)
+            issues.push("A altura da peça (" + fmt(f.h, 0) + " mm) passa dos 256 mm da P1S.");
+          issues = issues.concat(supportFitIssues());
+          if (issues.length === 0) {
+            fitEl.className = "fit-box ok";
+            fitEl.innerHTML = "<b>✓ Cabe na P1S</b>Peça de " + fmt(f.w, 0) + " × " + fmt(f.d, 0) + " × " + fmt(f.h, 0) + " mm (+ brim de " + f.brim + " mm) na placa 256 × 256 mm, altura até 256 mm." +
+              (state.support !== "nenhum" ? " O suporte escolhido também cabe." : "");
+          } else {
+            fitEl.className = "fit-box warn";
+            var mx = maxFitWidth();
+            var sug = state.type === "abajur"
+              ? "Maior tamanho que cabe: cúpula de Ø " + mx.dia + " mm e altura até " + mx.h + " mm."
+              : "Maior largura de imagem que cabe neste tipo: ≈ " + mx.width + " mm.";
+            fitEl.innerHTML = "<b>⚠ Não cabe na P1S assim</b>" + issues.join("<br>") + "<br>" + sug;
+            canAutofit = !pieceFitsP1S() || !supportWidthFits();
+          }
+        }
+        $("#p1s-autofit-row").classList.toggle("hidden", !canAutofit);
+        var pieceRows = [
+          ["Preset de processo", "Litofania P1S 0.12"],
+          ["Camada", "0,12 mm (1ª camada 0,2 mm)"],
+          ["Paredes / preenchimento", "999 paredes = 100% sólido (Arachne)"],
+          ["Velocidades", "parede externa 30 · interna 40 · preenchimento 60 mm/s"],
+          ["Brim / costura", "externo 6 mm (folga 0,1) · costura alinhada atrás"],
+          ["Suportes de impressão", "desligados · ironing desligado"],
+          ["Orientação", ORIENT_TXT[state.type]],
+          ["PLA branco", "bico 210 °C (1ª 215) · mesa 60 °C (1ª 65) · ventoinha 100%"]
+        ];
+        var html = '<p class="cfg-head">Peça — ' + TYPE_NAMES[state.type] + "</p>" + cfgTable(pieceRows);
+        if (state.support !== "nenhum") {
+          var supRows = [
+            ["Preset de processo", "Suportes P1S 0.20"],
+            ["Camada", "0,2 mm"],
+            ["Paredes / preenchimento", "3 paredes · 20% giroide"],
+            ["Velocidades", "parede externa 40 · interna 60 · preenchimento 80 mm/s"],
+            ["Brim / suportes", "externo 4 mm · suportes de impressão desligados"],
+            ["Orientação", "como sai do arquivo (base para baixo)"]
+          ];
+          if (state.support === "quadrado") supRows.push(["Painéis do quadrado", "usam o preset Litofania P1S 0.12 (são litofanias)"]);
+          html += '<p class="cfg-head">Suporte / base</p>' + cfgTable(supRows);
+        }
+        $("#p1s-cfg").innerHTML = html;
+        var pe = pieceEstimate(), se = supportEstimate();
+        $("#p1s-est").textContent = "Estimativa (o fatiador confirma): peça ≈ " + fmt(pe.grams, 0) + " g · ≈ " + fmtHours(pe.hours) +
+          (se ? " · suporte ≈ " + fmt(se.grams, 0) + " g · ≈ " + fmtHours(se.hours) : "") + " de PLA branco.";
+        $("#p1s-3mf-sup").classList.toggle("hidden", state.support === "nenhum");
+        $("#p1s-3mf-note").textContent = state.support === "quadrado"
+          ? "O 3MF da peça abre posicionado na placa da P1S. O 3MF do abajur quadrado vem em 3 placas (base, painéis e topo) com o preset da litofania embutido — para a base e o topo, troque o processo para “Suportes P1S 0.20” antes de fatiar essas placas. Se o Bambu Studio não aceitar o projeto, use STL + presets."
+          : "O 3MF já abre com a peça posicionada no centro da placa da P1S e as configurações embutidas. Se o seu Bambu Studio não aceitar o projeto, use o STL + presets — o resultado é o mesmo.";
+      }
+      $$("[data-printer]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.printer = b.getAttribute("data-printer");
+          scheduleUpdate();
+          setStatus(state.printer === "p1s"
+            ? "Bambu Lab P1S selecionada: placa 256 × 256 × 256 mm, bico 0,4 mm."
+            : "Impressora genérica: sem limite de placa, configurações recomendadas mantidas.");
+        });
+      });
+      $("#p1s-autofit").addEventListener("click", function () {
+        var mx = maxFitWidth();
+        if (state.type === "abajur") {
+          state.shadeDia = Math.min(state.shadeDia, mx.dia);
+          state.shadeH = Math.min(state.shadeH, mx.h);
+          setStatus("Cúpula ajustada para Ø " + fmt(state.shadeDia, 0) + " × " + fmt(state.shadeH, 0) + " mm — agora cabe na P1S.");
+        } else {
+          state.width = Math.max(30, mx.width);
+          if (state.support === "baseCurva" && !supportWidthFits()) state.radius = Math.floor((PRINTERS.p1s.usable - 8) / 2 - 12.4);
+          setStatus("Tamanhos ajustados (largura " + fmt(state.width, 0) + " mm" + (state.type === "curva" ? ", raio " + fmt(state.radius, 0) + " mm" : "") + ") — agora cabe na P1S.");
+        }
+        scheduleUpdate();
+      });
+      function dlPreset(key) {
+        var pf = null;
+        PRESET_FILES.forEach(function (p) { if (p.key === key) pf = p; });
+        if (!pf) return;
+        downloadBlob(new Blob([presetText(pf.obj)], { type: "application/json" }), pf.file);
+        setStatus("Preset baixado: " + pf.file + " — importe no Bambu Studio (Arquivo → Importar → Importar presets).");
+      }
+      $("#p1s-dl-lito").addEventListener("click", function () { dlPreset("lito"); });
+      $("#p1s-dl-sup").addEventListener("click", function () { dlPreset("sup"); });
+      $("#p1s-dl-fil").addEventListener("click", function () { dlPreset("fil"); });
+      $("#p1s-dl-zip").addEventListener("click", function () {
+        var btn = $("#p1s-dl-zip");
+        btn.disabled = true;
+        zipBuild(PRESET_FILES.map(function (p) { return { name: p.file, data: presetText(p.obj) }; }))
+          .then(function (bytes) {
+            downloadBlob(new Blob([bytes], { type: "application/zip" }), "presets-p1s-litofania.zip");
+            setStatus("Presets baixados: presets-p1s-litofania.zip (processo litofania, processo suportes e filamento PLA branco).");
+          })
+          .catch(function () { setStatus("Algo falhou ao gerar o ZIP. Baixe os presets um a um.", true); })
+          .then(function () { btn.disabled = false; });
+      });
+      function busy3MF(btn, make, doneMsg) {
+        btn.disabled = true;
+        var label = btn.textContent;
+        btn.textContent = "Gerando 3MF…";
+        setTimeout(function () {
+          make().then(function (r) {
+            downloadBlob(r.blob, r.name);
+            setStatus(doneMsg + " (" + r.name + "). Abra no Bambu Studio e fatie — já está posicionado na placa da P1S.");
+          }).catch(function () {
+            setStatus("Algo falhou ao gerar o 3MF. Use o STL + presets, que dão o mesmo resultado.", true);
+          }).then(function () { btn.disabled = false; btn.textContent = label; });
+        }, 30);
+      }
+      $("#p1s-3mf-piece").addEventListener("click", function () {
+        busy3MF($("#p1s-3mf-piece"), function () {
+          var out = buildPieceSoup();
+          var soup = orientPieceSoup(out.soup);
+          var name = "litofania-" + TYPE_NAMES[state.type] + "-p1s.3mf";
+          return make3MF([{ name: "Peça", items: [{ soup: soup, name: "Litofania " + TYPE_NAMES[state.type] }] }], PRESET_LITO, "Litofania " + TYPE_NAMES[state.type] + " - P1S")
+            .then(function (blob) { return { blob: blob, name: name }; });
+        }, "3MF da peça gerado");
+      });
+      $("#p1s-3mf-sup").addEventListener("click", function () {
+        busy3MF($("#p1s-3mf-sup"), function () {
+          var parts = supportParts(0.5);
+          var byKey = {};
+          parts.forEach(function (p) { byKey[p.key] = p; });
+          if (state.support === "quadrado") {
+            var plates = [
+              { name: "Base", items: [{ soup: byKey.qbase.soup, name: "Base do abajur quadrado" }] },
+              { name: "Painéis", items: [
+                { soup: byKey.qfrente.soup, name: "Painel da frente", cx: 128, cy: 104 },
+                { soup: byKey.qfundo.soup, name: "Painel do fundo", cx: 128, cy: 120 },
+                { soup: byKey.qlateral.soup, name: "Painel lateral 1", cx: 128, cy: 136 },
+                { soup: byKey.qlateral.soup, name: "Painel lateral 2", cx: 128, cy: 152 }
+              ] },
+              { name: "Topo", items: [{ soup: byKey.qtopo.soup, name: "Topo do abajur quadrado" }] }
+            ];
+            return make3MF(plates, PRESET_LITO, "Abajur quadrado - P1S")
+              .then(function (blob) { return { blob: blob, name: "abajur-quadrado-p1s.3mf" }; });
+          }
+          var pt = parts[0];
+          return make3MF([{ name: "Suporte", items: [{ soup: pt.soup, name: pt.label.replace(/^Baixar /, "") }] }], PRESET_SUP, "Suporte de litofania - P1S")
+            .then(function (blob) { return { blob: blob, name: pt.file.replace(/\.stl$/, "-p1s.3mf") }; });
+        }, "3MF do suporte gerado");
       });
 
       /* ---------------- boot ---------------- */

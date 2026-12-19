@@ -1,5 +1,19 @@
 # Registro de mudanças — Gerador de Litofania 3D
 
+## v1.2.0 — 18/12/2026
+
+### Novidades
+- **Configuração da Bambu Lab P1S integrada** no novo cartão **6 — Impressora e impressão** (seletor de impressora com a P1S 256 × 256 × 256 mm / bico 0,4 mm como padrão e opção Genérica sem limite de placa):
+  - **Aviso de cabimento**: a pegada da peça (com brim) e do suporte escolhido é conferida contra a placa da P1S; quando algo passa do tamanho, o app avisa, sugere o maior tamanho que cabe e oferece o botão **Ajustar tamanhos para caber na P1S**. O arquivo “tudo num STL só” do abajur quadrado é avisado como grande demais para uma placa só.
+  - **Tabela de configuração recomendada** para a combinação peça + suporte escolhida, com estimativa de peso e tempo de impressão.
+  - **Presets do Bambu Studio** para baixar: processo `Litofania P1S 0.12`, processo `Suportes P1S 0.20` e filamento `PLA Branco Litofania` (JSON, individuais ou em ZIP).
+  - **Exportação 3MF**: peça e suporte já posicionados no centro da placa da P1S, com as configurações embutidas (projeto Bambu Studio). Chaveiro e enfeite saem deitados (foto para cima). O abajur quadrado sai em 3 placas (base, painéis e topo).
+- Dica nova de impressão para a P1S (placa PEI limpa, PLA seco, primeira camada conferida).
+
+### Observações
+- Os 7 tipos de peça, os suportes da v1.1.0 e os downloads de STL não mudaram; o STL continua saindo em pé (no 3MF, chaveiro e enfeite já vêm deitados).
+- Se o Bambu Studio não aceitar o 3MF ou algum preset, use o STL + a tabela de configurações do cartão 6 — o resultado é o mesmo.
+
 ## v1.1.0 — 18/12/2026
 
 ### Novidades
