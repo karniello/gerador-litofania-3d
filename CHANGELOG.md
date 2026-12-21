@@ -1,5 +1,9 @@
 # Registro de mudanças — Gerador de Litofania 3D
 
+## v1.5.1 — 20/12/2026
+
+- **Texto inicial em largura total**: o parágrafo de apresentação no topo da página deixa de ficar numa coluna estreita à esquerda e passa a ocupar a página inteira, com o texto justificado (pedido do Apio).
+
 ## v1.5.0 — 19/12/2026
 
 ### Qualidade da litofania

@@ -68,7 +68,8 @@
       header.top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; margin: 6px 0 20px; }
       header.top h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.08; margin: 0 0 8px; font-weight: 800; letter-spacing: -0.02em; max-width: 16ch; }
       header.top h1 .glow { color: var(--accent); }
-      header.top p { margin: 0; color: var(--ink-2); max-width: 52ch; font-size: 1.02rem; }
+      header.top > div:first-child { flex: 1 1 100%; }
+      header.top p { margin: 0; color: var(--ink-2); font-size: 1.02rem; text-align: justify; hyphens: auto; }
       .steps { display: flex; gap: 8px; flex-wrap: wrap; }
       .steps span {
         display: inline-flex; align-items: center; gap: 8px;
@@ -266,7 +267,7 @@
     <div class="wrap">
       <header class="top">
         <div>
-          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.5.0</span></h1>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.5.1</span></h1>
           <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. E na família <b>Foto 3D (relevo)</b>, a foto vira uma escultura em relevo para ver com a luz do ambiente, sem luz atrás: quadro 3D, quadrinho 3D, chaveiro 3D e ímã 3D, em qualquer cor de PLA. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
         </div>
         <div class="steps" aria-hidden="true">
@@ -916,7 +917,7 @@
         </div>
       </section>
 
-      <footer>Gerador de Litofania 3D <b>v1.5.0</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
+      <footer>Gerador de Litofania 3D <b>v1.5.1</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
     </div>
 
     <script>
