@@ -11,6 +11,14 @@
 - **Resumo "Sua peça"** antes de baixar: miniatura, tipo, dimensões, estimativa de filamento e tempo, checklist de impressão em 3 itens e botão grande do 3MF pronto para a P1S.
 - Acessibilidade/mobile: alvos de toque maiores, foco visível, sem rolagem horizontal no celular. Nenhuma função removida; padrões de espessura e presets iguais aos da v1.5.x.
 
+## v1.6.1 — 20/12/2026
+
+- **Extras de intuitividade**: quarto botão de começo rápido ("Quero fazer um quadro 3D", 160 mm) e barra de baixar fixa no celular (botão do projeto 3MF sempre à mão), iguais aos do espaço no Muse.
+
+## v1.6.0 — 20/12/2026
+
+- **Site mais intuitivo**: fluxo guiado em 4 passos, começo rápido (chaveiro/quadrinho/bola), cartões de peça com ícone e explicação simples, linguagem leiga nos controles, ajustes avançados recolhidos e resumo "Sua peça" antes de baixar.
+
 ## v1.5.1 — 20/12/2026
 
 - **Texto inicial em largura total**: o parágrafo de apresentação no topo da página deixa de ficar numa coluna estreita à esquerda e passa a ocupar a página inteira, com o texto justificado (pedido do Apio).

@@ -272,6 +272,12 @@
       .quick { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
       .quick .q { flex: 1 1 180px; min-height: 52px; font: inherit; font-weight: 700; border-radius: 12px; border: 1.5px dashed var(--accent); background: transparent; color: var(--ink); cursor: pointer; padding: 10px 12px; }
       .quick .q small { display: block; font-weight: 500; color: var(--ink-2); }
+      .mobilebar { display: none; }
+      @media (max-width: 720px) {
+        .mobilebar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--surface, #fff); border-top: 1px solid var(--border, #ddd); box-shadow: 0 -4px 16px rgba(0,0,0,.08); }
+        .mobilebar button { flex: 1; min-height: 48px; font: inherit; font-weight: 700; border-radius: 12px; border: none; background: var(--accent); color: #fff; cursor: pointer; }
+        body { padding-bottom: 76px; }
+      }
       .seg button { min-height: 48px; }
       .seg button svg { display: block; margin: 0 auto 4px; }
       .seg button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -289,7 +295,7 @@
     <div class="wrap">
       <header class="top">
         <div>
-          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.6.0</span></h1>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.6.1</span></h1>
           <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. E na família <b>Foto 3D (relevo)</b>, a foto vira uma escultura em relevo para ver com a luz do ambiente, sem luz atrás: quadro 3D, quadrinho 3D, chaveiro 3D e ímã 3D, em qualquer cor de PLA. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
         </div>
       </header>
@@ -304,6 +310,7 @@
         <button type="button" class="q" data-quick="chaveiro">Quero fazer um chaveiro<small>litofania pequena, ~2 h de impressão</small></button>
         <button type="button" class="q" data-quick="quadro">Quero fazer um quadrinho<small>com moldura e pé de apoio</small></button>
         <button type="button" class="q" data-quick="bola">Quero fazer uma bola de Natal<small>esfera com foto, para a árvore</small></button>
+        <button type="button" class="q" data-quick="quadro3d">Quero fazer um quadro 3D<small>foto em relevo, sem luz atrás</small></button>
       </div>
 
       <main class="grid">
@@ -970,7 +977,7 @@
         </div>
       </section>
 
-      <footer>Gerador de Litofania 3D <b>v1.6.0</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
+      <footer>Gerador de Litofania 3D <b>v1.6.1</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
     </div>
 
     <script>
@@ -5869,7 +5876,7 @@
             var q = b.dataset.quick;
             setType(q);
             var w = document.querySelector('[data-bind="width"]');
-            var target = q === "chaveiro" ? 58 : q === "bola" ? 80 : 104;
+            var target = q === "chaveiro" ? 58 : q === "bola" ? 80 : q === "quadro3d" ? 160 : 104;
             if (w) { w.value = target; w.dispatchEvent(new Event("input", { bubbles: true })); w.dispatchEvent(new Event("change", { bubbles: true })); }
             done.peca = true; paint("foto"); go("foto");
           });
@@ -5911,7 +5918,13 @@
         var _us = updateStats;
         updateStats = function () { _us(); updateSummary(); };
         paint("foto"); updateSummary();
+        var mb = document.getElementById("mobile-3mf");
+        if (mb) mb.addEventListener("click", function () {
+          var real = document.getElementById("p1s-3mf-piece");
+          if (real) { real.click(); done.baixar = true; paint("baixar"); }
+        });
       })();
 </script>
+    <div class="mobilebar"><button type="button" id="mobile-3mf">Baixar projeto pronto para a P1S (3MF)</button></div>
   </body>
 </html>
