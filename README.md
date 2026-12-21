@@ -1,10 +1,12 @@
 # Gerador de Litofania 3D
 
-**Versão atual: v1.5.0** — veja o [CHANGELOG](CHANGELOG.md).
+**Versão atual: v1.6.0** — veja o [CHANGELOG](CHANGELOG.md).
 
 **Autor: Ápio Carniello e Silva — Marion**
 
 App web para gerar arquivos STL de litofania e de Foto 3D (relevo) para impressão 3D a partir de uma foto.
+
+**Novo na v1.6.0:** fluxo guiado em 4 passos (Foto → Peça → Ajustes → Baixar e imprimir), começo rápido (chaveiro/quadrinho/bola de Natal), cartões de peça com explicação simples, ajustes avançados recolhíveis e resumo "Sua peça" com estimativa de tempo e filamento antes de baixar.
 
 ## Tipos de peça
 **Litofania (com luz atrás):** Plana, Curva/luminária, Ímã de geladeira, Chaveiro, Quadro (moldura larga), Abajur (cúpula cilíndrica de 180° a 360°), Enfeite, Bola de Natal, Globo luminária, Colorida CMYK e Porta-retrato duplo giratório.

@@ -1,5 +1,16 @@
 # Registro de mudanças — Gerador de Litofania 3D
 
+## v1.6.0 — 20/12/2026
+
+### Site mais intuitivo (pedido do Apio)
+- **Fluxo guiado em 4 passos** no topo (Foto → Peça → Ajustes → Baixar e imprimir), clicável, com passo atual acompanhando a rolagem e marca de concluído.
+- **Começo rápido**: "Quero fazer um chaveiro / um quadrinho / uma bola de Natal" pré-configura tipo e tamanho e leva direto à foto.
+- **Cartões de peça com ícone e explicação leiga**, agrupados em Litofania (luz atrás), Especiais e Foto 3D (relevo, sem luz).
+- **Linguagem leiga**: "Branco da foto (espessura mínima)" e "Preto da foto (espessura máxima)", com microexplicações ("mais grosso = preto mais escuro contra a luz").
+- **Ajustes avançados recolhíveis** (curva de luz, detalhe da malha, gama e suavização de fundo), fechados por padrão — o caminho feliz fica curto.
+- **Resumo "Sua peça"** antes de baixar: miniatura, tipo, dimensões, estimativa de filamento e tempo, checklist de impressão em 3 itens e botão grande do 3MF pronto para a P1S.
+- Acessibilidade/mobile: alvos de toque maiores, foco visível, sem rolagem horizontal no celular. Nenhuma função removida; padrões de espessura e presets iguais aos da v1.5.x.
+
 ## v1.5.1 — 20/12/2026
 
 - **Texto inicial em largura total**: o parágrafo de apresentação no topo da página deixa de ficar numa coluna estreita à esquerda e passa a ocupar a página inteira, com o texto justificado (pedido do Apio).

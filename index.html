@@ -261,21 +261,50 @@
       footer .autor { font-size: 0.8rem; opacity: 0.85; }
       .seg-label { grid-column: span 2; font-weight: 700; font-size: 0.82rem; color: var(--accent-strong); padding: 8px 6px 2px; letter-spacing: 0.02em; }
       .seg-label small { display: block; font-weight: 500; font-size: 0.74rem; color: var(--ink-2); font-family: "IBM Plex Mono", monospace; }
+
+      /* ---------- v1.6.0: fluxo guiado ---------- */
+      .stepper { position: sticky; top: 0; z-index: 40; display: flex; gap: 6px; flex-wrap: wrap; background: var(--bg, #f6f1e7); padding: 10px 0; margin: 0 0 14px; }
+      .stepper button { flex: 1 1 130px; min-height: 48px; display: flex; align-items: center; gap: 8px; justify-content: center; border: 1.5px solid var(--border, #ddd); background: var(--card, #fff); color: var(--ink-2); border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; padding: 8px 10px; }
+      .stepper button .n { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2, #eee); align-items: center; justify-content: center; font-size: .85rem; flex: none; }
+      .stepper button.atual { border-color: var(--accent); color: var(--ink); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+      .stepper button.atual .n { background: var(--accent); color: #fff; }
+      .stepper button.feito .n { background: #2e9e5b; color: #fff; }
+      .quick { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+      .quick .q { flex: 1 1 180px; min-height: 52px; font: inherit; font-weight: 700; border-radius: 12px; border: 1.5px dashed var(--accent); background: transparent; color: var(--ink); cursor: pointer; padding: 10px 12px; }
+      .quick .q small { display: block; font-weight: 500; color: var(--ink-2); }
+      .seg button { min-height: 48px; }
+      .seg button svg { display: block; margin: 0 auto 4px; }
+      .seg button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+      details.adv { border: 1.5px solid var(--border, #ddd); border-radius: 12px; padding: 4px 12px; margin: 12px 0; }
+      details.adv > summary { cursor: pointer; font-weight: 700; padding: 10px 2px; min-height: 44px; display: flex; align-items: center; }
+      .summary-card .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      .summary-card img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+      .summary-card ul { margin: 8px 0; padding-left: 20px; }
+      .summary-card .big { width: 100%; min-height: 54px; font-size: 1.05rem; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      @media (max-width: 640px) { .stepper button { flex: 1 1 44%; } }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header class="top">
         <div>
-          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.5.1</span></h1>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.6.0</span></h1>
           <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. E na família <b>Foto 3D (relevo)</b>, a foto vira uma escultura em relevo para ver com a luz do ambiente, sem luz atrás: quadro 3D, quadrinho 3D, chaveiro 3D e ímã 3D, em qualquer cor de PLA. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
         </div>
-        <div class="steps" aria-hidden="true">
-          <span><b>1</b> Envie a foto</span>
-          <span><b>2</b> Ajuste</span>
-          <span><b>3</b> Baixe o STL</span>
-        </div>
       </header>
+
+      <nav class="stepper" aria-label="Passos para fazer sua peça">
+        <button type="button" data-step="foto"><span class="n">1</span> Foto</button>
+        <button type="button" data-step="peca"><span class="n">2</span> Peça</button>
+        <button type="button" data-step="ajustes"><span class="n">3</span> Ajustes</button>
+        <button type="button" data-step="baixar"><span class="n">4</span> Baixar e imprimir</button>
+      </nav>
+      <div class="quick" aria-label="Começo rápido">
+        <button type="button" class="q" data-quick="chaveiro">Quero fazer um chaveiro<small>litofania pequena, ~2 h de impressão</small></button>
+        <button type="button" class="q" data-quick="quadro">Quero fazer um quadrinho<small>com moldura e pé de apoio</small></button>
+        <button type="button" class="q" data-quick="bola">Quero fazer uma bola de Natal<small>esfera com foto, para a árvore</small></button>
+      </div>
 
       <main class="grid">
         <!-- upload -->
@@ -373,6 +402,24 @@
             <div><div class="k">Triângulos</div><div class="v" id="st-tri">—</div></div>
             <div><div class="k">Arquivo STL</div><div class="v" id="st-size">—</div></div>
           </div>
+          <div class="summary-card" aria-labelledby="h-summary">
+            <h3 id="h-summary" style="margin:14px 0 8px">Sua peça</h3>
+            <div class="row">
+              <img id="sum-thumb" alt="" />
+              <div>
+                <div><b id="sum-type">—</b></div>
+                <div id="sum-dim">—</div>
+                <div id="sum-est">—</div>
+              </div>
+            </div>
+            <ul>
+              <li>Use <b>PLA branco</b> (nas peças Foto 3D, qualquer cor).</li>
+              <li>Deixe o <b>brim</b> ligado para a peça não descolar.</li>
+              <li>Confira a <b>primeira camada</b> nos primeiros minutos.</li>
+            </ul>
+            <button class="btn primary big" id="sum-3mf" type="button">Baixar projeto pronto para a P1S (3MF)</button>
+            <p class="hint">O 3MF já vem posicionado e com o preset certo. Prefere o arquivo simples? Use o STL abaixo.</p>
+          </div>
           <div class="download">
             <button class="btn primary" id="download" type="button">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -424,18 +471,19 @@
             </div>
             <div class="row2" id="thick-row">
               <div class="ctl">
-                <div class="ctl-head"><label for="minT">Espessura mínima</label>
+                <div class="ctl-head"><label for="minT">Branco da foto (espessura mínima)</label>
                   <span class="val"><input type="number" data-bind="minT" min="0.4" max="4" step="0.1" value="0.8" aria-label="Espessura mínima em milímetros" /> mm</span></div>
                 <input type="range" id="minT" data-bind="minT" min="0.4" max="4" step="0.1" value="0.8" />
-                <p class="hint" id="minT-hint">Partes claras. 0,8 mm = 2 linhas do bico 0,4.</p>
+                <p class="hint" id="minT-hint">Onde a foto é clara, a peça fica fina e a luz passa. Mais fino = branco mais brilhante.</p>
               </div>
               <div class="ctl">
-                <div class="ctl-head"><label for="maxT">Espessura máxima</label>
+                <div class="ctl-head"><label for="maxT">Preto da foto (espessura máxima)</label>
                   <span class="val"><input type="number" data-bind="maxT" min="1.6" max="6" step="0.1" value="3.2" aria-label="Espessura máxima em milímetros" /> mm</span></div>
                 <input type="range" id="maxT" data-bind="maxT" min="1.6" max="6" step="0.1" value="3.2" />
-                <p class="hint">Partes escuras. 3,4–3,6 mm fecha os pretos e dá gama tonal completa.</p>
+                <p class="hint">Onde a foto é escura, a peça fica grossa e segura a luz. Mais grosso = preto mais escuro contra a luz.</p>
               </div>
             </div>
+            <details class="adv"><summary>Ajustes avançados de luz e detalhe</summary>
             <div class="ctl" id="curve-row">
               <div class="ctl-head"><label id="lbl-curve">Curva de luz</label></div>
               <div class="seg" role="group" aria-labelledby="lbl-curve">
@@ -453,6 +501,7 @@
               </div>
               <p class="hint">Alta captura fios de cabelo e texturas, mas o arquivo fica maior e a impressão, mais lenta. Nas peças pequenas (chaveiro, ímã, enfeite) ela já vem ligada.</p>
             </div>
+            </details>
           </section>
 
           <section class="card" aria-labelledby="h-img">
@@ -468,7 +517,8 @@
                 <span class="val"><input type="number" data-bind="contrast" min="0.5" max="1.8" step="0.05" value="1" aria-label="Contraste" /></span></div>
               <input type="range" id="contrast" data-bind="contrast" min="0.5" max="1.8" step="0.05" value="1" />
             </div>
-            <div class="ctl">
+            <details class="adv"><summary>Ajustes avançados da foto</summary>
+              <div class="ctl">
               <div class="ctl-head"><label for="gamma">Gama</label>
                 <span class="val"><input type="number" data-bind="gamma" min="0.5" max="2" step="0.05" value="1" aria-label="Gama" /></span></div>
               <input type="range" id="gamma" data-bind="gamma" min="0.5" max="2" step="0.05" value="1" />
@@ -494,6 +544,7 @@
               <input type="range" id="bgThresh" data-bind="bgThresh" min="50" max="100" step="1" value="100" />
               <p class="hint">Empurra os tons acima do limiar para o branco (mais finos, mais luz). 100 = desligado.</p>
             </div>
+                        </details>
           </section>
 
           <section class="card" aria-labelledby="h-shape">
@@ -501,22 +552,24 @@
             <p class="sub">Escolha o tipo — tamanho e espessuras se ajustam sozinhos, e você pode refinar depois.</p>
             <div class="ctl">
               <div class="seg grid2" role="group" aria-label="Tipo de peça">
-                <button type="button" data-type="plana" aria-pressed="true">Plana<small>placa p/ pendurar</small></button>
-                <button type="button" data-type="curva" aria-pressed="false">Curva<small>luminária</small></button>
-                <button type="button" data-type="ima" aria-pressed="false">Ímã de geladeira<small>bolsos p/ neodímio</small></button>
-                <button type="button" data-type="chaveiro" aria-pressed="false">Chaveiro<small>aba p/ argola</small></button>
-                <button type="button" data-type="quadro" aria-pressed="false">Quadro<small>moldura + pé de apoio</small></button>
-                <button type="button" data-type="abajur" aria-pressed="false">Abajur<small>cúpula cilíndrica</small></button>
-                <button type="button" data-type="enfeite" aria-pressed="false">Enfeite pendurável<small>redondo, coração ou retangular</small></button>
-                <button type="button" data-type="bola" aria-pressed="false">Bola de Natal<small>esfera com foto + argola</small></button>
-                <button type="button" data-type="globo" aria-pressed="false">Globo luminária<small>esfera grande na base</small></button>
-                <button type="button" data-type="cmyk" aria-pressed="false">Colorida CMYK<small>4 camadas coloridas</small></button>
-                <button type="button" data-type="duplo" aria-pressed="false" class="span2">Porta-retrato duplo<small>duas fotos girando na base</small></button>
-                <div class="seg-label">Foto 3D (relevo)<small>escultura em relevo — sem luz atrás, qualquer cor de PLA</small></div>
-                <button type="button" data-type="quadro3d" aria-pressed="false">Quadro 3D<small>moldura em relevo + cavalete</small></button>
-                <button type="button" data-type="quadrinho3d" aria-pressed="false">Quadrinho 3D<small>pequeno, p/ pendurar ou apoiar</small></button>
-                <button type="button" data-type="chaveiro3d" aria-pressed="false">Chaveiro 3D<small>relevo + aba p/ argola</small></button>
-                <button type="button" data-type="ima3d" aria-pressed="false">Ímã 3D<small>relevo + bolsos p/ neodímio</small></button>
+                <div class="seg-label">Litofania — foto que acende com luz atrás<small>imprime em PLA branco e ganha vida com LED atrás</small></div>
+                <button type="button" data-type="plana" aria-pressed="true"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='5' width='16' height='14' rx='2'/></svg>Placa com luz atrás<small>para pendurar ou apoiar com LED</small></button>
+                <button type="button" data-type="curva" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 5c4 3 10 3 14 0v14c-4-3-10-3-14 0z'/></svg>Curva luminária<small>abraça uma lâmpada LED</small></button>
+                <button type="button" data-type="ima" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='5' y='4' width='14' height='16' rx='2'/><circle cx='12' cy='15' r='2'/></svg>Ímã de geladeira<small>foto acesa na porta da geladeira</small></button>
+                <button type="button" data-type="chaveiro" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='8' cy='8' r='3'/><rect x='10' y='10' width='9' height='9' rx='2'/></svg>Chaveiro<small>para levar na chave, ~2 h</small></button>
+                <button type="button" data-type="quadro" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='14' rx='1'/><path d='M8 21h8'/></svg>Quadro com moldura<small>com pé de apoio, para presentear</small></button>
+                <div class="seg-label">Especiais<small>formas diferentes de mostrar a foto</small></div>
+                <button type="button" data-type="abajur" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 4h10l3 9H4z'/><path d='M12 13v5M8 21h8'/></svg>Abajur<small>cúpula com a foto ao redor</small></button>
+                <button type="button" data-type="enfeite" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v3'/><circle cx='12' cy='14' r='6'/></svg>Enfeite pendurável<small>redondo, coração ou retangular</small></button>
+                <button type="button" data-type="bola" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='13' r='7'/><path d='M9 6h6'/></svg>Bola de Natal<small>esfera com foto para a árvore</small></button>
+                <button type="button" data-type="globo" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='11' r='7'/><path d='M8 21h8M12 18v3'/></svg>Globo luminária<small>esfera grande sobre a base</small></button>
+                <button type="button" data-type="cmyk" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='9' cy='9' r='4'/><circle cx='15' cy='9' r='4'/><circle cx='12' cy='15' r='4'/></svg>Colorida CMYK<small>foto em cores, 4 camadas</small></button>
+                <button type="button" data-type="duplo" aria-pressed="false" class="span2"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='5' width='8' height='12' rx='1'/><rect x='13' y='5' width='8' height='12' rx='1'/></svg>Porta-retrato duplo<small>duas fotos girando na base</small></button>
+                <div class="seg-label">Foto 3D (relevo) — sem luz atrás<small>escultura em relevo que se vê com a luz do ambiente, em qualquer cor de PLA</small></div>
+                <button type="button" data-type="quadro3d" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='14' rx='1'/><path d='M6 15l4-5 3 3 3-4 2 6'/></svg>Quadro 3D<small>relevo sem luz, qualquer cor</small></button>
+                <button type="button" data-type="quadrinho3d" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='5' y='5' width='14' height='12' rx='1'/><path d='M8 14l3-4 2 2 3-3'/></svg>Quadrinho 3D<small>relevo pequeno, sem luz</small></button>
+                <button type="button" data-type="chaveiro3d" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='8' cy='8' r='3'/><path d='M11 11l3-3 2 2 3-3v8H11z'/></svg>Chaveiro 3D<small>relevo na chave, sem luz</small></button>
+                <button type="button" data-type="ima3d" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='5' y='4' width='14' height='16' rx='2'/><path d='M8 14l3-4 2 2 3-3'/></svg>Ímã 3D<small>relevo na geladeira, sem luz</small></button>
               </div>
             </div>
             <div class="ctl hidden" id="radius-ctl">
@@ -917,7 +970,7 @@
         </div>
       </section>
 
-      <footer>Gerador de Litofania 3D <b>v1.5.1</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
+      <footer>Gerador de Litofania 3D <b>v1.6.0</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
     </div>
 
     <script>
@@ -5776,6 +5829,89 @@
       if (!restoreShare())
         setStatus("Mostrando uma imagem de exemplo — envie sua foto para gerar a sua litofania.");
       update();
-    </script>
+    
+      /* ---- v1.6.0: fluxo guiado, começo rápido e resumo ---- */
+      (function () {
+        var TYPE_NAMES = { plana: "Placa com luz atrás", curva: "Curva luminária", ima: "Ímã de geladeira", chaveiro: "Chaveiro", quadro: "Quadro com moldura", abajur: "Abajur", enfeite: "Enfeite pendurável", bola: "Bola de Natal", globo: "Globo luminária", cmyk: "Colorida CMYK", duplo: "Porta-retrato duplo", quadro3d: "Quadro 3D", quadrinho3d: "Quadrinho 3D", chaveiro3d: "Chaveiro 3D", ima3d: "Ímã 3D" };
+        var targets = { foto: ".area-upload", peca: "#h-shape", ajustes: "#h-size", baixar: ".summary-card" };
+        var done = { foto: false, peca: false, ajustes: false, baixar: false };
+        function go(key) {
+          var el = document.querySelector(targets[key]);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        document.querySelectorAll(".stepper button").forEach(function (b) {
+          b.addEventListener("click", function () { go(b.dataset.step); });
+        });
+        function paint(current) {
+          document.querySelectorAll(".stepper button").forEach(function (b) {
+            b.classList.toggle("atual", b.dataset.step === current);
+            b.classList.toggle("feito", !!done[b.dataset.step]);
+            var n = b.querySelector(".n");
+            if (n) n.textContent = done[b.dataset.step] ? "✓" : ({ foto: 1, peca: 2, ajustes: 3, baixar: 4 })[b.dataset.step];
+          });
+        }
+        var order = ["foto", "peca", "ajustes", "baixar"];
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              var key = Object.keys(targets).find(function (k) { return document.querySelector(targets[k]) === e.target; });
+              if (key) paint(key);
+            }
+          });
+        }, { rootMargin: "-30% 0px -55% 0px" });
+        order.forEach(function (k) { var el = document.querySelector(targets[k]); if (el) io.observe(el); });
+        function setType(t) {
+          var b = document.querySelector('[data-type="' + t + '"]');
+          if (b) b.click();
+        }
+        document.querySelectorAll("[data-quick]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var q = b.dataset.quick;
+            setType(q);
+            var w = document.querySelector('[data-bind="width"]');
+            var target = q === "chaveiro" ? 58 : q === "bola" ? 80 : 104;
+            if (w) { w.value = target; w.dispatchEvent(new Event("input", { bubbles: true })); w.dispatchEvent(new Event("change", { bubbles: true })); }
+            done.peca = true; paint("foto"); go("foto");
+          });
+        });
+        document.querySelectorAll("[data-type]").forEach(function (b) {
+          b.addEventListener("click", function () { done.peca = true; paint("ajustes"); updateSummary(); });
+        });
+        var dl = document.getElementById("download");
+        if (dl) dl.addEventListener("click", function () { done.baixar = true; paint("baixar"); });
+        var s3 = document.getElementById("sum-3mf");
+        if (s3) s3.addEventListener("click", function () {
+          var real = document.getElementById("p1s-3mf-piece");
+          if (real) { real.click(); done.baixar = true; paint("baixar"); }
+        });
+        function estimate() {
+          try {
+            var d = dims();
+            var area = d.domainW * d.domainH;
+            var avgT = isReliefType() ? state.baseT + state.reliefH / 2 : (state.minT + state.maxT) / 2;
+            var vol = area * avgT; // mm3 aproximado
+            var grams = vol * 1.24 / 1000;
+            var small = ["chaveiro", "ima", "enfeite"].indexOf(state.type) >= 0 || (d.domainW <= 105 && !isReliefType());
+            var flow = isReliefType() ? 4 : (small || state.fine08 ? 1.2 : 2.5); // mm3/s efetivo aproximado (paredes 999 + deslocamentos)
+            var hours = vol / flow / 3600;
+            var htxt = hours < 1 ? Math.max(5, Math.round(hours * 60)) + " min" : (Math.round(hours * 10) / 10).toString().replace(".", ",") + " h";
+            return "≈ " + Math.round(grams) + " g de filamento · ≈ " + htxt + " de impressão (estimativa — o fatiador confirma)";
+          } catch (e) { return "—"; }
+        }
+        function updateSummary() {
+          var t = document.getElementById("sum-type"); if (!t) return;
+          t.textContent = TYPE_NAMES[state.type] || state.type;
+          document.getElementById("sum-dim").textContent = document.getElementById("st-dim").textContent;
+          document.getElementById("sum-est").textContent = estimate();
+          var th = document.getElementById("thumb"), st = document.getElementById("sum-thumb");
+          if (th && st && th.src) st.src = th.src;
+          done.foto = document.getElementById("fname").textContent !== "Imagem de exemplo";
+          done.ajustes = true;
+        }
+        var _us = updateStats;
+        updateStats = function () { _us(); updateSummary(); };
+        paint("foto"); updateSummary();
+      })();
+</script>
   </body>
 </html>
