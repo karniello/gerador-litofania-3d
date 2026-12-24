@@ -272,6 +272,11 @@
       .quick { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
       .quick .q { flex: 1 1 180px; min-height: 52px; font: inherit; font-weight: 700; border-radius: 12px; border: 1.5px dashed var(--accent); background: transparent; color: var(--ink); cursor: pointer; padding: 10px 12px; }
       .quick .q small { display: block; font-weight: 500; color: var(--ink-2); }
+      .quick-label { flex: 1 1 100%; font-weight: 700; font-size: .9rem; color: var(--accent-strong); padding: 2px 2px 0; }
+      .quick-label small { display: block; font-weight: 500; color: var(--ink-2); font-size: .8rem; }
+      .quick .q.destaque { border-style: solid; border-width: 2px; background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 22%, transparent); }
+      #support-panel.base-destaque { border: 2px solid var(--accent); box-shadow: 0 2px 12px color-mix(in srgb, var(--accent) 25%, transparent); }
+      #support-panel.base-destaque .panel-title { color: var(--accent-strong); }
       .mobilebar { display: none; }
       @media (max-width: 720px) {
         .mobilebar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--surface, #fff); border-top: 1px solid var(--border, #ddd); box-shadow: 0 -4px 16px rgba(0,0,0,.08); }
@@ -295,7 +300,7 @@
     <div class="wrap">
       <header class="top">
         <div>
-          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.7.0</span></h1>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.7.1</span></h1>
           <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. E na família <b>Foto 3D (relevo)</b>, a foto vira uma escultura em relevo para ver com a luz do ambiente, sem luz atrás: quadro 3D, quadrinho 3D, chaveiro 3D e ímã 3D, em qualquer cor de PLA. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, uma <b>luminária cilíndrica</b> aberta em cima com base de LED, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
         </div>
       </header>
@@ -307,10 +312,14 @@
         <button type="button" data-step="baixar"><span class="n">4</span> Baixar e imprimir</button>
       </nav>
       <div class="quick" aria-label="Começo rápido">
+        <div class="quick-label">Foto 3D (relevo) — sua foto em escultura, sem luz atrás<small>suba a foto, toque num botão e a peça já vem pronta para ajustar e baixar — qualquer cor de PLA</small></div>
+        <button type="button" class="q destaque" data-quick="quadro3d">Quero fazer um quadro 3D<small>foto em relevo com moldura e cavalete</small></button>
+        <button type="button" class="q destaque" data-quick="chaveiro3d">Quero fazer um chaveiro 3D<small>foto em relevo para a argola das chaves</small></button>
+        <div class="quick-label">Litofania — com luz atrás<small>filamento branco e uma luz atrás revelam a foto</small></div>
         <button type="button" class="q" data-quick="chaveiro">Quero fazer um chaveiro<small>litofania pequena, ~2 h de impressão</small></button>
         <button type="button" class="q" data-quick="quadro">Quero fazer um quadrinho<small>com moldura e pé de apoio</small></button>
         <button type="button" class="q" data-quick="bola">Quero fazer uma bola de Natal<small>esfera com foto, para a árvore</small></button>
-        <button type="button" class="q" data-quick="quadro3d">Quero fazer um quadro 3D<small>foto em relevo, sem luz atrás</small></button>
+        <button type="button" class="q" data-quick="luminaria">Quero fazer uma luminária cilíndrica<small>cilindro aberto com base de LED</small></button>
       </div>
 
       <main class="grid">
@@ -746,7 +755,7 @@
               <p class="hint">O relevo nasce do brilho da foto (não é um escaneamento 3D de verdade): fotos com bom contraste e rostos bem iluminados funcionam melhor. Confira o efeito na prévia “Relevo” e na prévia 3D antes de imprimir.</p>
             </div>
             <div class="type-panel" id="support-panel">
-              <p class="panel-title">Suporte / base (opcional)</p>
+              <p class="panel-title" id="sup-title">Suporte / base (opcional)</p>
               <p class="hint" id="sup-desc">Um suporte impresso separado, já dimensionado para esta peça.</p>
               <div class="ctl">
                 <div class="seg grid2" role="group" aria-label="Suporte compatível" id="sup-seg"></div>
@@ -1008,7 +1017,7 @@
         </div>
       </section>
 
-      <footer>Gerador de Litofania 3D <b>v1.7.0</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
+      <footer>Gerador de Litofania 3D <b>v1.7.1</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
     </div>
 
     <script>
@@ -1021,7 +1030,7 @@
       function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
       var STEPS = { baixa: 1.0, media: 0.6, alta: 0.2 };
-      var APP_VERSION = "1.7.0";
+      var APP_VERSION = "1.7.1";
       var DEFAULTS = {
         width: 120, minT: 0.8, maxT: 3.6, detail: "media",
         brightness: 0, contrast: 1, gamma: 1,
@@ -4529,17 +4538,20 @@
         $("#supDimmer").checked = state.supDimmer;
         $("#supBateria").checked = state.supBateria;
         $("#supMotor").checked = state.supMotor;
+        var lampBase = ["luminaria", "abajur", "globo", "curva"].indexOf(state.type) >= 0;
+        $("#support-panel").classList.toggle("base-destaque", lampBase);
+        $("#sup-title").textContent = lampBase ? "Base da luminária" : "Suporte / base (opcional)";
         $("#sup-desc").textContent = {
           plana: "A placa pode ir na mesa (base com sulco) ou na parede (par de apoios com parafuso).",
           quadro: "Além do pé integrado, o quadro pode ir numa base de mesa ou em apoios de parede.",
-          curva: "A base curva segura a luminária pelo sulco em arco e esconde a fita de LED no canal interno.",
-          abajur: "A cúpula pode ganhar uma base redonda com LED — ou virar um abajur quadrado de painéis planos.",
-          luminaria: "O cilindro encaixa na base redonda com LED (padrão) — ou gira numa base com rolamento.",
+          curva: "Base da luminária: curva com LED (sulco em arco e canal interno para a fita), giratória com rolamento — ou sem base, só a peça curva.",
+          abajur: "Base da luminária: redonda com LED para a cúpula cilíndrica, giratória com rolamento, abajur quadrado de painéis planos — ou sem base, só a cúpula.",
+          luminaria: "Base da luminária: com LED (padrão — o cilindro encaixa no sulco e a fita de LED acende por dentro), giratória com rolamento, ou sem base (só o cilindro). A base é uma peça separada, impressa junto no projeto 3MF.",
           ima: "Este tipo não precisa de suporte: os ímãs seguram a peça na geladeira.",
           chaveiro: "Este tipo não precisa de suporte: vai direto na argola das chaves.",
           enfeite: "Este tipo não precisa de suporte: pendura pelo furo da aba, com fio ou fita.",
           bola: "A bola pendura pela argola: fio ou fita no topo e uma velinha LED dentro, pela abertura de baixo.",
-          globo: "O globo pode apoiar no próprio aro ou ganhar uma base com LED — inclusive giratória.",
+          globo: "Base da luminária: redonda com LED no tamanho do aro, giratória com rolamento — ou sem base, apoiando no próprio aro.",
           cmyk: "As camadas empilham na base com pinos que já vem nas peças, abaixo da prévia.",
           duplo: "A moldura gira no pivô da base que já vem nas peças, abaixo da prévia.",
           quadro3d: "O quadro 3D pode ficar no pé cavalete (nas peças, abaixo da prévia), numa base de mesa ou em apoios de parede.",
@@ -5972,8 +5984,8 @@
             var q = b.dataset.quick;
             setType(q);
             var w = document.querySelector('[data-bind="width"]');
-            var target = q === "chaveiro" ? 58 : q === "bola" ? 80 : q === "quadro3d" ? 160 : 104;
-            if (w) { w.value = target; w.dispatchEvent(new Event("input", { bubbles: true })); w.dispatchEvent(new Event("change", { bubbles: true })); }
+            var target = q === "chaveiro" || q === "chaveiro3d" ? 58 : q === "bola" ? 80 : q === "quadro3d" ? 160 : q === "luminaria" ? 0 : 104;
+            if (w && target) { w.value = target; w.dispatchEvent(new Event("input", { bubbles: true })); w.dispatchEvent(new Event("change", { bubbles: true })); }
             done.peca = true; paint("foto"); go("foto");
           });
         });

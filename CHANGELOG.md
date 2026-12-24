@@ -1,5 +1,10 @@
 # Registro de mudanças — Gerador de Litofania 3D
 
+## v1.7.1 — 24/12/2026
+
+- **Foto 3D em destaque no começo do site** (pedido do Apio): o começo rápido ganha o bloco **"Foto 3D (relevo) — sua foto em escultura, sem luz atrás"** no topo, com **"Quero fazer um quadro 3D"** (160 mm) e o novo **"Quero fazer um chaveiro 3D"** (58 mm) em destaque visual; abaixo, o bloco "Litofania — com luz atrás" com chaveiro, quadrinho, bola de Natal e o novo **"Quero fazer uma luminária cilíndrica"**. Subir a foto e tocar no botão cai na peça pronta para ajustar e baixar.
+- **Base das luminárias circulares em destaque**: nos tipos Luminária cilíndrica, Abajur, Globo e Curva, o painel de suporte vira **"Base da luminária"** com moldura de destaque e linguagem leiga ("com LED (padrão) / giratória / sem base"), em vez de "Suporte / base (opcional)" no fim do cartão. Padrões inalterados: a base redonda com LED continua escolhida por padrão na luminária cilíndrica.
+
 ## v1.7.0 — 24/12/2026
 
 - **Novo tipo de peça: Luminária cilíndrica** (pedido do Apio): cilindro **aberto em cima** (sem tampa), foto enrolada nos 360° com a emenda atrás e **base redonda com LED já escolhida por padrão** (sulco de encaixe com folga ajustável, padrão 0,4 mm; canal para fita de LED; passagem de cabo). Diâmetro de 70 a 210 mm e altura de 60 a 220 mm (padrão Ø 120 × 140 mm), dentro da placa da P1S já contando brim e base. Foto ao redor em **Automático** (repete sem deformar), **1 vez** ou **2 vezes**; anéis de reforço no topo e na base opcionais. Espessuras 0,8–3,4 mm com a curva de luz Natural, preset Litofania P1S 0.12 (0,08 pelo interruptor do cartão 6), STL do cilindro e da base separados e **3MF em 2 placas** (cilindro + base; na base, trocar o processo para Suportes P1S 0.20). Ajustes entram no link de compartilhamento.
