@@ -1,5 +1,10 @@
 # Registro de mudanças — Gerador de Litofania 3D
 
+## v1.8.0 — 24/12/2026
+
+- **Só as opções da peça escolhida** (pedido do Apio: "de acordo com o tipo de peça que é escolhido, libera as opções referentes à peça... tem itens que acaba confundindo"): cada tipo mostra apenas os controles que fazem sentido para ele. O painel de suporte some nos tipos que não usam suporte (chaveiro, ímã, enfeite, bola de Natal, CMYK, porta-retrato duplo e os Foto 3D chaveiro/ímã); nos Foto 3D somem curva de luz, espessuras de litofania, camada 0,08, tira de calibração, inverter (negativo) e os presets de litofania/filamento branco — ficam o preset de relevo e os ajustes de relevo; o preset de suportes só aparece quando um suporte está escolhido; as **dicas de impressão** também são filtradas por peça. Ajustes finos comuns continuam recolhidos em "Ajustes avançados".
+- **Ajustes guardados por peça**: trocar de tipo não apaga mais o que você ajustou — voltar para uma peça restaura tamanho, espessuras, suporte/base, furo e demais ajustes dela (na primeira visita vale o padrão do tipo). O furo para pendurar também não é mais zerado ao passar por peças sem furo.
+
 ## v1.7.1 — 24/12/2026
 
 - **Foto 3D em destaque no começo do site** (pedido do Apio): o começo rápido ganha o bloco **"Foto 3D (relevo) — sua foto em escultura, sem luz atrás"** no topo, com **"Quero fazer um quadro 3D"** (160 mm) e o novo **"Quero fazer um chaveiro 3D"** (58 mm) em destaque visual; abaixo, o bloco "Litofania — com luz atrás" com chaveiro, quadrinho, bola de Natal e o novo **"Quero fazer uma luminária cilíndrica"**. Subir a foto e tocar no botão cai na peça pronta para ajustar e baixar.

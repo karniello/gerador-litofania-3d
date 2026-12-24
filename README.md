@@ -1,6 +1,6 @@
 # Gerador de Litofania 3D
 
-**Versão atual: v1.7.1** — veja o [CHANGELOG](CHANGELOG.md).
+**Versão atual: v1.8.0** — veja o [CHANGELOG](CHANGELOG.md).
 
 **Autor: Ápio Carniello e Silva — Marion**
 

@@ -300,7 +300,7 @@
     <div class="wrap">
       <header class="top">
         <div>
-          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.7.1</span></h1>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.8.0</span></h1>
           <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. E na família <b>Foto 3D (relevo)</b>, a foto vira uma escultura em relevo para ver com a luz do ambiente, sem luz atrás: quadro 3D, quadrinho 3D, chaveiro 3D e ímã 3D, em qualquer cor de PLA. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, uma <b>luminária cilíndrica</b> aberta em cima com base de LED, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
         </div>
       </header>
@@ -499,7 +499,7 @@
                 <p class="hint">Onde a foto é escura, a peça fica grossa e segura a luz. Mais grosso = preto mais escuro contra a luz.</p>
               </div>
             </div>
-            <details class="adv"><summary>Ajustes avançados de luz e detalhe</summary>
+            <details class="adv"><summary id="adv-light-summary">Ajustes avançados de luz e detalhe</summary>
             <div class="ctl" id="curve-row">
               <div class="ctl-head"><label id="lbl-curve">Curva de luz</label></div>
               <div class="seg" role="group" aria-labelledby="lbl-curve">
@@ -541,7 +541,7 @@
               <p class="hint">Gama maior escurece os meios-tons (peça mais grossa no geral); menor clareia.</p>
             </div>
             <div class="toggles">
-              <label class="switch"><input type="checkbox" id="invert" />
+              <label class="switch" id="invert-row"><input type="checkbox" id="invert" />
                 <span class="txt">Inverter (negativo)<small>Escuro vira fino e claro vira grosso</small></span></label>
               <label class="switch"><input type="checkbox" id="mirror" />
                 <span class="txt">Espelhar horizontalmente<small>Útil se for olhar pelo lado liso, ou com texto na foto</small></span></label>
@@ -565,7 +565,7 @@
 
           <section class="card" aria-labelledby="h-shape">
             <h2 id="h-shape"><span class="num">5</span> Tipo de peça e moldura</h2>
-            <p class="sub">Escolha o tipo — tamanho e espessuras se ajustam sozinhos, e você pode refinar depois.</p>
+            <p class="sub">Escolha o tipo — só aparecem as opções da peça escolhida, e seus ajustes de cada peça ficam guardados ao trocar.</p>
             <div class="ctl">
               <div class="seg grid2" role="group" aria-label="Tipo de peça">
                 <div class="seg-label">Litofania — foto que acende com luz atrás<small>imprime em PLA branco e ganha vida com LED atrás</small></div>
@@ -624,7 +624,7 @@
             </div>
             <div class="type-panel hidden" id="keychain-ctl">
               <p class="panel-title">Aba do chaveiro</p>
-              <p class="hint">Aba reforçada no topo com <b>furo de 5 mm</b> para a argola e cantos arredondados. A aba e a moldura saem na espessura máxima (a parte forte); a foto usa 0,7–3,4 mm para a luz do sol desenhar os tons. Imprima <b>em pé, com brim</b> — deitado, os tons viram degraus de camada.</p>
+              <p class="hint" id="keychain-hint">Aba reforçada no topo com <b>furo de 5 mm</b> para a argola e cantos arredondados. A aba e a moldura saem na espessura máxima (a parte forte); a foto usa 0,7–3,4 mm para a luz do sol desenhar os tons. Imprima <b>em pé, com brim</b> — deitado, os tons viram degraus de camada.</p>
               <div class="ctl">
                 <div class="ctl-head"><label for="cornerR">Raio dos cantos</label>
                   <span class="val"><input type="number" data-bind="cornerR" min="2" max="12" step="0.5" value="6" aria-label="Raio dos cantos em milímetros" /> mm</span></div>
@@ -872,7 +872,7 @@
               <button class="btn" id="p1s-autofit" type="button">Ajustar tamanhos para caber na P1S</button>
             </div>
             <p class="panel-title" style="margin-top:14px">Configuração recomendada (Bambu Studio)</p>
-            <div class="ctl">
+            <div class="ctl" id="fine08-ctl">
               <label class="switch"><input type="checkbox" id="fine08" />
                 <span class="txt">Camada 0,08 também nas peças médias e grandes<small>Degradês ainda mais suaves, ao custo de ~1,5× o tempo. Nas peças pequenas (chaveiro, ímã, enfeite e litofanias até ~105 mm) o 0,08 já é automático.</small></span></label>
             </div>
@@ -898,7 +898,8 @@
 
           <section class="card" aria-labelledby="h-tools">
             <h2 id="h-tools"><span class="num">7</span> Ferramentas</h2>
-            <p class="sub">Calibre o seu filamento e compartilhe seus ajustes.</p>
+            <p class="sub" id="tools-sub">Calibre o seu filamento e compartilhe seus ajustes.</p>
+            <div id="calib-block">
             <p class="panel-title">Tira de calibração de espessura</p>
             <p class="hint">Imprima a tira (9 degraus de 0,8 a 4,0 mm, numerados), coloque contra a luz e escolha o degrau mais claro que ainda mostra detalhe (mínima) e o mais escuro que ainda deixa passar um fio de luz (máxima). Aplique aqui — fica salvo neste navegador.</p>
             <div class="btnrow">
@@ -920,6 +921,7 @@
               <button class="btn" id="calib-apply" type="button">Aplicar como espessuras da peça</button>
             </div>
             <p class="hint" id="calib-note"></p>
+            </div>
             <p class="panel-title">Compartilhar ajustes</p>
             <p class="hint">Gera um link com todos os seus ajustes (sem a foto). Quem abrir o link vê as mesmas configurações e só precisa enviar a foto.</p>
             <div class="btnrow">
@@ -995,6 +997,8 @@
             <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 7V3"/><circle cx="12" cy="5" r="1.6"/></svg></div>
             <h3>Bambu Lab P1S: use o cartão 6</h3>
           <p>No cartão <b>6 · Impressora e impressão</b>, o app já mostra se a peça cabe na placa de 256 × 256 mm da P1S, a configuração recomendada para a peça e o suporte escolhidos, os presets do Bambu Studio para baixar e um <b>3MF já posicionado</b> no centro da placa. Placa PEI texturizada limpa (álcool isopropílico), PLA branco seco e a primeira camada conferida de perto fazem o resto.</p>
+          </article>
+          <article class="tip">
           <h3>Enfeite: fio de nylon ou fita</h3>
             <p>Imprima o enfeite <b>em pé, com brim</b> — deitado, os tons viram degraus de camada contra a luz. Passe <b>fio de nylon ou fita</b> pelo furo da aba e pendure na árvore, na janela ou no retrovisor, onde a luz atravesse a foto.</p>
           </article>
@@ -1017,7 +1021,7 @@
         </div>
       </section>
 
-      <footer>Gerador de Litofania 3D <b>v1.7.1</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
+      <footer>Gerador de Litofania 3D <b>v1.8.0</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
     </div>
 
     <script>
@@ -1030,7 +1034,7 @@
       function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
       var STEPS = { baixa: 1.0, media: 0.6, alta: 0.2 };
-      var APP_VERSION = "1.7.1";
+      var APP_VERSION = "1.8.0";
       var DEFAULTS = {
         width: 120, minT: 0.8, maxT: 3.6, detail: "media",
         brightness: 0, contrast: 1, gamma: 1,
@@ -1084,6 +1088,17 @@
       var RING_H = 6, RING_RAISE = 1.1; // aneis de reforco do abajur
       var RIM_RAISE = 0.9; // borda reforcada do enfeite
       var state = Object.assign({}, DEFAULTS);
+      // v1.8.0: ajustes de cada peca ficam guardados ao trocar de tipo
+      // (primeira visita usa o PRESET do tipo; voltar restaura o que ele ajustou)
+      var typeMemory = {};
+      var TYPE_KEYS = ["width", "minT", "maxT", "detail", "radius", "border", "hole",
+        "magnetDia", "magnetDepth", "magnetQty", "cornerR", "frameFoot",
+        "shadeDia", "shadeH", "shadeAngle", "shadeRings",
+        "cylDia", "cylH", "cylRepeat", "cylRings", "ornamentShape",
+        "ballDia", "globeDia", "sphOpen",
+        "reliefH", "baseT", "reliefSmooth", "reliefInvert",
+        "support", "supFolga", "supRestH", "supPair", "supLed", "supUsb",
+        "supDimmer", "supBateria", "supMotor", "sqSide", "sqH", "sqPanels"];
       var source = null; // {canvas, w, h, name}
       var origSource = null; // foto sem recorte (para restaurar)
       var source2 = null; // segunda foto (verso do porta-retrato duplo)
@@ -1482,7 +1497,8 @@
       function holeCenter(d) {
         if (state.type === "chaveiro" || state.type === "chaveiro3d") return [d.totalW / 2, d.totalH + TAB_LIFT];
         if (state.type === "enfeite") return [d.totalW / 2, d.shapeH + d.lugLift];
-        if (state.hole && !isCylType()) return [d.totalW / 2, d.totalH - state.border / 2];
+        if (state.hole && ["plana", "curva", "ima", "quadro", "quadro3d", "quadrinho3d", "ima3d"].indexOf(state.type) >= 0)
+          return [d.totalW / 2, d.totalH - state.border / 2];
         return null;
       }
       // espessura da frente (relevo) num ponto do dominio
@@ -4413,42 +4429,35 @@
         // perto dos bolsos (bolso + 0,8 mm), entao a foto pode usar 0,7 mm
         if (state.type === "chaveiro") { // furo e o da aba; a forca vem da aba/moldura em maxT
           if (state.minT < 0.7) state.minT = 0.7;
-          state.hole = false;
         }
         if (state.type === "quadro") state.border = clamp(state.border, 7, 24); // moldura de quadro de verdade
         if (state.type === "enfeite") { // furo e o da aba; borda reforcada sempre presente
           if (state.minT < 0.7) state.minT = 0.7;
           state.border = clamp(state.border, 3, 8);
           state.width = clamp(state.width, 35, 140);
-          state.hole = false;
         }
         if (state.type === "abajur") {
           state.shadeDia = clamp(state.shadeDia, 70, 200);
           state.shadeH = clamp(state.shadeH, 60, 180);
           state.shadeAngle = clamp(state.shadeAngle, 180, 360);
-          state.hole = false;
         }
         if (state.type === "luminaria") {
           state.cylDia = clamp(state.cylDia, 70, 210);
           state.cylH = clamp(state.cylH, 60, 220);
           state.cylRepeat = [0, 1, 2].indexOf(state.cylRepeat) >= 0 ? state.cylRepeat : 0;
-          state.hole = false;
         }
         if (isSphereType()) {
           state.ballDia = clamp(state.ballDia, 60, 100);
           state.globeDia = clamp(state.globeDia, 100, 160);
           state.sphOpen = clamp(state.sphOpen, 120, 150);
-          state.hole = false;
         }
         if (state.type === "cmyk") {
           state.border = clamp(state.border, 6, 15); // moldura dos pinos de registro
           state.width = clamp(state.width, 50, 220);
-          state.hole = false;
         }
         if (state.type === "duplo") {
           state.border = clamp(state.border, 6, 14);
           state.width = clamp(state.width, 50, 200);
-          state.hole = false;
         }
         if (isReliefType()) {
           state.reliefH = clamp(state.reliefH, 0.6, 4);
@@ -4465,7 +4474,6 @@
         }
         if (state.type === "chaveiro3d") {
           state.width = clamp(state.width, 30, 90);
-          state.hole = false; // furo e o da aba
         }
         if (state.type === "ima3d") {
           state.width = clamp(state.width, 40, 160);
@@ -4479,7 +4487,8 @@
           if (state.border < needB) state.border = Math.min(24, needB);
         }
         if (state.maxT < state.minT + 0.4) state.maxT = Math.round((state.minT + 0.4) * 10) / 10;
-        if (state.hole && state.border < 8) state.border = 8;
+        if (state.hole && state.border < 8 &&
+            ["plana", "curva", "ima", "quadro", "quadro3d", "quadrinho3d", "ima3d"].indexOf(state.type) >= 0) state.border = 8;
         if (state.type === "curva") {
           var minR = Math.ceil(dims().totalW * 0.18);
           if (state.radius < minR) state.radius = minR;
@@ -4709,6 +4718,53 @@
         $("#hole-row").classList.toggle("hidden",
           state.type === "chaveiro" || state.type === "chaveiro3d" || isCylType() || state.type === "enfeite" ||
           isSphereType() || state.type === "cmyk" || state.type === "duplo");
+        // v1.8.0: so opcoes da peca escolhida
+        var relief = isReliefType();
+        var hasSupOpts = (SUPPORTS[state.type] || []).length > 1;
+        $("#support-panel").classList.toggle("hidden", !hasSupOpts);
+        $("#fine08-ctl").classList.toggle("hidden", relief);
+        $("#calib-block").classList.toggle("hidden", relief);
+        $("#tools-sub").textContent = relief
+          ? "Compartilhe seus ajustes."
+          : "Calibre o seu filamento e compartilhe seus ajustes.";
+        $("#invert-row").classList.toggle("hidden", relief);
+        $("#adv-light-summary").textContent = relief
+          ? "Ajustes avançados de detalhe" : "Ajustes avançados de luz e detalhe";
+        $("#p1s-dl-lito").classList.toggle("hidden", relief);
+        $("#p1s-dl-lito08").classList.toggle("hidden", relief);
+        $("#p1s-dl-fil").classList.toggle("hidden", relief);
+        $("#p1s-dl-relevo").classList.toggle("hidden", !relief);
+        $("#p1s-dl-sup").classList.toggle("hidden", !hasSupOpts || state.support === "nenhum");
+        $("#keychain-hint").innerHTML = state.type === "chaveiro3d"
+          ? "Aba reforçada no topo com <b>furo de 5 mm</b> para a argola e cantos arredondados. Imprime <b>deitado, foto para cima</b>, em qualquer cor de PLA. Use argola metálica, que não força o plástico."
+          : "Aba reforçada no topo com <b>furo de 5 mm</b> para a argola e cantos arredondados. A aba e a moldura saem na espessura máxima (a parte forte); a foto usa 0,7–3,4 mm para a luz do sol desenhar os tons. Imprima <b>em pé, com brim</b> — deitado, os tons viram degraus de camada.";
+        // dicas de impressao: so as da peca escolhida (+ genericas)
+        var TIP_TYPES = {
+          "Imprima em pé": ["plana", "curva", "ima", "chaveiro", "quadro", "enfeite", "abajur", "luminaria", "bola", "globo", "duplo"],
+          "Filamento branco": "lito", "Camada fina": "lito", "100% sólido": "lito",
+          "Luz atrás": ["plana", "curva", "ima", "chaveiro", "quadro", "enfeite", "cmyk", "duplo"],
+          "Ímã de geladeira": ["ima", "ima3d"],
+          "Chaveiro: em pé": ["chaveiro"],
+          "Quadro: em pé": ["quadro"],
+          "Abajur e luminária": ["abajur", "luminaria", "curva", "globo"],
+          "Suportes: imprima": ["plana", "quadro", "curva", "abajur", "luminaria", "globo", "quadro3d", "quadrinho3d"],
+          "Bases com LED: luz fria": ["curva", "abajur", "luminaria", "globo"],
+          "Enfeite: fio": ["enfeite"],
+          "Bola e globo": ["bola", "globo"],
+          "Colorida CMYK": ["cmyk"],
+          "Calibre antes": "lito",
+          "Bases com LED, dimmer": ["plana", "quadro", "curva", "abajur", "luminaria", "globo", "quadro3d", "quadrinho3d"]
+        };
+        $$(".tip").forEach(function (tip) {
+          var h = tip.querySelector("h3");
+          if (!h) return;
+          var rule = null;
+          Object.keys(TIP_TYPES).forEach(function (k) {
+            if (h.textContent.indexOf(k) === 0) rule = TIP_TYPES[k];
+          });
+          tip.classList.toggle("hidden",
+            rule === "lito" ? relief : (rule ? rule.indexOf(state.type) < 0 : false));
+        });
         $("#invert").checked = state.invert;
         $("#mirror").checked = state.mirror;
         $("#smooth").checked = state.smooth;
@@ -4841,7 +4897,10 @@
         b.addEventListener("click", function () {
           var type = b.getAttribute("data-type");
           if (type === state.type) return;
-          Object.assign(state, PRESETS[type]);
+          var snap = {};
+          TYPE_KEYS.forEach(function (k) { snap[k] = state[k]; });
+          typeMemory[state.type] = snap;
+          Object.assign(state, typeMemory[type] || PRESETS[type]);
           state.type = type;
           // no ima, a previa 3D ja abre mostrando o verso com os bolsos
           rot = type === "ima" ? { az: Math.PI - 0.55, el: 0.3 } : { az: 0.5, el: 0.28 };
