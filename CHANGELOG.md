@@ -1,5 +1,10 @@
 # Registro de mudanças — Gerador de Litofania 3D
 
+## v1.7.0 — 24/12/2026
+
+- **Novo tipo de peça: Luminária cilíndrica** (pedido do Apio): cilindro **aberto em cima** (sem tampa), foto enrolada nos 360° com a emenda atrás e **base redonda com LED já escolhida por padrão** (sulco de encaixe com folga ajustável, padrão 0,4 mm; canal para fita de LED; passagem de cabo). Diâmetro de 70 a 210 mm e altura de 60 a 220 mm (padrão Ø 120 × 140 mm), dentro da placa da P1S já contando brim e base. Foto ao redor em **Automático** (repete sem deformar), **1 vez** ou **2 vezes**; anéis de reforço no topo e na base opcionais. Espessuras 0,8–3,4 mm com a curva de luz Natural, preset Litofania P1S 0.12 (0,08 pelo interruptor do cartão 6), STL do cilindro e da base separados e **3MF em 2 placas** (cilindro + base; na base, trocar o processo para Suportes P1S 0.20). Ajustes entram no link de compartilhamento.
+- **Preset de litofania sem diálogo no Bambu Studio**: preenchimento esparso muda de retilíneo 100% para **cúbico 99%** (com 999 paredes não há região esparsa; some o aviso/diálogo de substituição ao abrir o 3MF).
+
 ## v1.6.0 — 20/12/2026
 
 ### Site mais intuitivo (pedido do Apio)

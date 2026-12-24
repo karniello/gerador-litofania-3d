@@ -1,6 +1,6 @@
 # Gerador de Litofania 3D
 
-**Versão atual: v1.6.0** — veja o [CHANGELOG](CHANGELOG.md).
+**Versão atual: v1.7.0** — veja o [CHANGELOG](CHANGELOG.md).
 
 **Autor: Ápio Carniello e Silva — Marion**
 
@@ -9,7 +9,7 @@ App web para gerar arquivos STL de litofania e de Foto 3D (relevo) para impress�
 **Novo na v1.6.0:** fluxo guiado em 4 passos (Foto → Peça → Ajustes → Baixar e imprimir), começo rápido (chaveiro/quadrinho/bola de Natal), cartões de peça com explicação simples, ajustes avançados recolhíveis e resumo "Sua peça" com estimativa de tempo e filamento antes de baixar.
 
 ## Tipos de peça
-**Litofania (com luz atrás):** Plana, Curva/luminária, Ímã de geladeira, Chaveiro, Quadro (moldura larga), Abajur (cúpula cilíndrica de 180° a 360°), Enfeite, Bola de Natal, Globo luminária, Colorida CMYK e Porta-retrato duplo giratório.
+**Litofania (com luz atrás):** Plana, Curva/luminária, Ímã de geladeira, Chaveiro, Quadro (moldura larga), Abajur (cúpula cilíndrica de 180° a 360°), Luminária cilíndrica (cilindro aberto em cima, foto nos 360°, base redonda com LED), Enfeite, Bola de Natal, Globo luminária, Colorida CMYK e Porta-retrato duplo giratório.
 
 **Foto 3D — relevo (sem luz atrás):** Quadro 3D, Quadrinho 3D, Chaveiro 3D e Ímã 3D. A foto vira uma escultura em relevo sobre uma base sólida: as partes claras sobem e as escuras ficam baixas, e a sombra da luz do ambiente desenha a imagem. Imprime deitado, foto para cima, em qualquer cor de PLA — branco e cinza mostram o relevo melhor sob a luz; colorido fica lindo também. O relevo nasce do brilho da foto (não é um escaneamento 3D de verdade): fotos com bom contraste e rostos bem iluminados funcionam melhor.
 
@@ -28,7 +28,7 @@ No cartão **5 — Tipo de peça**, ao escolher o tipo o app oferece os suportes
 - **Suporte de mesa** (Plana e Quadro): base com sulco e apoio inclinado de 75°; opção de par de pés para peças grandes.
 - **Suporte de parede** (Plana e Quadro): par de apoios com furo escareado de Ø 4,5 mm para parafuso com bucha.
 - **Base curva com LED** (Curva): sulco em arco no raio da peça, canal interno de 12 mm para fita de LED, rebaixo para soquete e passagem de cabo.
-- **Base redonda com LED** (Abajur): sulco circular, canal de LED em anel, furo central de 8 mm e canaleta de cabo.
+- **Base redonda com LED** (Abajur e Luminária cilíndrica — nesta, já vem escolhida por padrão): sulco circular, canal de LED em anel, furo central de 8 mm e canaleta de cabo.
 - **Abajur quadrado** (Abajur): base quadrada com 4 canaletas + moldura superior que trava os painéis; gera os painéis (foto nos 4 lados ou frente com foto e difusores lisos) e um STL completo com todas as peças na mesa.
 - **Compartimento USB** (bases): bolso para fita de LED USB com passagem de cabo mais larga.
 

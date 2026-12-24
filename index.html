@@ -295,8 +295,8 @@
     <div class="wrap">
       <header class="top">
         <div>
-          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.6.1</span></h1>
-          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. E na família <b>Foto 3D (relevo)</b>, a foto vira uma escultura em relevo para ver com a luz do ambiente, sem luz atrás: quadro 3D, quadrinho 3D, chaveiro 3D e ímã 3D, em qualquer cor de PLA. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
+          <h1>Sua foto virando <span class="glow">luz</span> em 3D<span class="ver">v1.7.0</span></h1>
+          <p>Na litofania, as partes escuras da foto ficam mais grossas e as claras mais finas. Imprima em filamento branco, coloque uma luz atrás — e a imagem aparece. E na família <b>Foto 3D (relevo)</b>, a foto vira uma escultura em relevo para ver com a luz do ambiente, sem luz atrás: quadro 3D, quadrinho 3D, chaveiro 3D e ímã 3D, em qualquer cor de PLA. Faça uma placa, uma luminária curva, um ímã de geladeira, um chaveiro, um quadrinho com moldura, um abajur, uma <b>luminária cilíndrica</b> aberta em cima com base de LED, um enfeite, uma <b>bola de Natal</b>, um <b>globo luminária</b>, uma <b>litofania colorida CMYK</b> ou um <b>porta-retrato duplo giratório</b> — com <b>suportes e bases</b> (mesa, parede, LED, dimmer USB-C, bateria e base giratória), <b>texto na moldura</b>, <b>recorte por rosto</b>, <b>tira de calibração</b> do filamento e a <b>configuração da Bambu Lab P1S</b> integrada: presets prontos, aviso de cabimento na placa e projeto 3MF já posicionado.</p>
         </div>
       </header>
 
@@ -567,6 +567,7 @@
                 <button type="button" data-type="quadro" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='14' rx='1'/><path d='M8 21h8'/></svg>Quadro com moldura<small>com pé de apoio, para presentear</small></button>
                 <div class="seg-label">Especiais<small>formas diferentes de mostrar a foto</small></div>
                 <button type="button" data-type="abajur" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 4h10l3 9H4z'/><path d='M12 13v5M8 21h8'/></svg>Abajur<small>cúpula com a foto ao redor</small></button>
+                <button type="button" data-type="luminaria" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><ellipse cx='12' cy='5' rx='7' ry='2.5'/><path d='M5 5v11c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5'/><path d='M4 21h16'/></svg>Luminária cilíndrica<small>cilindro aberto com base de LED</small></button>
                 <button type="button" data-type="enfeite" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v3'/><circle cx='12' cy='14' r='6'/></svg>Enfeite pendurável<small>redondo, coração ou retangular</small></button>
                 <button type="button" data-type="bola" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='13' r='7'/><path d='M9 6h6'/></svg>Bola de Natal<small>esfera com foto para a árvore</small></button>
                 <button type="button" data-type="globo" aria-pressed="false"><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='11' r='7'/><path d='M8 21h8M12 18v3'/></svg>Globo luminária<small>esfera grande sobre a base</small></button>
@@ -657,6 +658,36 @@
                   <span class="txt">Anéis de reforço no topo e na base<small>Faixas elevadas nas bordas: a cúpula fica redonda e firme</small></span></label>
               </div>
               <p class="hint" id="shade-info"></p>
+            </div>
+            <div class="type-panel hidden" id="cyl-ctl">
+              <p class="panel-title">Luminária cilíndrica</p>
+              <p class="hint">Cilindro <b>aberto em cima</b> (sem tampa), com a foto enrolada nos 360° e a emenda atrás. A <b>base redonda com LED</b> já vem escolhida no painel de suporte: o cilindro encaixa no sulco dela, a fita de LED cola no canal interno e o cabo sai pela canaleta de trás. Use só LED fria, com folga.</p>
+              <div class="row2">
+                <div class="ctl">
+                  <div class="ctl-head"><label for="cylDia">Diâmetro do cilindro</label>
+                    <span class="val"><input type="number" data-bind="cylDia" min="70" max="210" step="1" value="120" aria-label="Diâmetro do cilindro em milímetros" /> mm</span></div>
+                  <input type="range" id="cylDia" data-bind="cylDia" min="70" max="210" step="1" value="120" />
+                </div>
+                <div class="ctl">
+                  <div class="ctl-head"><label for="cylH">Altura do cilindro</label>
+                    <span class="val"><input type="number" data-bind="cylH" min="60" max="220" step="1" value="140" aria-label="Altura do cilindro em milímetros" /> mm</span></div>
+                  <input type="range" id="cylH" data-bind="cylH" min="60" max="220" step="1" value="140" />
+                </div>
+              </div>
+              <div class="ctl">
+                <div class="ctl-head"><label id="lbl-cylrepeat">Foto ao redor do cilindro</label></div>
+                <div class="seg" role="group" aria-labelledby="lbl-cylrepeat">
+                  <button type="button" data-cylrepeat="0" aria-pressed="true">Automático</button>
+                  <button type="button" data-cylrepeat="1" aria-pressed="false">1 vez</button>
+                  <button type="button" data-cylrepeat="2" aria-pressed="false">2 vezes</button>
+                </div>
+                <p class="hint">Automático repete a foto quantas vezes precisar para não deformar. 1 vez = a foto inteira dando a volta (pode esticar); 2 vezes = a foto repetida dos dois lados.</p>
+              </div>
+              <div class="toggles">
+                <label class="switch"><input type="checkbox" id="cylRings" checked />
+                  <span class="txt">Anéis de reforço no topo e na base<small>Faixas elevadas nas bordas: o cilindro fica redondo, firme e encaixa melhor na base</small></span></label>
+              </div>
+              <p class="hint" id="cyl-info"></p>
             </div>
             <div class="type-panel hidden" id="ornament-ctl">
               <p class="panel-title">Formato do enfeite</p>
@@ -938,7 +969,7 @@
           </article>
           <article class="tip">
             <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 9H5L8 3Z"/><path d="M12 12v6"/><path d="M8 21h8"/></svg></div>
-            <h3>Abajur: LED fria, com folga</h3>
+            <h3>Abajur e luminária cilíndrica: LED fria, com folga</h3>
             <p>A cúpula imprime <b>em pé, sem suportes</b>. Use só <b>lâmpada LED fria</b> (incandescente esquenta e deforma o PLA) e deixe <b>folga entre a lâmpada e a cúpula</b> — nada de encostar. Os anéis de reforço mantêm o cilindro redondo.</p>
           </article>
           <article class="tip">
@@ -977,7 +1008,7 @@
         </div>
       </section>
 
-      <footer>Gerador de Litofania 3D <b>v1.6.1</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
+      <footer>Gerador de Litofania 3D <b>v1.7.0</b> — feito para imprimir em casa: foto → STL → luz atrás (ou relevo 3D, sem luz). Boa impressão!<br /><span class="autor">Autor: Ápio Carniello e Silva — Marion</span></footer>
     </div>
 
     <script>
@@ -990,7 +1021,7 @@
       function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
       var STEPS = { baixa: 1.0, media: 0.6, alta: 0.2 };
-      var APP_VERSION = "1.5.0";
+      var APP_VERSION = "1.7.0";
       var DEFAULTS = {
         width: 120, minT: 0.8, maxT: 3.6, detail: "media",
         brightness: 0, contrast: 1, gamma: 1,
@@ -999,6 +1030,7 @@
         magnetDia: 10, magnetDepth: 2, magnetQty: "auto", cornerR: 6,
         frameFoot: true,
         shadeDia: 120, shadeH: 100, shadeAngle: 360, shadeRings: true,
+        cylDia: 120, cylH: 140, cylRepeat: 0, cylRings: true, // luminaria cilindrica v1.7.0 (0 = repeticao automatica)
         ornamentShape: "redondo",
         // suportes e bases (v1.1.0)
         support: "nenhum", supFolga: 0.4, supRestH: 40, supPair: false,
@@ -1026,6 +1058,7 @@
         chaveiro: { width: 50, minT: 0.7, maxT: 3.4, border: 4, detail: "alta", hole: false, cornerR: 6 },
         quadro:   { width: 120, minT: 0.8, maxT: 3.6, border: 12, detail: "media", hole: false },
         abajur:   { minT: 0.8, maxT: 3.4, detail: "media", hole: false, shadeDia: 120, shadeH: 100, shadeAngle: 360 },
+        luminaria:{ minT: 0.8, maxT: 3.4, detail: "media", hole: false, cylDia: 120, cylH: 140, cylRepeat: 0, cylRings: true, support: "baseRedonda", supLed: true, supFolga: 0.4 },
         enfeite:  { width: 70, minT: 0.7, maxT: 3.4, border: 4, detail: "alta", hole: false },
         bola:     { minT: 0.8, maxT: 3.4, detail: "media", hole: false, ballDia: 80, sphOpen: 135 },
         globo:    { minT: 0.8, maxT: 3.4, detail: "media", hole: false, globeDia: 120, sphOpen: 135 },
@@ -1036,7 +1069,7 @@
         chaveiro3d:  { width: 50, border: 4, detail: "alta", hole: false, reliefH: 1.6, baseT: 1.6, reliefSmooth: 2, reliefInvert: false, cornerR: 6 },
         ima3d:       { width: 80, border: 5, detail: "media", hole: false, reliefH: 1.8, baseT: 2.2, reliefSmooth: 2, reliefInvert: false, magnetDia: 10, magnetDepth: 2, magnetQty: "auto" }
       };
-      var TYPE_NAMES = { plana: "plana", curva: "curva", ima: "ima-de-geladeira", chaveiro: "chaveiro", quadro: "quadro", abajur: "abajur", enfeite: "enfeite", bola: "bola-de-natal", globo: "globo", cmyk: "cmyk", duplo: "porta-retrato-duplo", quadro3d: "quadro-3d", quadrinho3d: "quadrinho-3d", chaveiro3d: "chaveiro-3d", ima3d: "ima-3d" };
+      var TYPE_NAMES = { plana: "plana", curva: "curva", ima: "ima-de-geladeira", chaveiro: "chaveiro", quadro: "quadro", abajur: "abajur", luminaria: "luminaria-cilindrica", enfeite: "enfeite", bola: "bola-de-natal", globo: "globo", cmyk: "cmyk", duplo: "porta-retrato-duplo", quadro3d: "quadro-3d", quadrinho3d: "quadrinho-3d", chaveiro3d: "chaveiro-3d", ima3d: "ima-3d" };
       var TAB_R = 7, TAB_LIFT = 3.5, HOLE_R = 2.5; // aba do chaveiro: raio externo, centro acima do topo, furo de 5 mm
       var FRAME_RAISE = 2.4; // moldura do quadro: quanto ela sobe acima da espessura maxima
       var RING_H = 6, RING_RAISE = 1.1; // aneis de reforco do abajur
@@ -1054,7 +1087,12 @@
       function isReliefFrame() { return state.type === "quadro3d" || state.type === "quadrinho3d"; }
       var RELIEF_FRAME_RAISE = 0.4; // moldura do relevo: um fio acima do relevo maximo
       function reliefFrameTop() { return state.baseT + state.reliefH + RELIEF_FRAME_RAISE; }
-      function isWrapType() { return (state.type === "abajur" && state.shadeAngle >= 359) || isSphereType(); }
+      function isCylType() { return state.type === "abajur" || state.type === "luminaria"; }
+      function cylDia() { return state.type === "luminaria" ? state.cylDia : state.shadeDia; }
+      function cylH() { return state.type === "luminaria" ? state.cylH : state.shadeH; }
+      function cylAngle() { return state.type === "luminaria" ? 360 : state.shadeAngle; }
+      function cylRings() { return state.type === "luminaria" ? state.cylRings : state.shadeRings; }
+      function isWrapType() { return (isCylType() && cylAngle() >= 359) || isSphereType(); }
       function sphParams() {
         return {
           R: (state.type === "bola" ? state.ballDia : state.globeDia) / 2,
@@ -1304,15 +1342,18 @@
             photoHmm: (sd.domainW / repeats) / aspect
           };
         }
-        if (state.type === "abajur") {
-          var arc = Math.PI * state.shadeDia * state.shadeAngle / 360;
-          var ringH = state.shadeRings ? RING_H : 0;
-          var imgH = Math.max(10, state.shadeH - 2 * ringH);
-          // a foto se repete ao redor para nao deformar (numero inteiro de voltas)
-          var repeats = Math.max(1, Math.round(arc / (imgH * aspect)));
+        if (isCylType()) {
+          var arc = Math.PI * cylDia() * cylAngle() / 360;
+          var ringH = cylRings() ? RING_H : 0;
+          var imgH = Math.max(10, cylH() - 2 * ringH);
+          // a foto se repete ao redor para nao deformar (numero inteiro de voltas);
+          // na luminaria cilindrica da para fixar 1x ou 2x (cylRepeat 0 = automatico)
+          var repeats = (state.type === "luminaria" && state.cylRepeat > 0)
+            ? state.cylRepeat
+            : Math.max(1, Math.round(arc / (imgH * aspect)));
           return {
-            height: imgH, totalW: arc, totalH: state.shadeH,
-            domainW: arc, domainH: state.shadeH,
+            height: imgH, totalW: arc, totalH: cylH(),
+            domainW: arc, domainH: cylH(),
             imgX0: 0, imgY0: ringH, imgW: arc, imgH: imgH,
             repeats: repeats, phase: 0.5 - 0.5 * repeats, ringH: ringH
           };
@@ -1352,7 +1393,7 @@
           var scale = clamp(d.domainH / d.photoHmm, 0.7, 1.4);
           return [u - Math.floor(u), clamp(0.5 + (0.5 - ymm / d.domainH) * scale, 0.001, 0.999)];
         }
-        if (state.type === "abajur") {
+        if (isCylType()) {
           var u = (xmm / d.domainW) * d.repeats + d.phase;
           return [u - Math.floor(u), 1 - (ymm - d.imgY0) / d.imgH];
         }
@@ -1432,7 +1473,7 @@
       function holeCenter(d) {
         if (state.type === "chaveiro" || state.type === "chaveiro3d") return [d.totalW / 2, d.totalH + TAB_LIFT];
         if (state.type === "enfeite") return [d.totalW / 2, d.shapeH + d.lugLift];
-        if (state.hole && state.type !== "abajur") return [d.totalW / 2, d.totalH - state.border / 2];
+        if (state.hole && !isCylType()) return [d.totalW / 2, d.totalH - state.border / 2];
         return null;
       }
       // espessura da frente (relevo) num ponto do dominio
@@ -1489,12 +1530,12 @@
             var step = 0.35 * smoothstep(state.border * 0.55, state.border * 0.64, dOut);
             t = state.maxT + (FRAME_RAISE * outer - groove * outer + step) * inner;
           }
-        } else if (state.type === "abajur") {
+        } else if (isCylType()) {
           if (d.ringH > 0 && (ymm < d.ringH || ymm > d.totalH - d.ringH)) {
             var sIn = ymm < d.ringH ? d.ringH - ymm : ymm - (d.totalH - d.ringH);
             t = Math.max(t, state.maxT + RING_RAISE * smoothstep(0, 1.8, sIn));
           }
-          if (state.shadeAngle >= 359) { // emenda discreta atras (filete no encontro)
+          if (cylAngle() >= 359) { // emenda discreta atras (filete no encontro)
             var ds = Math.min(xmm, d.domainW - xmm);
             if (ds < 2.2) t = Math.max(t, state.maxT + 0.7 * (1 - ds / 2.2));
           }
@@ -1670,9 +1711,9 @@
         if (isReliefType()) { renderReliefShade($("#backlit"), d); return; }
         if (isSphereType()) { renderBacklitSphere($("#backlit"), d); return; }
         if (state.type === "cmyk") { renderBacklitCmyk($("#backlit"), d); return; }
-        var isShade = state.type === "abajur";
-        // abajur: vista de frente da cupula acesa (diametro x altura)
-        var viewW = isShade ? state.shadeDia : d.domainW;
+        var isShade = isCylType();
+        // abajur/luminaria: vista de frente da cupula acesa (diametro x altura)
+        var viewW = isShade ? cylDia() : d.domainW;
         var cw = 480, ch = Math.round(cw * d.domainH / viewW);
         if (ch > 620) { ch = 620; cw = Math.round(ch * viewW / d.domainH); }
         var cv = $("#backlit");
@@ -1690,15 +1731,15 @@
         var hole = holeCenter(d);
         var pockets = state.type === "ima" ? magnetPockets(d) : [];
         var pocketR = state.magnetDia / 2;
-        var angleRad = state.shadeAngle * Math.PI / 180;
+        var angleRad = cylAngle() * Math.PI / 180;
         for (var py = 0; py < ch; py++) {
           var ymm = (1 - (py + 0.5) / ch) * d.domainH; // a partir da base
           for (var pxI = 0; pxI < cw; pxI++) {
             var idx = (py * cw + pxI) * 4;
             var xmm, shadeFactor = 1;
             if (isShade) {
-              var xoff = ((pxI + 0.5) / cw * 2 - 1) * (state.shadeDia / 2);
-              var theta = Math.asin(clamp(xoff / (state.shadeDia / 2), -1, 1));
+              var xoff = ((pxI + 0.5) / cw * 2 - 1) * (cylDia() / 2);
+              var theta = Math.asin(clamp(xoff / (cylDia() / 2), -1, 1));
               if (Math.abs(theta) > angleRad / 2) { data[idx + 3] = 0; continue; }
               xmm = (theta / angleRad + 0.5) * d.domainW;
               shadeFactor = 0.42 + 0.58 * Math.cos(theta); // bordas da cupula escurecem
@@ -1793,8 +1834,8 @@
           depth = pieceThick();
           widthLbl = fmt(d.totalW, 0);
         } else { depth = state.maxT; widthLbl = fmt(d.totalW, 0); }
-        $("#st-dim").textContent = state.type === "abajur"
-          ? "Ø " + fmt(state.shadeDia, 0) + " × " + fmt(state.shadeH, 0) + " mm · " + fmt(state.shadeAngle, 0) + "°"
+        $("#st-dim").textContent = isCylType()
+          ? "Ø " + fmt(cylDia(), 0) + " × " + fmt(cylH(), 0) + " mm · " + fmt(cylAngle(), 0) + "°"
           : isSphereType()
             ? "Ø " + fmt(2 * (d.R + state.maxT), 0) + " × " + fmt(d.totalH + (state.type === "bola" ? sphereLugExtra() : 0), 0) + " mm · abertura Ø " + fmt(2 * sphereRimRadius(d.R, d.thBot), 0) + " mm"
             : state.type === "cmyk"
@@ -1806,12 +1847,16 @@
         $("#st-tri").textContent = ct.tris.toLocaleString("pt-BR");
         var mb = (84 + 50 * ct.tris) / 1e6;
         $("#st-size").textContent = (mb < 1 ? fmt(mb * 1000, 0) + " KB" : fmt(mb, 1) + " MB");
-        if (state.type === "abajur") {
-          $("#height-hint").textContent = "Cúpula de Ø " + fmt(state.shadeDia, 0) + " × " + fmt(state.shadeH, 0) +
-            " mm, arco de " + fmt(state.shadeAngle, 0) + "° (a foto se repete " + d.repeats + (d.repeats === 1 ? " vez" : " vezes") + " ao redor).";
-          $("#shade-info").textContent = "A foto se repete " + d.repeats + (d.repeats === 1 ? " vez" : " vezes") +
-            " ao redor da cúpula" + (state.shadeAngle >= 359 ? ", com a emenda atrás" : "") +
-            ". Use lâmpada LED fria e deixe folga entre ela e a cúpula.";
+        if (isCylType()) {
+          var cylNome = state.type === "luminaria" ? "Cilindro" : "Cúpula";
+          $("#height-hint").textContent = cylNome + " de Ø " + fmt(cylDia(), 0) + " × " + fmt(cylH(), 0) +
+            " mm, arco de " + fmt(cylAngle(), 0) + "° (a foto se repete " + d.repeats + (d.repeats === 1 ? " vez" : " vezes") + " ao redor).";
+          var cylInfo = "A foto se repete " + d.repeats + (d.repeats === 1 ? " vez" : " vezes") +
+            (state.type === "luminaria" ? " ao redor do cilindro, com a emenda atrás. Aberto em cima, sem tampa: encaixa na base redonda com LED do painel de suporte. Use só LED fria, com folga."
+              : " ao redor da cúpula" + (cylAngle() >= 359 ? ", com a emenda atrás" : "") +
+                ". Use lâmpada LED fria e deixe folga entre ela e a cúpula.");
+          $("#shade-info").textContent = cylInfo;
+          $("#cyl-info").textContent = cylInfo;
         } else if (state.type === "enfeite") {
           var shapeName = { redondo: "redondo", coracao: "coração", retangular: "retangular" }[state.ornamentShape];
           $("#height-hint").textContent = "Enfeite " + shapeName + " de " + fmt(d.totalW, 0) + " × " +
@@ -3438,7 +3483,7 @@
       // espessura que precisa caber no sulco (quadro tem moldura elevada; abajur tem aneis)
       function pieceThick() {
         if (state.type === "quadro") return state.maxT + FRAME_RAISE + 0.35;
-        if (state.type === "abajur") return state.maxT + (state.shadeRings ? RING_RAISE : 0);
+        if (isCylType()) return state.maxT + (cylRings() ? RING_RAISE : 0);
         if (isReliefFrame()) return reliefFrameTop() + ((state.textOn && state.textMode === "relevo") ? 0.7 : 0);
         if (isReliefType()) return state.baseT + state.reliefH;
         return state.maxT;
@@ -3466,6 +3511,11 @@
           { id: "baseRedonda", name: "Base redonda com LED", desc: "Para a cúpula cilíndrica" },
           { id: "quadrado", name: "Abajur quadrado", desc: "Base + topo + 4 painéis" },
           { id: "giratoria", name: "Base giratória", desc: "Discos com rolamento 608 e sulco" }
+        ],
+        luminaria: [
+          { id: "baseRedonda", name: "Base redonda com LED", desc: "Sulco + canal p/ fita de LED (padrão)" },
+          { id: "giratoria", name: "Base giratória", desc: "Discos com rolamento 608 e sulco" },
+          { id: "nenhum", name: "Sem base", desc: "Só o cilindro" }
         ],
         ima: [{ id: "nenhum", name: "Sem suporte", desc: "O ímã gruda direto na geladeira" }],
         chaveiro: [{ id: "nenhum", name: "Sem suporte", desc: "Vai na argola das chaves" }],
@@ -3601,12 +3651,12 @@
             arc: 2 * Math.PI, arcDeg: 360, full: true
           };
         }
-        var isShade = state.type === "abajur";
-        var Rin = isShade ? state.shadeDia / 2 : state.radius;
+        var isShade = isCylType();
+        var Rin = isShade ? cylDia() / 2 : state.radius;
         var thick = pieceThick();
         var gw = thick + state.supFolga;
         var Rg = Rin + thick / 2;
-        var arcDeg = isShade ? state.shadeAngle : dims().totalW / state.radius * 180 / Math.PI;
+        var arcDeg = isShade ? cylAngle() : dims().totalW / state.radius * 180 / Math.PI;
         return {
           Rin: Rin, thick: thick, gw: gw, Rg: Rg,
           Rout: Rg + gw / 2 + 9, Rl: Rg - gw / 2 - 9,
@@ -3769,7 +3819,7 @@
           if (state.support === "baseCurva")
             parts.push({ key: "baseCurva", label: "Baixar base curva" + suf, file: "base-curva-r" + Math.round(state.radius) + "mm.stl", soup: bs, factor: 0.55 });
           else
-            parts.push({ key: "baseRedonda", label: "Baixar base redonda" + suf, file: "base-redonda-d" + Math.round(state.type === "globo" ? state.globeDia : state.shadeDia) + "mm.stl", soup: bs, factor: 0.55 });
+            parts.push({ key: "baseRedonda", label: "Baixar base redonda" + suf, file: "base-redonda-d" + Math.round(state.type === "globo" ? state.globeDia : cylDia()) + "mm.stl", soup: bs, factor: 0.55 });
         } else if (state.support === "giratoria") {
           var isFlat = state.type === "plana" || state.type === "quadro" || state.type === "quadro3d";
           var Pg = isFlat ? null : baseCircularParams();
@@ -3877,7 +3927,7 @@
           state.supLed, state.supUsb, state.supDimmer, state.supBateria, state.supMotor,
           state.sqSide, state.sqH, state.sqPanels, state.width, state.maxT,
           state.minT, state.border, state.radius, state.shadeDia, state.shadeH, state.shadeAngle,
-          state.shadeRings, state.ballDia, state.globeDia, state.sphOpen,
+          state.shadeRings, state.cylDia, state.cylH, state.cylRepeat, state.cylRings, state.ballDia, state.globeDia, state.sphOpen,
           state.textOn, state.textStr, state.textMode, state.textPos, state.textSize,
           state.bgSmooth, state.bgThresh,
           state.reliefH, state.baseT, state.reliefSmooth, state.reliefInvert, state.frameFoot,
@@ -3894,11 +3944,11 @@
         if (isSphereType()) {
           return sphereVertex(g.d.R, g.d.thTop, g.d.thBot, x, y, front ? t : 0, g.d.domainW, g.d.domainH, front);
         }
-        if (state.type === "abajur") {
+        if (isCylType()) {
           // cilindro centrado na origem: frente (centro da foto) em +Y, emenda atras
-          var th = (x / g.d.domainW - 0.5) * state.shadeAngle * Math.PI / 180;
-          if (state.shadeAngle >= 359 && (i === 0 || i === g.cols - 1)) th = Math.PI; // emenda exata
-          var rad = state.shadeDia / 2 + (front ? t : b);
+          var th = (x / g.d.domainW - 0.5) * cylAngle() * Math.PI / 180;
+          if (cylAngle() >= 359 && (i === 0 || i === g.cols - 1)) th = Math.PI; // emenda exata
+          var rad = cylDia() / 2 + (front ? t : b);
           return [rad * Math.sin(th), rad * Math.cos(th), y];
         }
         if (state.type === "curva") {
@@ -3910,7 +3960,7 @@
       }
       // frente = relevo da foto (+ moldura/aneis/borda); verso = bolsos do ima ou pes do quadro
       function buildThicknessGrid(g) {
-        var imgCols = (state.type === "abajur" || isSphereType())
+        var imgCols = (isCylType() || isSphereType())
           ? Math.max(8, Math.round(g.cols / g.d.repeats))
           : Math.max(8, Math.round(g.cols * g.d.imgW / g.d.domainW));
         var lum = isReliefType() ? getReliefLum(imgCols) : getLum(imgCols);
@@ -4192,7 +4242,7 @@
           drawGL();
           return;
         }
-        var maxCols = (state.type === "abajur" || isSphereType()) ? 340 : 180; // cilindro/esfera pede mais voltas
+        var maxCols = (isCylType() || isSphereType()) ? 340 : 180; // cilindro/esfera pede mais voltas
         var cols = d.domainW >= d.domainH ? maxCols : Math.max(70, Math.round(maxCols * d.domainW / d.domainH));
         var rows = Math.max(40, Math.round(cols * d.domainH / d.domainW));
         if (rows > 220) { cols = Math.round(cols * 220 / rows); rows = 220; }
@@ -4263,7 +4313,7 @@
         var center = [(minB[0] + maxB[0]) / 2, (minB[1] + maxB[1]) / 2, (minB[2] + maxB[2]) / 2];
         var maxDim = Math.max(maxB[0] - minB[0], maxB[1] - minB[1], maxB[2] - minB[2]) || 1;
         // o cilindro do abajur e profundo: afasta um pouco para caber inteiro no palco
-        var sc = 1.72 / maxDim * (sup ? 0.9 : state.type === "abajur" ? 0.76 : 1);
+        var sc = 1.72 / maxDim * (sup ? 0.9 : isCylType() ? 0.76 : 1);
         for (var v = 0; v < nv; v++) for (var k2 = 0; k2 < 3; k2++) pos[v * 3 + k2] = (pos[v * 3 + k2] - center[k2]) * sc;
         var glIdx = [];
         for (var t0 = 0; t0 < idxArr.length; t0 += 3) glIdx.push(idxArr[t0], idxArr[t0 + 2], idxArr[t0 + 1]);
@@ -4349,7 +4399,7 @@
       function update() {
         if (!source) return;
         // constraints
-        state.shape = state.type === "curva" ? "curved" : state.type === "abajur" ? "cylinder" : "flat";
+        state.shape = state.type === "curva" ? "curved" : isCylType() ? "cylinder" : "flat";
         // ima: sem piso de minT desde a v1.5.0 — a grade engrossa a frente
         // perto dos bolsos (bolso + 0,8 mm), entao a foto pode usar 0,7 mm
         if (state.type === "chaveiro") { // furo e o da aba; a forca vem da aba/moldura em maxT
@@ -4367,6 +4417,12 @@
           state.shadeDia = clamp(state.shadeDia, 70, 200);
           state.shadeH = clamp(state.shadeH, 60, 180);
           state.shadeAngle = clamp(state.shadeAngle, 180, 360);
+          state.hole = false;
+        }
+        if (state.type === "luminaria") {
+          state.cylDia = clamp(state.cylDia, 70, 210);
+          state.cylH = clamp(state.cylH, 60, 220);
+          state.cylRepeat = [0, 1, 2].indexOf(state.cylRepeat) >= 0 ? state.cylRepeat : 0;
           state.hole = false;
         }
         if (isSphereType()) {
@@ -4478,6 +4534,7 @@
           quadro: "Além do pé integrado, o quadro pode ir numa base de mesa ou em apoios de parede.",
           curva: "A base curva segura a luminária pelo sulco em arco e esconde a fita de LED no canal interno.",
           abajur: "A cúpula pode ganhar uma base redonda com LED — ou virar um abajur quadrado de painéis planos.",
+          luminaria: "O cilindro encaixa na base redonda com LED (padrão) — ou gira numa base com rolamento.",
           ima: "Este tipo não precisa de suporte: os ímãs seguram a peça na geladeira.",
           chaveiro: "Este tipo não precisa de suporte: vai direto na argola das chaves.",
           enfeite: "Este tipo não precisa de suporte: pendura pelo furo da aba, com fio ou fita.",
@@ -4497,7 +4554,7 @@
             (state.type === "quadro3d" && state.frameFoot ? " O pé cavalete do Quadro 3D é este mesmo suporte — não precisa imprimir os dois." : ""),
           parede: "Dois apoios com furo escareado de Ø 4,5 mm para parafuso com bucha. Encaixe a peça nos sulcos depois de fixar os apoios na parede, nivelados.",
           baseCurva: "A peça curva encaixa no sulco em arco. Cole a fita de LED no canal interno e passe o cabo pela canaleta lateral. Use só LED fria.",
-          baseRedonda: "A cúpula encaixa no sulco circular. Cole a fita de LED no canal interno; o cabo sai pela canaleta de trás ou pelo furo central de 8 mm. Use só LED fria.",
+          baseRedonda: "O cilindro/cúpula encaixa no sulco circular. Cole a fita de LED no canal interno; o cabo sai pela canaleta de trás ou pelo furo central de 8 mm. Use só LED fria.",
           quadrado: "Monte assim: painéis nos sulcos da base (relevo para fora), topo por cima travando tudo. Fita de LED no canal interno quadrado; cabo pela canaleta traseira, por baixo do painel de trás. Painel lateral: imprima 2×.",
           giratoria: "Monte assim: rolamento 608 (22 × 8 × 7 mm) prensado no bolso do disco inferior; o boss do disco superior cola/prensa na face do anel interno. A peça encaixa no sulco do disco superior e gira com a mão." +
             ((state.type === "plana" || state.type === "quadro" || state.type === "quadro3d") ? " Cole o suporte de mesa sobre o disco superior com supercola." : "")
@@ -4583,8 +4640,20 @@
         });
         $$("[data-detail]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-detail") === state.detail)); });
         $$("[data-type]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-type") === state.type)); });
-        $$("[data-qty]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-qty") === state.magnetQty)); });
+        $$("[data-cylrepeat]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.cylRepeat = parseInt(b.getAttribute("data-cylrepeat"), 10);
+          scheduleUpdate();
+          setStatus(state.cylRepeat === 0
+            ? "Foto repetida automaticamente ao redor, sem deformar."
+            : state.cylRepeat === 1
+              ? "Foto 1 vez ao redor: ela dá a volta inteira no cilindro (pode esticar conforme o diâmetro)."
+              : "Foto 2 vezes ao redor: uma de cada lado do cilindro.");
+        });
+      });
+      $$("[data-qty]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-qty") === state.magnetQty)); });
         $$("[data-ornament]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ornament") === state.ornamentShape)); });
+        $$("[data-cylrepeat]").forEach(function (b) { b.setAttribute("aria-pressed", String(parseInt(b.getAttribute("data-cylrepeat"), 10) === state.cylRepeat)); });
         $("#radius-ctl").classList.toggle("hidden", state.type !== "curva");
         $("#magnet-ctl").classList.toggle("hidden", state.type !== "ima" && state.type !== "ima3d");
         $("#keychain-ctl").classList.toggle("hidden", state.type !== "chaveiro" && state.type !== "chaveiro3d");
@@ -4608,6 +4677,7 @@
         $("#legend-a").textContent = isReliefType() ? "claro na foto → relevo alto" : "claro na foto → fino, passa luz";
         $("#legend-b").textContent = isReliefType() ? "escuro na foto → relevo baixo" : "escuro na foto → grosso, bloqueia";
         $("#shade-ctl").classList.toggle("hidden", state.type !== "abajur");
+        $("#cyl-ctl").classList.toggle("hidden", state.type !== "luminaria");
         $("#ornament-ctl").classList.toggle("hidden", state.type !== "enfeite");
         $("#sphere-ctl").classList.toggle("hidden", !isSphereType());
         $("#sphere-title").textContent = state.type === "bola" ? "Bola de Natal" : "Globo luminária";
@@ -4622,10 +4692,10 @@
         if (document.activeElement !== $("#textStr")) $("#textStr").value = state.textStr;
         $$("[data-textmode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-textmode") === state.textMode)); });
         $$("[data-textpos]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-textpos") === state.textPos)); });
-        $("#border-ctl").classList.toggle("hidden", state.type === "abajur" || isSphereType());
-        $("#width-ctl").classList.toggle("hidden", state.type === "abajur" || isSphereType());
+        $("#border-ctl").classList.toggle("hidden", isCylType() || isSphereType());
+        $("#width-ctl").classList.toggle("hidden", isCylType() || isSphereType());
         $("#hole-row").classList.toggle("hidden",
-          state.type === "chaveiro" || state.type === "chaveiro3d" || state.type === "abajur" || state.type === "enfeite" ||
+          state.type === "chaveiro" || state.type === "chaveiro3d" || isCylType() || state.type === "enfeite" ||
           isSphereType() || state.type === "cmyk" || state.type === "duplo");
         $("#invert").checked = state.invert;
         $("#mirror").checked = state.mirror;
@@ -4633,10 +4703,13 @@
         $("#hole").checked = state.hole;
         $("#frameFoot").checked = state.frameFoot;
         $("#shadeRings").checked = state.shadeRings;
+        $("#cylRings").checked = state.cylRings;
         // rotulos que mudam com o tipo de peca
         $("#width-label").textContent = state.type === "enfeite" ? "Tamanho do enfeite" : "Largura da imagem";
         $("#size-sub").textContent = state.type === "abajur"
           ? "Diâmetro, altura e ângulo da cúpula ficam no painel do abajur, no cartão 5."
+          : state.type === "luminaria"
+            ? "Diâmetro e altura do cilindro ficam no painel da luminária, no cartão 5."
           : isSphereType()
             ? "Diâmetro e abertura da esfera ficam no painel dela, no cartão 5."
             : state.type === "enfeite"
@@ -4677,6 +4750,8 @@
             ? "Prévia do relevo — sombra da luz sobre a peça"
             : state.type === "abajur"
             ? "Cúpula acesa, vista de frente"
+            : state.type === "luminaria"
+            ? "Luminária cilíndrica acesa, vista de frente"
             : isSphereType() ? "Esfera acesa, vista de frente"
             : state.type === "cmyk" ? "Simulação da cor contra a luz"
             : "Simulação com luz atrás";
@@ -4707,6 +4782,7 @@
           chaveiro: "STL binário em milímetros, já em pé, com a aba e o furo de 5 mm para a argola.",
           quadro: "STL binário em milímetros, já em pé com a moldura elevada — imprima com brim.",
           abajur: "STL binário em milímetros, cúpula já em pé e sem suportes — use lâmpada LED fria, com folga.",
+          luminaria: "STL binário em milímetros, cilindro já em pé e aberto em cima — a base redonda com LED baixa no painel de suporte.",
           enfeite: "STL binário em milímetros, já em pé com a aba e o furo — imprima em pé com brim (deitado, os tons bandam).",
           bola: "STL da bola com a tampa e a argola — em pé sobre o aro, brim de 8 mm, sem suportes.",
           globo: "STL do globo com a tampa — em pé sobre o aro, brim de 8 mm, sem suportes.",
@@ -4765,6 +4841,7 @@
             chaveiro: "Chaveiro: 50 mm, aba reforçada com furo de 5 mm e cantos arredondados.",
             quadro: "Quadro: imagem de 120 mm com moldura elevada de 12 mm e pé de apoio atrás.",
             abajur: "Abajur: cúpula de Ø 120 × 100 mm envolvendo a foto ao redor da lâmpada LED.",
+            luminaria: "Luminária cilíndrica: cilindro aberto de Ø 120 × 140 mm com a foto ao redor e base redonda com LED.",
             enfeite: "Enfeite pendurável: 70 mm, borda reforçada e furo no topo para o fio ou a fita.",
             bola: "Bola de Natal: esfera de Ø 80 mm com argola — velinha LED dentro, pela abertura de baixo.",
             globo: "Globo luminária: esfera de Ø 120 mm para a base redonda ou giratória, com LED dentro.",
@@ -4788,7 +4865,7 @@
             ": a foto já aparece recortada na prévia contra a luz.");
         });
       });
-      ["invert", "mirror", "smooth", "frameFoot", "shadeRings", "supPair", "supLed", "supUsb", "supDimmer", "supBateria", "supMotor", "textOn", "reliefInvert", "fine08"].forEach(function (id) {
+      ["invert", "mirror", "smooth", "frameFoot", "shadeRings", "cylRings", "supPair", "supLed", "supUsb", "supDimmer", "supBateria", "supMotor", "textOn", "reliefInvert", "fine08"].forEach(function (id) {
         $("#" + id).addEventListener("change", function (e) { state[id] = e.target.checked; scheduleUpdate(); });
       });
       $("#reliefFoot").addEventListener("change", function (e) { state.frameFoot = e.target.checked; scheduleUpdate(); });
@@ -5070,6 +5147,8 @@
             var out = generateSTL();
             var name = state.type === "abajur"
               ? "litofania-abajur-d" + Math.round(state.shadeDia) + "x" + Math.round(state.shadeH) + "mm.stl"
+              : state.type === "luminaria"
+              ? "litofania-luminaria-cilindrica-d" + Math.round(state.cylDia) + "x" + Math.round(state.cylH) + "mm.stl"
               : state.type === "bola" ? "litofania-bola-de-natal-d" + Math.round(state.ballDia) + "mm.stl"
               : state.type === "globo" ? "litofania-globo-d" + Math.round(state.globeDia) + "mm.stl"
               : state.type === "cmyk" ? "litofania-cmyk-branco-k.stl"
@@ -5102,7 +5181,7 @@
         compatible_printers: ["Bambu Lab P1S 0.4 nozzle", "Bambu Lab P1P 0.4 nozzle"],
         layer_height: "0.12", initial_layer_print_height: "0.2",
         wall_loops: "999", wall_generator: "arachne", detect_thin_wall: "1",
-        sparse_infill_density: "100%", sparse_infill_pattern: "rectilinear",
+        sparse_infill_density: "99%", sparse_infill_pattern: "cubic", // 999 paredes: sem regiao esparsa; cubic 99% nao abre dialogo no Bambu Studio
         top_shell_layers: "3", bottom_shell_layers: "3", top_surface_pattern: "monotonic",
         outer_wall_speed: "30", inner_wall_speed: "40", sparse_infill_speed: "60",
         internal_solid_infill_speed: "60", top_surface_speed: "30", bridge_speed: "40",
@@ -5228,7 +5307,7 @@
       function litoPresetFor() {
         if (state.type === "chaveiro" || state.type === "ima" || state.type === "enfeite") return PRESET_LITO08;
         if (state.fine08) return PRESET_LITO08;
-        if (isSphereType() || state.type === "abajur" || state.type === "curva") return PRESET_LITO;
+        if (isSphereType() || isCylType() || state.type === "curva") return PRESET_LITO;
         var d = dims();
         return d.domainW <= 105 ? PRESET_LITO08 : PRESET_LITO;
       }
@@ -5375,11 +5454,11 @@
       }
       function pieceFootprint() {
         var d = dims();
-        if (state.type === "abajur") {
-          var R = state.shadeDia / 2 + pieceThick();
-          var half = state.shadeAngle * Math.PI / 360;
-          var full = state.shadeAngle >= 359;
-          return { w: full ? 2 * R : 2 * R * Math.sin(half), d: full ? 2 * R : R * (1 - Math.cos(half)) + pieceThick(), h: state.shadeH, brim: 6 };
+        if (isCylType()) {
+          var R = cylDia() / 2 + pieceThick();
+          var half = cylAngle() * Math.PI / 360;
+          var full = cylAngle() >= 359;
+          return { w: full ? 2 * R : 2 * R * Math.sin(half), d: full ? 2 * R : R * (1 - Math.cos(half)) + pieceThick(), h: cylH(), brim: 6 };
         }
         if (state.type === "curva") {
           var half2 = d.totalW / (2 * state.radius);
@@ -5423,10 +5502,10 @@
           var maxDiaS = PRINTERS.p1s.usable - 2 * 8 - 2 * (state.maxT + 0.8);
           return { dia: Math.floor(Math.min(state.type === "bola" ? 100 : 160, maxDiaS)), h: 254 };
         }
-        if (state.type === "abajur") {
+        if (isCylType()) {
           var maxDia = 252 - 2 * 6 - 2 * pieceThick();
           if (state.support === "baseRedonda") maxDia = Math.min(maxDia, 252 - 2 * 4 - 27);
-          return { dia: Math.floor(Math.min(200, maxDia)), h: 254 };
+          return { dia: Math.floor(Math.min(state.type === "luminaria" ? 210 : 200, maxDia)), h: 254 };
         }
         var lo = 30, hi = 250, cur = state.width;
         for (var i = 0; i < 24; i++) {
@@ -5508,6 +5587,7 @@
         chaveiro: "em pé, foto para você, com brim de 6–8 mm (não deite: deitado, os tons viram degraus de camada)",
         quadro: "em pé, com o brim segurando a moldura",
         abajur: "em pé, cúpula sem suportes",
+        luminaria: "em pé, cilindro aberto sem suportes (a base imprime à parte)",
         enfeite: "em pé, foto para você, com brim de 6–8 mm (não deite: deitado, os tons viram degraus de camada)",
         bola: "em pé sobre o aro da abertura, brim de 8 mm, sem suportes",
         globo: "em pé sobre o aro da abertura, brim de 8 mm, sem suportes",
@@ -5542,8 +5622,8 @@
           } else {
             fitEl.className = "fit-box warn";
             var mx = maxFitWidth();
-            var sug = state.type === "abajur"
-              ? "Maior tamanho que cabe: cúpula de Ø " + mx.dia + " mm e altura até " + mx.h + " mm."
+            var sug = isCylType()
+              ? "Maior tamanho que cabe: " + (state.type === "luminaria" ? "cilindro" : "cúpula") + " de Ø " + mx.dia + " mm e altura até " + mx.h + " mm."
               : isSphereType()
                 ? "Maior diâmetro que cabe: Ø " + mx.dia + " mm."
                 : "Maior largura de imagem que cabe neste tipo: ≈ " + mx.width + " mm.";
@@ -5616,6 +5696,8 @@
           ? "O 3MF da peça vem em 5 placas (Branco/K, Ciano, Magenta, Amarelo e base) com o preset da litofania — para a base, troque o processo para “Suportes P1S 0.20” e o filamento de cada placa para a cor dela. Se o Bambu Studio não aceitar o projeto, use STL + presets."
           : state.type === "duplo"
             ? "O 3MF da peça vem em 3 placas (moldura, painéis e base) com o preset da litofania — para a moldura e a base, troque o processo para “Suportes P1S 0.20”. Se o Bambu Studio não aceitar o projeto, use STL + presets."
+            : state.type === "luminaria" && state.support === "baseRedonda"
+          ? "O 3MF da luminária vem em 2 placas (cilindro e base) com o preset da litofania embutido — para a base, troque o processo para “Suportes P1S 0.20” antes de fatiar essa placa. Se o Bambu Studio não aceitar o projeto, use STL + presets."
             : state.support === "quadrado"
           ? "O 3MF da peça abre posicionado na placa da P1S. O 3MF do abajur quadrado vem em 3 placas (base, painéis e topo) com o preset da litofania embutido — para a base e o topo, troque o processo para “Suportes P1S 0.20” antes de fatiar essas placas. Se o Bambu Studio não aceitar o projeto, use STL + presets."
           : "O 3MF já abre com a peça posicionada no centro da placa da P1S e as configurações embutidas. Se o seu Bambu Studio não aceitar o projeto, use o STL + presets — o resultado é o mesmo.";
@@ -5635,10 +5717,15 @@
           if (state.type === "bola") state.ballDia = Math.min(state.ballDia, mx.dia);
           else state.globeDia = Math.min(state.globeDia, mx.dia);
           setStatus("Diâmetro ajustado para Ø " + mx.dia + " mm — agora cabe na P1S.");
-        } else if (state.type === "abajur") {
-          state.shadeDia = Math.min(state.shadeDia, mx.dia);
-          state.shadeH = Math.min(state.shadeH, mx.h);
-          setStatus("Cúpula ajustada para Ø " + fmt(state.shadeDia, 0) + " × " + fmt(state.shadeH, 0) + " mm — agora cabe na P1S.");
+        } else if (isCylType()) {
+          if (state.type === "luminaria") {
+            state.cylDia = Math.min(state.cylDia, mx.dia);
+            state.cylH = Math.min(state.cylH, mx.h);
+          } else {
+            state.shadeDia = Math.min(state.shadeDia, mx.dia);
+            state.shadeH = Math.min(state.shadeH, mx.h);
+          }
+          setStatus((state.type === "luminaria" ? "Cilindro ajustado" : "Cúpula ajustada") + " para Ø " + fmt(cylDia(), 0) + " × " + fmt(cylH(), 0) + " mm — agora cabe na P1S.");
         } else {
           state.width = Math.max(30, mx.width);
           if (state.support === "baseCurva" && !supportWidthFits()) state.radius = Math.floor((PRINTERS.p1s.usable - 8) / 2 - 12.4);
@@ -5717,6 +5804,15 @@
               rplates.push({ name: "Pé cavalete", items: [{ soup: buildMesa(0.5).soup, name: "Pé de apoio (cavalete)" }] });
             return make3MF(rplates, PRESET_RELEVO, "Foto 3D " + TYPE_NAMES[state.type] + " - P1S")
               .then(function (blob) { return { blob: blob, name: rname }; });
+          }
+          if (state.type === "luminaria" && state.support === "baseRedonda") {
+            var bparts = supportParts(0.5);
+            var lplates = [
+              { name: "Cilindro", items: [{ soup: soup, name: "Luminária cilíndrica (cilindro)" }] },
+              { name: "Base", items: [{ soup: bparts[0].soup, name: "Base redonda com LED" }] }
+            ];
+            return make3MF(lplates, litoPresetFor(), "Luminária cilíndrica - P1S")
+              .then(function (blob) { return { blob: blob, name: "litofania-luminaria-cilindrica-p1s.3mf" }; });
           }
           var name = "litofania-" + TYPE_NAMES[state.type] + "-p1s.3mf";
           return make3MF([{ name: "Peça", items: [{ soup: soup, name: "Litofania " + TYPE_NAMES[state.type] }] }], litoPresetFor(), "Litofania " + TYPE_NAMES[state.type] + " - P1S")
@@ -5839,7 +5935,7 @@
     
       /* ---- v1.6.0: fluxo guiado, começo rápido e resumo ---- */
       (function () {
-        var TYPE_NAMES = { plana: "Placa com luz atrás", curva: "Curva luminária", ima: "Ímã de geladeira", chaveiro: "Chaveiro", quadro: "Quadro com moldura", abajur: "Abajur", enfeite: "Enfeite pendurável", bola: "Bola de Natal", globo: "Globo luminária", cmyk: "Colorida CMYK", duplo: "Porta-retrato duplo", quadro3d: "Quadro 3D", quadrinho3d: "Quadrinho 3D", chaveiro3d: "Chaveiro 3D", ima3d: "Ímã 3D" };
+        var TYPE_NAMES = { plana: "Placa com luz atrás", curva: "Curva luminária", ima: "Ímã de geladeira", chaveiro: "Chaveiro", quadro: "Quadro com moldura", abajur: "Abajur", luminaria: "Luminária cilíndrica", enfeite: "Enfeite pendurável", bola: "Bola de Natal", globo: "Globo luminária", cmyk: "Colorida CMYK", duplo: "Porta-retrato duplo", quadro3d: "Quadro 3D", quadrinho3d: "Quadrinho 3D", chaveiro3d: "Chaveiro 3D", ima3d: "Ímã 3D" };
         var targets = { foto: ".area-upload", peca: "#h-shape", ajustes: "#h-size", baixar: ".summary-card" };
         var done = { foto: false, peca: false, ajustes: false, baixar: false };
         function go(key) {
